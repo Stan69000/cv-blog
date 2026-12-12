@@ -26,6 +26,7 @@ const { Content } = await render(page);
 <BaseLayout
   title={`${page.data.title} | Stan Bouchet`}
   description={page.data.description}
+  breadcrumb={[{ name: page.data.title, path: Astro.url.pathname }]}
 >
   <SiteHeader />
 

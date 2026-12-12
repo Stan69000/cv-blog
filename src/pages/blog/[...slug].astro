@@ -32,6 +32,10 @@ const modifiedTime = post.data.updatedDate ? post.data.updatedDate.toISOString()
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}
   articleTags={post.data.tags}
+  breadcrumb={[
+    { name: 'Blog', path: '/blog/' },
+    { name: post.data.title, path: Astro.url.pathname },
+  ]}
 >
   <SiteHeader />
   <main id="main-content" class="container section article-page">

@@ -7,6 +7,8 @@ import siteConfig from '../data/site.json';
 import rawHomeConfig from '../data/home.json';
 import { fillDurations } from '../data/durations';
 import seoConfig from '../data/seo.json';
+import socialConfig from '../data/social.json';
+import cvConfig from '../data/cv.json';
 
 const homeConfig = fillDurations(rawHomeConfig);
 
@@ -15,6 +17,57 @@ const pageDescription = seoConfig?.defaultDescription || siteConfig.description;
 
 const eyebrow = homeConfig.eyebrow || 'Parcours · projets · engagement · blog';
 const headline = homeConfig.headline || 'Curieux par nature, touche-à-tout par passion.';
+const siteUrl = new URL('/', Astro.site ?? siteConfig.url).toString();
+const personId = `${siteUrl}#person`;
+const currentJob = cvConfig.experiences.find((experience) => !experience.end);
+
+const homeLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: siteConfig.title,
+      description: siteConfig.description,
+      inLanguage: 'fr-FR',
+      publisher: { '@id': personId }
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}#webpage`,
+      url: siteUrl,
+      name: pageTitle,
+      inLanguage: 'fr-FR',
+      isPartOf: { '@id': `${siteUrl}#website` },
+      mainEntity: { '@id': personId }
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: siteConfig.author,
+      url: siteUrl,
+      jobTitle: cvConfig.meta.subtitle,
+      worksFor: currentJob ? { '@type': 'Organization', name: currentJob.company } : undefined,
+      email: socialConfig.email ? `mailto:${socialConfig.email}` : undefined,
+      sameAs: [socialConfig.linkedin, socialConfig.github, 'https://stan-bouchet.eu/'].filter(Boolean),
+      memberOf: [
+        {
+          '@type': 'Organization',
+          name: 'Le Singe du Numérique',
+          url: 'https://lesingedunumerique.fr/',
+          founder: { '@id': personId }
+        },
+        {
+          '@type': 'Organization',
+          name: 'RVAz',
+          url: 'https://rvaz.fr/'
+        }
+      ]
+    }
+  ]
+};
+
 const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parcours : mon travail, les projets que je construis, mes engagements associatifs et ce que j\'aime partager par écrit.';
 ---
 
@@ -22,6 +75,7 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
   title={pageTitle}
   description={pageDescription}
   ogImage="/images/og/home.jpg"
+  jsonLd={homeLd}
 >
   <SiteHeader />
 

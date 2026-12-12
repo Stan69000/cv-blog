@@ -22,6 +22,10 @@ const [cover, ...gallery] = project.images;
   title={`${project.name} | Projets | Stan Bouchet`}
   description={project.pitch}
   ogImage={cover}
+  breadcrumb={[
+    { name: 'Projets', path: '/projets/' },
+    { name: project.name, path: Astro.url.pathname },
+  ]}
 >
   <SiteHeader />
 

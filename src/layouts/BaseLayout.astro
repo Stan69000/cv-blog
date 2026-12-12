@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import siteConfig from '../data/site.json';
 import seoConfig from '../data/seo.json';
-import socialConfig from '../data/social.json';
 import AudienceBeacon from '../components/AudienceBeacon.astro';
 
 interface Props {
@@ -14,6 +13,8 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   articleTags?: string[];
+  jsonLd?: Record<string, unknown>;
+  breadcrumb?: { name: string; path: string }[];
 }
 
 const {
@@ -24,7 +25,9 @@ const {
   ogType = 'website',
   publishedTime,
   modifiedTime,
-  articleTags = []
+  articleTags = [],
+  jsonLd,
+  breadcrumb = []
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString() || siteConfig.url || Astro.url.origin;
@@ -38,25 +41,20 @@ const pageOgImageUrl = pageOgImage.startsWith('http')
   ? pageOgImage
   : new URL(pageOgImage, siteUrl).toString();
 
-const sameAs = [socialConfig.linkedin, socialConfig.github].filter(Boolean);
+const breadcrumbLd = breadcrumb.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Accueil', path: '/' }, ...breadcrumb].map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: new URL(item.path, siteUrl).toString()
+      }))
+    }
+  : undefined;
 
-const websiteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: siteConfig.title,
-  description: siteConfig.description,
-  url: siteUrl,
-  inLanguage: 'fr-FR'
-};
-
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: siteConfig.author,
-  url: siteUrl,
-  email: socialConfig.email ? `mailto:${socialConfig.email}` : undefined,
-  sameAs
-};
+const structuredData = [jsonLd, breadcrumbLd].filter(Boolean);
 ---
 
 <!doctype html>
@@ -85,8 +83,9 @@ const personLd = {
     {seoConfig.twitter && <meta name="twitter:site" content={seoConfig.twitter} />}
     {seoConfig.twitter && <meta name="twitter:creator" content={seoConfig.twitter} />}
     <link rel="sitemap" type="application/xml" href={sitemapUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    {structuredData.map((data) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
