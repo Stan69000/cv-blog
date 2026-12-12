@@ -2,6 +2,7 @@
 import siteConfig from '../data/site.json';
 import socialConfig from '../data/social.json';
 import footerConfig from '../data/footer.json';
+import { autresSites, domaine } from '../data/autres-sites';
 
 const currentYear = new Date().getFullYear();
 const footerText = (footerConfig.copyright || '{year}').replace('{year}', currentYear.toString());
@@ -64,6 +65,21 @@ const navLinks = [
         </div>
         <a href="/cv/" class="footer-cv">Voir le CV →</a>
       </div>
+
+      <div class="footer-col footer-col--sites">
+        <p class="footer-label" id="footer-autres-sites">Mes autres sites</p>
+        <ul class="footer-sites" aria-labelledby="footer-autres-sites">
+          {autresSites.map((site) => (
+            <li>
+              <a href={site.url} class="footer-site__link">
+                {site.name}{' '}
+                <span class="footer-site__domain">{domaine(site.url)}</span>
+              </a>
+              <p class="footer-site__desc">{site.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
 
     <div class="footer-bottom">
@@ -88,7 +104,7 @@ const navLinks = [
   .footer-card {
     display: grid;
     gap: 2rem;
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: 1.4fr 0.9fr 1fr 1.5fr;
     align-items: start;
     padding: 1.75rem 2rem;
     border: 1px solid var(--line);
@@ -201,6 +217,43 @@ const navLinks = [
     background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
 
+  .footer-sites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .footer-site__link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.45rem;
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: color var(--transition);
+  }
+
+  .footer-site__link:hover {
+    color: var(--accent);
+  }
+
+  .footer-site__domain {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .footer-site__desc {
+    margin: 0.15rem 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
   .footer-cv {
     display: inline-flex;
     align-items: center;
@@ -257,6 +310,10 @@ const navLinks = [
     .footer-desc {
       max-width: none;
     }
+
+    .footer-col--sites {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 640px) {
@@ -270,7 +327,8 @@ const navLinks = [
       gap: 1.5rem;
     }
 
-    .footer-col--brand {
+    .footer-col--brand,
+    .footer-col--sites {
       grid-column: auto;
     }
 
