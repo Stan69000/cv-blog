@@ -50,7 +50,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
         run: |
-          curl -s -u "$FTP_USERNAME:$FTP_PASSWORD" \
+          curl -s --ssl-reqd --insecure -u "$FTP_USERNAME:$FTP_PASSWORD" \
             "ftp://$FTP_SERVER:$FTP_PORT/" \
             -Q "DELE ${FTP_SERVER_DIR}sitemap.xml" || true
 
@@ -60,7 +60,25 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
           port: ${{ secrets.FTP_PORT }}
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./dist/
           dangerous-clean-slate: false
+
+      # Référence du contrôle quotidien (controle-fichiers.yml). Mêmes exclusions
+      # que l'envoi FTP.
+      - name: Relever les empreintes
+        run: |
+          cd dist
+          find . -type f -not -path '*/.git*' -not -path '*/node_modules/*' \
+            -not -name .trusted_proxy_ips -print0 \
+            | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/empreintes.txt"
+
+      - name: Conserver les empreintes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: empreintes
+          path: ${{ runner.temp }}/empreintes.txt
+          if-no-files-found: error
+          retention-days: 90
