@@ -8,7 +8,7 @@
       "label": "dans l'IT d'une scale-up, après 17 ans dans d'autres métiers de terrain"
     },
     {
-      "value": "300+",
+      "value": "350+",
       "label": "sources lues chaque jour par Cortex, ma plateforme de veille"
     },
     {
@@ -46,17 +46,17 @@
       "screenshot": "/images/projects/cortex-topo.jpg",
       "images": [
         "/images/projects/cortex-topo.jpg",
-        "/images/projects/cortex-signalements.jpg",
-        "/images/projects/cortex-couts.jpg",
-        "/images/projects/cortex-tableau.jpg"
+        "/images/projects/cortex-formats.jpg",
+        "/images/projects/cortex-podcasts.jpg",
+        "/images/projects/cortex-newsletters.jpg"
       ],
-      "pitch": "Une plateforme de veille complète : elle lit des centaines de sources, les regroupe par sujet avec l'IA et sert le résultat à une équipe, à un site public ou à un assistant IA.",
+      "pitch": "Toute ma veille au même endroit : plus de 350 sources lues, triées et résumées chaque jour. C'est aussi le moteur du Signal Clair.",
       "role": "Idée, conception produit et architecture. Développement piloté avec Claude et ChatGPT, mise en production et exploitation sur mon VPS.",
       "results": [
-        "Plus de 90 000 articles collectés et dédupliqués depuis avril 2026 : RSS, newsletters, podcasts, YouTube, Reddit, GitHub, CVE",
-        "Multi-équipes avec 5 rôles, double authentification TOTP et passkeys, journal d'audit",
-        "Serveur MCP de plus de 70 outils, utilisable depuis Claude, Cursor ou tout client MCP",
-        "Coûts IA suivis par fournisseur et par modèle, avec des plafonds quotidiens qui suspendent les appels"
+        "Plus de 350 sources suivies : sites, newsletters, podcasts, chaînes YouTube, comptes Telegram, Reddit, versions de logiciels et failles",
+        "Un topo du jour qui réunit l'essentiel, à lire ou à écouter",
+        "Le moteur de lesignalclair.fr : les sujets publiés et le podcast du site partent de Cortex",
+        "Plus de 70 outils MCP pour interroger sa veille depuis Claude ou un autre assistant"
       ],
       "tags": [
         "TypeScript",
@@ -71,28 +71,36 @@
         "Mistral",
         "Docker"
       ],
-      "story": "Je faisais ma veille tech et cyber à la main, entre flux RSS, newsletters et avis de sécurité. Cortex est né pour automatiser ça, et il est devenu un vrai produit : une plateforme multi-équipes, avec son administration, son API et ses modules métier.\n\nChaque source passe par le même pipeline : récupération, déduplication par empreinte, résumé par IA, vectorisation, puis regroupement des articles qui parlent du même sujet, avec un score selon le nombre et le rôle des sources. Autour de ce cœur se greffent des modules spécialisés : analyse des messages de phishing (en-têtes SPF/DKIM/DMARC, réputation des liens, OCR des pièces jointes), suivi des CVE (NVD, CISA KEV, EPSS) et rapprochement avec les fact-checks.\n\nCôté produit : invitations et rôles, liens de démo en lecture seule, digest quotidien personnalisé par membre, tableau de bord système, suivi des coûts IA avec projection mensuelle. Un serveur MCP authentifié en OAuth permet d'interroger et de piloter la plateforme depuis un assistant IA.\n\nLe Signal Clair en est la déclinaison publique : le même moteur, ouvert à tous, gratuitement.",
+      "story": "Suivre l'actualité tech et cyber, c'était jongler entre des flux RSS, une boîte mail pleine de newsletters, une appli de podcasts, des chaînes YouTube et des comptes Telegram. Beaucoup de temps passé à ouvrir, peu à lire. Cortex est né pour tout réunir dans un seul outil.\n\nChaque format y a sa place : les podcasts s'écoutent dans l'outil et reprennent là où on s'était arrêté, les newsletters s'y lisent sans passer par la boîte mail, les vidéos et les messages Telegram arrivent avec le reste. Cortex élimine les doublons, résume, puis regroupe tout ce qui parle du même sujet : dix articles sur la même faille deviennent une seule lecture.\n\nChaque matin, le topo du jour rassemble ce qu'il faut retenir. Autour, des modules vont plus loin : analyse des messages de phishing, suivi des failles, vérification des infox, coûts de l'IA suivis au jour le jour.\n\nDe Cortex découle Le Signal Clair, sa partie publique et gratuite. Même moteur, mais seuls les sujets publiés y paraissent ; ceux du topo du jour servent aussi à écrire son podcast.",
       "service": {
-        "audience": "Une équipe ou une personne qui doit suivre l'actualité tech et cyber.",
-        "problem": "La veille se faisait à la main, entre flux RSS, newsletters et avis de sécurité.",
-        "change": "Lire une fois un sujet couvert par dix articles, recevoir un digest à son goût et interroger sa veille depuis un assistant IA."
+        "audience": "Toute personne, ou toute équipe, qui suit l'actualité tech et cyber et n'a pas le temps de tout ouvrir.",
+        "problem": "Les podcasts dans une appli, les newsletters dans la boîte mail, les vidéos sur YouTube, les alertes sur Telegram : la veille était éparpillée.",
+        "change": "Ouvrir un seul outil le matin, lire ou écouter l'essentiel, et ne creuser que ce qui compte."
       },
       "underTheHood": [
         {
-          "title": "Architecture",
-          "text": "Un monorepo TypeScript : deux API Fastify, deux applications Next.js, un serveur MCP et un worker. Celui-ci traite plus de 60 types de tâches en file BullMQ."
+          "title": "Collecte",
+          "text": "Chaque format a son entrée : flux RSS pour les sites, podcasts et chaînes YouTube, IMAP pour les newsletters, connecteur Telegram. Tout suit ensuite la même chaîne de traitement."
         },
         {
           "title": "IA",
           "text": "Les articles sont comparés par le sens, pas par les mots. Il faut 0,88 de similarité pour rejoindre un sujet ; venant de la même source, seul un quasi-doublon (0,95) est accepté."
         },
         {
-          "title": "Sécurité",
-          "text": "Les articles entrent dans les prompts comme des données balisées, jamais comme des consignes. Les sauvegardes sont chiffrées avant envoi : le serveur n'a que la clé publique."
+          "title": "Architecture",
+          "text": "Un monorepo TypeScript : deux API Fastify, deux applications Next.js, un serveur MCP et un worker. Celui-ci traite plus de 60 types de tâches en file BullMQ."
         },
         {
           "title": "Fiabilité et tests",
           "text": "Plus de 1 000 tests, dont ceux de l'API sur de vrais PostgreSQL et Redis. Si aucune tâche n'aboutit pendant 30 minutes alors qu'il en reste en file, le worker est signalé en panne."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les articles entrent dans les prompts comme des données balisées, jamais comme des consignes. Les sauvegardes sont chiffrées avant envoi : le serveur n'a que la clé publique."
+        },
+        {
+          "title": "Accès",
+          "text": "Cinq rôles, double authentification par code ou passkey, journal d'audit et liens de démonstration en lecture seule. Le serveur MCP passe par OAuth."
         }
       ],
       "demoData": true
@@ -116,7 +124,7 @@
         "/images/projects/signal-clair-arnaques.jpg",
         "/images/projects/signal-clair-podcast.jpg"
       ],
-      "pitch": "La vitrine publique de Cortex : chaque jour, l'essentiel de l'actu tech et cyber en français, trié parmi plus de 300 sources.",
+      "pitch": "La partie publique de Cortex : chaque jour, l'essentiel de l'actu tech et cyber en français, trié parmi plus de 350 sources.",
       "role": "Conception et design du site public, pilotage du développement et mise en ligne, sur le moteur de Cortex.",
       "results": [
         "L'essentiel du jour à lire, ou à écouter en podcast",
