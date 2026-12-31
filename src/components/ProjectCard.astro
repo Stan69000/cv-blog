@@ -1,5 +1,6 @@
 ---
 import { formatProjectDate, hasDetailPage, type Project } from '../data/projects';
+import { getTeaser } from '../data/teasers';
 
 interface Props {
   project: Project;
@@ -11,6 +12,7 @@ const detailHref = hasDetailPage(project) ? `/projets/${project.slug}/` : null;
 const titleHref = detailHref ?? project.url;
 const isExternalTitle = !detailHref && Boolean(project.url);
 const image = project.images[0];
+const teaser = getTeaser(project.slug);
 const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
 ---
 
@@ -20,6 +22,22 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
       <img src={image} alt="" loading={variant === 'featured' ? 'eager' : 'lazy'} decoding="async" />
     ) : (
       <span class="project-thumb__placeholder" aria-hidden="true">{project.name}</span>
+    )}
+    {teaser && (
+      <video
+        class="project-teaser"
+        src={teaser.src}
+        style={`background:${teaser.background}`}
+        width="1280"
+        height="800"
+        preload="none"
+        muted
+        loop
+        playsinline
+        disablepictureinpicture
+        tabindex="-1"
+        aria-hidden="true"
+      />
     )}
   </div>
 
@@ -45,6 +63,10 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
     </h3>
 
     <p class="project-pitch">{project.pitch}</p>
+
+    {project.service && (
+      <p class="project-change"><strong>Ce que ça change</strong> {project.service.change}</p>
+    )}
 
     {variant === 'featured' && project.results.length > 0 && (
       <ul class="project-results" aria-label={`Résultats de ${project.name}`}>
@@ -145,6 +167,20 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
     transform: scale(1.03);
   }
 
+  .project-teaser {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 350ms ease;
+  }
+
+  .project-teaser[data-playing] {
+    opacity: 1;
+  }
+
   .project-thumb__placeholder {
     position: absolute;
     inset: 0;
@@ -218,6 +254,21 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
 
   .project-card--featured .project-pitch {
     font-size: 1.08rem;
+  }
+
+  .project-change {
+    margin: 0;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--accent);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .project-change strong {
+    display: block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .project-results {

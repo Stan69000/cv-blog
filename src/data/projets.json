@@ -43,18 +43,20 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/cortex-accueil.jpg",
+      "screenshot": "/images/projects/cortex-topo.jpg",
       "images": [
-        "/images/projects/cortex-accueil.jpg",
-        "/images/projects/cortex-phishing.jpg"
+        "/images/projects/cortex-topo.jpg",
+        "/images/projects/cortex-signalements.jpg",
+        "/images/projects/cortex-couts.jpg",
+        "/images/projects/cortex-tableau.jpg"
       ],
-      "pitch": "Une plateforme de veille complète : elle lit des centaines de sources, les regroupe par sujet avec l'IA et sert le résultat à une équipe, à un site public ou à un assistant IA.",
+      "pitch": "Une plateforme de veille complète : elle lit des centaines de sources, les regroupe par sujet avec l'IA et sert le résultat à une équipe, à un site public ou à un assistant IA.",
       "role": "Idée, conception produit et architecture. Développement piloté avec Claude et ChatGPT, mise en production et exploitation sur mon VPS.",
       "results": [
-        "Plus de 90 000 articles collectés et dédupliqués depuis avril 2026 : RSS, newsletters, podcasts, YouTube, Reddit, GitHub, CVE",
+        "Plus de 90 000 articles collectés et dédupliqués depuis avril 2026 : RSS, newsletters, podcasts, YouTube, Reddit, GitHub, CVE",
         "Multi-équipes avec 5 rôles, double authentification TOTP et passkeys, journal d'audit",
-        "Serveur MCP de plus de 60 outils, utilisable depuis Claude, Cursor ou tout client MCP",
-        "Coûts IA suivis par fournisseur et par modèle, budget plafonné à 20 € par mois"
+        "Serveur MCP de plus de 70 outils, utilisable depuis Claude, Cursor ou tout client MCP",
+        "Coûts IA suivis par fournisseur et par modèle, avec des plafonds quotidiens qui suspendent les appels"
       ],
       "tags": [
         "TypeScript",
@@ -63,10 +65,37 @@
         "BullMQ",
         "PostgreSQL",
         "Redis",
+        "Prisma",
         "MCP",
+        "Claude API",
+        "Mistral",
         "Docker"
       ],
-      "story": "Je faisais ma veille tech et cyber à la main, entre flux RSS, newsletters et avis de sécurité. Cortex est né pour automatiser ça, et il est devenu un vrai produit : une plateforme multi-équipes, avec son administration, son API et ses modules métier.\n\nChaque source passe par le même pipeline : récupération, déduplication par empreinte, vectorisation, regroupement des articles qui parlent du même sujet, puis résumé et score de signal par IA. Autour de ce cœur se greffent des modules spécialisés : analyse des messages de phishing (en-têtes SPF/DKIM/DMARC, réputation des liens, OCR des pièces jointes), suivi des CVE (NVD, CISA KEV, EPSS) et rapprochement avec les fact-checks.\n\nCôté produit : invitations et rôles, liens de démo en lecture seule, digest quotidien personnalisé par membre, tableau de bord système, suivi des coûts IA avec projection mensuelle. Un serveur MCP authentifié en OAuth permet d'interroger et de piloter la plateforme depuis un assistant IA.\n\nLe Signal Clair en est la déclinaison publique : le même moteur, ouvert à tous, gratuitement."
+      "story": "Je faisais ma veille tech et cyber à la main, entre flux RSS, newsletters et avis de sécurité. Cortex est né pour automatiser ça, et il est devenu un vrai produit : une plateforme multi-équipes, avec son administration, son API et ses modules métier.\n\nChaque source passe par le même pipeline : récupération, déduplication par empreinte, résumé par IA, vectorisation, puis regroupement des articles qui parlent du même sujet, avec un score selon le nombre et le rôle des sources. Autour de ce cœur se greffent des modules spécialisés : analyse des messages de phishing (en-têtes SPF/DKIM/DMARC, réputation des liens, OCR des pièces jointes), suivi des CVE (NVD, CISA KEV, EPSS) et rapprochement avec les fact-checks.\n\nCôté produit : invitations et rôles, liens de démo en lecture seule, digest quotidien personnalisé par membre, tableau de bord système, suivi des coûts IA avec projection mensuelle. Un serveur MCP authentifié en OAuth permet d'interroger et de piloter la plateforme depuis un assistant IA.\n\nLe Signal Clair en est la déclinaison publique : le même moteur, ouvert à tous, gratuitement.",
+      "service": {
+        "audience": "Une équipe ou une personne qui doit suivre l'actualité tech et cyber.",
+        "problem": "La veille se faisait à la main, entre flux RSS, newsletters et avis de sécurité.",
+        "change": "Lire une fois un sujet couvert par dix articles, recevoir un digest à son goût et interroger sa veille depuis un assistant IA."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Un monorepo TypeScript : deux API Fastify, deux applications Next.js, un serveur MCP et un worker. Celui-ci traite plus de 60 types de tâches en file BullMQ."
+        },
+        {
+          "title": "IA",
+          "text": "Les articles sont comparés par le sens, pas par les mots. Il faut 0,88 de similarité pour rejoindre un sujet ; venant de la même source, seul un quasi-doublon (0,95) est accepté."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les articles entrent dans les prompts comme des données balisées, jamais comme des consignes. Les sauvegardes sont chiffrées avant envoi : le serveur n'a que la clé publique."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Plus de 1 000 tests, dont ceux de l'API sur de vrais PostgreSQL et Redis. Si aucune tâche n'aboutit pendant 30 minutes alors qu'il en reste en file, le worker est signalé en panne."
+        }
+      ],
+      "demoData": true
     },
     {
       "slug": "le-signal-clair",
@@ -80,15 +109,19 @@
       "url": "https://lesignalclair.fr/",
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/le-signal-clair.jpg",
+      "screenshot": "/images/projects/signal-clair-accueil.jpg",
       "images": [
-        "/images/projects/le-signal-clair.jpg"
+        "/images/projects/signal-clair-accueil.jpg",
+        "/images/projects/signal-clair-failles.jpg",
+        "/images/projects/signal-clair-arnaques.jpg",
+        "/images/projects/signal-clair-podcast.jpg"
       ],
-      "pitch": "La vitrine publique de Cortex : chaque jour, l'essentiel de l'actu tech et cyber en français, trié parmi plus de 300 sources.",
+      "pitch": "La vitrine publique de Cortex : chaque jour, l'essentiel de l'actu tech et cyber en français, trié parmi plus de 300 sources.",
       "role": "Conception et design du site public, pilotage du développement et mise en ligne, sur le moteur de Cortex.",
       "results": [
-        "Des milliers de sujets triés et archivés depuis mai 2026",
-        "Failles activement exploitées et arnaques signalées remontées en page d'accueil",
+        "L'essentiel du jour à lire, ou à écouter en podcast",
+        "25 guides pour reconnaître une arnaque et savoir quoi faire, relus par l'association",
+        "Les failles exploitées en ce moment, avec ce qu'il faut corriger",
         "Gratuit et sans publicité, porté par l'association Le Singe du Numérique"
       ],
       "tags": [
@@ -96,10 +129,35 @@
         "Fastify",
         "BullMQ",
         "PostgreSQL",
-        "IA",
+        "Redis",
+        "Claude API",
+        "Mistral",
         "Docker"
       ],
-      "story": "L'actu tech et cyber arrive de partout, et la plupart des gens n'ont ni le temps ni l'envie de tout lire. Le Signal Clair fait ce tri à leur place : les articles qui racontent la même histoire sont regroupés, résumés, et seuls les sujets qui comptent remontent.\n\nLe site est sorti en octobre 2026. Il s'appuie sur Cortex, la plateforme de veille que je construis depuis avril 2026 : ingestion, regroupement par IA, détection des arnaques et suivi des failles viennent de là.\n\nLe projet est bénévole et porté par l'association Le Singe du Numérique. Les résumés sont générés automatiquement, sans relecture humaine, et le site le dit clairement."
+      "story": "L'actu tech et cyber arrive de partout, et la plupart des gens n'ont ni le temps ni l'envie de tout lire. Le Signal Clair fait ce tri à leur place : les articles qui racontent la même histoire sont regroupés, résumés, et seuls les sujets qui comptent remontent.\n\nLe site est sorti en octobre 2026. Il s'appuie sur Cortex, la plateforme de veille que je construis depuis avril 2026 : ingestion, regroupement par IA, détection des arnaques et suivi des failles viennent de là.\n\nLe projet est bénévole et porté par l'association Le Singe du Numérique. Les résumés de l'actualité sont générés automatiquement, sans relecture humaine, et le site le dit clairement. Les guides et les arnaques signalées, eux, sont relus avant d'être publiés.",
+      "service": {
+        "audience": "Toute personne qui veut suivre le numérique sans tout lire, du particulier au pro de l'IT.",
+        "problem": "L'actu arrive de partout, et la plupart des gens n'ont ni le temps ni l'envie de tout trier.",
+        "change": "Lire ou écouter l'essentiel du jour, vérifier une arnaque dans un guide pas à pas et transférer un e-mail suspect."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Next.js lit une API Fastify réservée au public, séparée de celle de l'équipe. Pour les calculs lents, le cache sert l'ancienne valeur pendant que la nouvelle se prépare."
+        },
+        {
+          "title": "IA",
+          "text": "Un sujet n'est publié automatiquement que si au moins deux sources en parlent. Pour les cyberattaques, l'IA doit citer l'article mot pour mot, sinon la déclaration est rejetée."
+        },
+        {
+          "title": "Données",
+          "text": "L'identité de qui transmet une arnaque est masquée à la réception, puis à nouveau à l'affichage. Une capture d'écran ne sort que si un humain l'a relue et autorisée."
+        },
+        {
+          "title": "Fiabilité",
+          "text": "Une sonde teste quatre points du site toutes les 10 minutes et alerte au deuxième échec de suite. Le podcast ne sort que si sa retranscription correspond au script."
+        }
+      ]
     },
     {
       "slug": "studio-stan",
@@ -113,27 +171,56 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/studio-stan.jpg",
+      "screenshot": "/images/projects/studio-accueil.jpg",
       "images": [
-        "/images/projects/studio-stan.jpg"
+        "/images/projects/studio-accueil.jpg",
+        "/images/projects/studio-articles.jpg",
+        "/images/projects/studio-calendrier.jpg",
+        "/images/projects/studio-mediatheque.jpg"
       ],
-      "pitch": "Mon back-office maison : une seule interface pour éditer, publier et déployer quatre de mes sites, des photos aux articles relus par IA.",
+      "pitch": "Mon back-office maison : une seule interface pour éditer, publier et déployer quatre de mes sites, des photos aux articles relus par IA.",
       "role": "Conception et choix techniques, développement piloté avec l'IA, hébergement sur mon VPS.",
       "results": [
-        "Quatre sites pilotés au même endroit : galerie photo, association, site d'une naturopathe et ce site",
-        "Connexion par passkey ou TOTP, sessions révocables côté serveur, journal d'audit",
-        "Workflow éditorial de l'association : statuts, vérification de la charte, relecture par Claude, publication automatique",
-        "Médiathèque partagée, sauvegarde quotidienne et déploiement Git sans quitter l'interface"
+        "Quatre sites pilotés au même endroit : galerie photo, association, site d'une naturopathe et ce site",
+        "Circuit éditorial de l'association : statuts, charte vérifiée, relecture par Claude, publication programmée",
+        "Lettre d'information, réseaux sociaux et votes en direct pendant les ateliers, depuis la même interface",
+        "Connexion par passkey ou TOTP, journal d'audit et sauvegarde chiffrée chaque nuit"
       ],
       "tags": [
         "Next.js",
         "TypeScript",
         "SQLite",
         "WebAuthn",
-        "Docker",
-        "Claude API"
+        "WebSocket",
+        "Claude API",
+        "GitHub Actions",
+        "Docker"
       ],
-      "story": "Avec plusieurs sites statiques à faire vivre, je jonglais entre des CMS différents, Notion, des fichiers Markdown et des commandes de déploiement. Studio Stan remplace tout ça par une seule interface.\n\nChaque site y a son espace : photos, séries et tags pour la galerie, pages et tarifs pour le site de Natur' Au Féminin, articles et réglages pour ce site. Les modifications sont écrites directement dans le dépôt Git du site concerné, puis déployées.\n\nPour Le Singe du Numérique, l'admin porte tout le circuit éditorial : un article passe de brouillon à publié en suivant des statuts, une pré-vérification de la charte, puis une relecture par Claude qui propose une version corrigée, un score, une description et des tags.\n\nL'accès est protégé par passkey ou code TOTP, avec un journal d'audit et une sauvegarde automatique chaque nuit. L'application tourne en Docker derrière Caddy, sur un VPS que j'administre."
+      "story": "Avec plusieurs sites statiques à faire vivre, je jonglais entre des CMS différents, Notion, des fichiers Markdown et des commandes de déploiement. Studio Stan remplace tout ça par une seule interface.\n\nChaque site y a son espace : photos, séries et tags pour la galerie, pages et tarifs pour le site de Natur' Au Féminin, articles et réglages pour ce site. Pour trois sites, les modifications sont écrites directement dans le dépôt Git, puis déployées ; le quatrième lit son contenu par une API.\n\nPour Le Singe du Numérique, l'admin porte tout le circuit éditorial : un article passe de brouillon à publié en suivant des statuts, une pré-vérification de la charte, puis une relecture par Claude qui propose une version corrigée, un score, une description et des tags.\n\nL'accès est protégé par passkey ou code TOTP, avec un journal d'audit et une sauvegarde automatique chaque nuit. L'application tourne en Docker derrière Caddy, sur un VPS que j'administre.",
+      "service": {
+        "audience": "Les personnes qui font vivre quatre sites, dont une association et une naturopathe.",
+        "problem": "Chaque site avait ses outils : plusieurs CMS, Notion, des fichiers et des commandes de déploiement.",
+        "change": "Écrire, faire relire, programmer et mettre en ligne depuis un seul écran, y compris sur téléphone, sans ligne de commande."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Trois sites sont modifiés dans leur dépôt Git, le quatrième lit son contenu par API. Les opérations Git d'un même dépôt passent l'une après l'autre, pour ne jamais se croiser."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les jeux publiés tournent dans un bac à sable, sans accès à la session de l'admin. Les actions sensibles redemandent une passkey ou un code, et les sauvegardes sont chiffrées."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Plus de 1 500 tests en CI. Plus de 20 tâches planifiées sont surveillées : un e-mail part si l'une échoue, mais aussi si elle ne démarre pas ou reste bloquée."
+        },
+        {
+          "title": "Temps réel",
+          "text": "En atelier, les votes des téléphones passent par un service WebSocket séparé, avec des salles gardées en mémoire. S'il redémarre, l'animateur continue à main levée."
+        }
+      ],
+      "demoData": true
     },
     {
       "slug": "rgaa-audit",
@@ -144,27 +231,52 @@
       "startedAt": "2026-04-01",
       "startPrecision": "month",
       "status": "ongoing",
-      "url": "https://stan69000.github.io/rgaa-audit/",
+      "url": "https://lesingedunumerique.fr/outils/rgaa-audit/",
       "repoUrl": "https://github.com/Stan69000/rgaa-audit",
       "extensionUrl": "https://chromewebstore.google.com/detail/rgaa-audit/aiaiblaemmjcfeeobpjagdajbgbcabai",
-      "screenshot": "/images/projects/rgaa-audit.jpg",
+      "screenshot": "/images/projects/rgaa-audit-page.jpg",
       "images": [
-        "/images/projects/rgaa-audit.jpg"
+        "/images/projects/rgaa-audit-page.jpg"
       ],
-      "pitch": "Un auditeur RGAA open source : une extension Chrome pour tester en direct, une CLI pour automatiser les contrôles.",
+      "pitch": "Un auditeur RGAA open source : une extension Chrome pour tester en direct, une CLI pour automatiser les contrôles.",
       "role": "Conception, pilotage du développement, tests et publication sur le Chrome Web Store.",
       "results": [
-        "Extension publiée sur le Chrome Web Store, utilisable sans installation technique",
-        "Critères RGAA 4.1 regroupés par thématique pour avancer pas à pas pendant un audit",
-        "CLI Playwright pour lancer les vérifications automatiques depuis le terminal"
+        "Un premier bilan automatique de la page, en un clic dans Chrome",
+        "Une vérification guidée, avec une question à la fois en langage clair",
+        "Ligne de commande publiée sur npm, pour automatiser les contrôles",
+        "Extension disponible sur le Chrome Web Store"
       ],
       "tags": [
         "Accessibilité",
-        "RGAA 4.1",
+        "RGAA 4.1.2",
         "Extension Chrome",
-        "Playwright"
+        "Playwright",
+        "npm"
       ],
-      "story": "Un audit RGAA, c'est une centaine de critères, un référentiel touffu et des outils souvent pensés pour des experts. Résultat : beaucoup d'équipes repoussent l'audit à la toute fin du projet, quand corriger coûte le plus cher.\n\nRGAA Audit prend le problème par les deux bouts. L'extension Chrome guide l'audit manuel critère par critère, directement sur la page testée. La CLI, basée sur Playwright, automatise les contrôles qui peuvent l'être.\n\nLe code est ouvert pour que d'autres puissent l'adapter à leurs besoins et suivre les évolutions du référentiel."
+      "story": "Un audit RGAA, c'est une centaine de critères, un référentiel touffu et des outils souvent pensés pour des experts. Résultat : beaucoup d'équipes repoussent l'audit à la toute fin du projet, quand corriger coûte le plus cher.\n\nRGAA Audit prend le problème par les deux bouts. L'extension Chrome analyse la page ouverte, puis guide les vérifications qui demandent un œil humain. C'est un pré-audit : il prépare le travail, il ne remplace pas un audit de conformité. La CLI, basée sur Playwright, automatise les contrôles qui peuvent l'être.\n\nLe code est ouvert pour que d'autres puissent l'adapter à leurs besoins et suivre les évolutions du référentiel.",
+      "service": {
+        "audience": "Les équipes web et les associations qui veulent vérifier l'accessibilité d'une page.",
+        "problem": "Le référentiel compte 106 critères et les outils visent les experts : l'audit est souvent repoussé à la fin.",
+        "change": "Obtenir un premier bilan de sa page, puis être guidé par des questions en langage clair pour le reste."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "L'extension Chrome et la ligne de commande partagent un seul moteur de règles, un fichier par thème du RGAA. Les deux outils appliquent donc les mêmes contrôles."
+        },
+        {
+          "title": "Accessibilité",
+          "text": "Sur les 106 critères du RGAA 4.1.2, 28 sont tranchés automatiquement, 20 donnent des indices et 58 restent humains. Un doute est classé « à vérifier », jamais en faute."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Plus de 100 tests, dont une partie dans un vrai Chromium sur des pages pièges : voiles transparents, focus rogné, piège clavier. Un faux positif corrigé y gagne son cas."
+        },
+        {
+          "title": "Sécurité",
+          "text": "L'extension n'accède qu'à l'onglet ouvert, après un clic, et n'envoie rien. Elle ne demande aucun accès permanent aux sites et n'utilise pas le stockage du navigateur."
+        }
+      ]
     },
     {
       "slug": "atelier-du-photographe",
@@ -182,51 +294,106 @@
       "images": [
         "/images/projects/photo-triage.jpg"
       ],
-      "pitch": "Trier une sortie photo au clavier, sans jongler entre les fenêtres du Finder.",
+      "pitch": "Du tri à la livraison d'une série photo, au clavier, sans jongler entre les fenêtres du Finder.",
       "role": "Conception de l'app et du workflow de tri, pilotage du développement SwiftUI, tests sur mes propres séries.",
       "results": [
-        "Tri entièrement au clavier : garder, déplacer, revoir ou rejeter d'une touche",
-        "Métadonnées EXIF affichées pendant le tri (boîtier, objectif, ISO, ouverture, focale)",
-        "Dossiers de destination configurables selon son propre workflow"
+        "Tri entièrement au clavier : garder, déplacer, revoir ou rejeter d'une touche",
+        "Doublons, photos floues et visages repérés sur le Mac, sans envoyer d'image",
+        "Notes lisibles par Lightroom et Capture One",
+        "Assistant de livraison client, avec rapport PDF"
       ],
       "tags": [
         "SwiftUI",
         "macOS",
+        "Vision",
         "MVVM",
-        "EXIF"
+        "XMP"
       ],
-      "story": "Après une sortie photo, il y a souvent plusieurs centaines d'images à trier. Les logiciels complets sont lourds pour ça, et le Finder oblige à enchaîner les glisser-déposer entre fenêtres.\n\nJ'ai donc conçu une app macOS native qui fait une seule chose : faire défiler les photos et les envoyer au bon endroit d'une touche. Les infos de prise de vue s'affichent à côté de l'image pour décider vite, et les accès fichiers passent par le système de sécurité de macOS."
+      "story": "Après une sortie photo, il y a souvent plusieurs centaines d'images à trier. Les logiciels complets sont lourds pour ça, et le Finder oblige à enchaîner les glisser-déposer entre fenêtres.\n\nJ'ai donc conçu une app macOS native, d'abord pour une seule chose : faire défiler les photos et les envoyer au bon endroit d'une touche. Elle sait maintenant aussi comparer, noter, repérer les doublons, renommer par lot et préparer une livraison. Les infos de prise de vue s'affichent à côté de l'image pour décider vite, et les accès fichiers passent par le système de sécurité de macOS.",
+      "service": {
+        "audience": "Les photographes qui rentrent avec plusieurs centaines d'images à trier.",
+        "problem": "Le Finder oblige à enchaîner les glisser-déposer, et les logiciels complets sont lourds pour un simple tri.",
+        "change": "Garder, écarter ou classer chaque photo d'une touche, revenir en arrière, puis préparer le dossier à livrer."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Application macOS native en SwiftUI, organisée en MVVM, avec plus de 20 services séparés de l'interface. Elle n'utilise que les briques d'Apple, sans bibliothèque externe."
+        },
+        {
+          "title": "IA",
+          "text": "Vision, la brique d'analyse d'images d'Apple, repère sur le Mac les visages et les photos presque identiques. La netteté est notée par un calcul de contraste local."
+        },
+        {
+          "title": "Sécurité",
+          "text": "L'app tourne dans le bac à sable de macOS, sans autorisation réseau. Elle n'accède qu'aux dossiers choisis par l'utilisateur, et les photos restent sur le Mac."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Un remplacement garde l'ancien fichier de côté et le restaure en cas d'échec ; les déplacements s'annulent. Plus de 50 tests passent sur macOS à chaque pull request."
+        }
+      ]
     },
     {
       "slug": "quizeo",
-      "type": "App macOS",
+      "type": "Plateforme web",
       "name": "Quizeo",
       "draft": false,
       "featured": false,
       "startedAt": "2026-05-01",
       "startPrecision": "month",
       "status": "ongoing",
-      "url": null,
+      "url": "https://quiz.stan-bouchet.fr/demo",
       "repoUrl": "https://github.com/Stan69000/Quizeo",
       "extensionUrl": "",
-      "screenshot": "/images/projects/quizeo.jpg",
+      "screenshot": "/images/projects/quizeo-danse.jpg",
       "images": [
-        "/images/projects/quizeo.jpg"
+        "/images/projects/quizeo-danse.jpg",
+        "/images/projects/quizeo-course.jpg",
+        "/images/projects/quizeo-grand-huit.jpg",
+        "/images/projects/quizeo-jeux.jpg"
       ],
-      "pitch": "Un blind test musique, cinéma et séries qui tient dans une seule app, même hors ligne.",
-      "role": "Conception du jeu et pilotage du développement (Tauri, Rust, React).",
+      "pitch": "28 jeux de soirée sur la télé, avec le téléphone de chacun comme manette. Rien à installer : on scanne, on joue.",
+      "role": "Conception des jeux et des règles, pilotage du développement avec l'IA et hébergement sur mon VPS.",
       "results": [
-        "Modes blind test, QCM, chrono et multijoueur",
-        "Musiques téléchargées en local pour jouer sans connexion",
-        "Fiches artistes et œuvres enrichies via Wikipédia et des API musicales"
+        "Un seul code pour toute la soirée : les téléphones suivent d'un jeu à l'autre, avec un classement commun",
+        "16 jeux jouables sans télé, avec les téléphones seuls",
+        "Des robots complètent la partie quand il manque du monde, dans les jeux qui s'y prêtent",
+        "Une démo publique où l'on voit de vraies parties se jouer toutes seules"
       ],
       "tags": [
-        "Tauri",
-        "Rust",
         "React",
-        "TypeScript"
+        "TypeScript",
+        "Node.js",
+        "WebSocket",
+        "Vite",
+        "Docker",
+        "Tauri"
       ],
-      "story": "Organiser un blind test entre amis, c'est souvent une playlist bricolée, un téléphone qui sonne au mauvais moment et quelqu'un qui compte les points sur un coin de table.\n\nQuizeo réunit tout dans une app de bureau légère : choix du thème, téléchargement des extraits, déroulé de la partie et scores. Le projet est en cours, avec de nouveaux modes de jeu au fil des versions."
+      "story": "Un blind test maison, c'est souvent une playlist bricolée, un téléphone qui sonne au mauvais moment et quelqu'un qui compte les points sur un coin de table. La première version de Quizeo était une app de bureau pour s'en passer.\n\nLe projet a grandi jusqu'à devenir une salle de jeux en ligne : la télé sert de plateau, chaque téléphone de manette. On scanne un code, on donne son prénom, et on passe d'un jeu à l'autre sans rien ressaisir. Il y a de quoi dessiner, bluffer, courir, mimer, deviner ou faire deviner, et bien sûr le blind test du début.\n\nLa règle de conception tient en une phrase : le moins d'étapes possible avant de jouer. Un mode sans télé dépanne quand il n'y a pas de grand écran, et des robots complètent les petits groupes.\n\nJouer se fait sur invitation, mais la démo est ouverte à tous.",
+      "service": {
+        "audience": "Des amis ou une famille réunis, à partir de deux joueurs, avec ou sans télé.",
+        "problem": "Un blind test maison, c'était une playlist bricolée et quelqu'un qui compte les points sur un coin de table.",
+        "change": "Scanner un code, donner son prénom et enchaîner 28 jeux. Les points se comptent tout seuls, sans compte ni installation."
+      },
+      "underTheHood": [
+        {
+          "title": "Temps réel",
+          "text": "Un serveur Node.js et WebSocket tient l'horloge et les scores. Les réponses sont chronométrées à leur arrivée, car l'heure d'un téléphone peut être fausse ou truquée."
+        },
+        {
+          "title": "Architecture",
+          "text": "Chaque jeu de société est une classe côté serveur. L'écran reçoit son état complet en un seul message : un téléphone qui se reconnecte reprend sans rien demander."
+        },
+        {
+          "title": "Données",
+          "text": "Aucun compte joueur. Pour suivre ses progrès, le téléphone garde une clé aléatoire et le serveur n'en connaît que l'empreinte. Un profil inutilisé est effacé après un an."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "La CI contrôle plus de 1 300 questions et cartes, puis joue des parties au hasard où des joueurs partent et reviennent. Plus de 80 scénarios se lancent aussi dans Chrome."
+        }
+      ]
     },
     {
       "slug": "astro-a11y",
@@ -237,27 +404,53 @@
       "startedAt": "2026-04-01",
       "startPrecision": "month",
       "status": "ongoing",
-      "url": "https://stan69000.github.io/astro-a11y",
+      "url": "https://lesingedunumerique.fr/outils/astro-a11y/",
       "repoUrl": "https://github.com/Stan69000/astro-a11y",
       "extensionUrl": "",
-      "screenshot": "/images/projects/astro-a11y.jpg",
+      "screenshot": "/images/projects/astro-a11y-page.jpg",
       "images": [
-        "/images/projects/astro-a11y.jpg"
+        "/images/projects/astro-a11y-page.jpg"
       ],
       "pitch": "Un scanner d'accessibilité pour les sites Astro, qui explique quoi corriger au lieu d'empiler les erreurs.",
       "role": "Conception, pilotage du développement et maintenance.",
       "results": [
-        "Analyse des pages rendues avec Playwright et axe-core",
-        "Rapports au choix : terminal, HTML, JSON ou Markdown",
-        "Recommandations rattachées aux critères RGAA et WCAG"
+        "Analyse des pages rendues avec Playwright et axe-core, plus un vrai parcours au clavier",
+        "Chaque problème expliqué en français : qui est gêné, comment corriger",
+        "Rapports au choix : terminal, HTML, JSON ou Markdown",
+        "Une action GitHub qui commente la pull request"
       ],
       "tags": [
         "Accessibilité",
         "Astro",
         "Playwright",
-        "axe-core"
+        "axe-core",
+        "RGAA 4.1.2",
+        "npm"
       ],
-      "story": "Les problèmes d'accessibilité sont beaucoup plus simples à corriger quand on les voit pendant le développement plutôt qu'à l'audit final.\n\nastro-a11y s'intègre au build d'un site Astro, scanne chaque page générée et produit un rapport lisible, avec pour chaque problème une explication et une piste de correction."
+      "story": "Les problèmes d'accessibilité sont beaucoup plus simples à corriger quand on les voit pendant le développement plutôt qu'à l'audit final.\n\nastro-a11y s'intègre au build d'un site Astro, scanne chaque page générée et produit un rapport lisible, avec pour chaque problème une explication et une piste de correction.",
+      "service": {
+        "audience": "Les personnes qui créent des sites Astro, même sans être expertes en accessibilité.",
+        "problem": "Les défauts d'accessibilité se découvrent souvent à l'audit final, quand ils sont plus durs à corriger.",
+        "change": "Voir les problèmes à chaque construction du site, comprendre qui est gêné et comment corriger."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Quatre paquets npm : moteur, rapports, intégration Astro et ligne de commande. Le même moteur sert à la construction du site, au terminal et à l'action GitHub."
+        },
+        {
+          "title": "Accessibilité",
+          "text": "87 règles axe-core sont reliées aux critères RGAA 4.1.2, avec une explication en français et en anglais. De vraies frappes de Tab cherchent aussi les pièges au clavier."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Un site existant peut enregistrer ses défauts connus dans un fichier de référence. Ensuite, seuls les nouveaux font échouer le contrôle, ce qui permet de corriger par étapes."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Pendant un scan, chaque requête du navigateur est filtrée pour protéger le réseau interne. Les paquets sont publiés par GitHub avec preuve d'origine, sans jeton npm stocké."
+        }
+      ]
     },
     {
       "slug": "le-singe-du-numerique",
@@ -271,24 +464,53 @@
       "url": "https://lesingedunumerique.fr/",
       "repoUrl": "https://github.com/Stan69000/lesingedunumerique",
       "extensionUrl": "",
-      "screenshot": "/images/projects/le-singe-du-numerique.jpg",
+      "screenshot": "/images/projects/singe-accueil.jpg",
       "images": [
-        "/images/projects/le-singe-du-numerique.jpg"
+        "/images/projects/singe-accueil.jpg",
+        "/images/projects/singe-jeux.jpg",
+        "/images/projects/singe-bd.jpg",
+        "/images/projects/singe-outils.jpg",
+        "/images/projects/singe-lexique.jpg"
       ],
-      "pitch": "Le site de l'association que j'ai fondée : comprendre le numérique sans jargon, gratuitement, quel que soit son niveau.",
+      "pitch": "Le site de l'association que j'ai fondée : comprendre le numérique sans jargon, gratuitement, quel que soit son niveau.",
       "role": "Fondateur de l'association, responsable des contenus et de la conception du site.",
       "results": [
-        "Le lexique d'Octet : des dizaines de mots du quotidien expliqués avec le bon réflexe",
-        "Des guides pas à pas classés par niveau, et une BD par semaine transcrite en texte",
-        "Alertes arnaques mises à jour en continu, jeux et conte illustré à lire en famille"
+        "Le lexique d'Octet : plus de 200 mots du quotidien expliqués avec le bon réflexe",
+        "Des guides classés par thème, un podcast et une BD par semaine transcrite en texte",
+        "Dix-huit jeux et deux contes illustrés pour apprendre à repérer les pièges",
+        "Des outils pratiques : vérifier un site, réagir à une fuite de données, savoir si l'on est à jour"
       ],
       "tags": [
         "Astro",
         "Accessibilité",
-        "Pédagogie",
-        "Éditorial"
+        "PHP",
+        "GitHub Actions",
+        "Pédagogie"
       ],
-      "story": "Beaucoup de gens décrochent face au numérique, non par manque d'intérêt mais parce que tout est expliqué dans un jargon qui n'est pas le leur. J'ai créé Le Singe du Numérique pour répondre à ça, avec une règle simple : tout est gratuit et pensé pour tous les niveaux.\n\nLe site rassemble plusieurs portes d'entrée selon les envies : un lexique où chaque mot part d'une situation du quotidien, des guides pas à pas, une BD hebdomadaire avec Octet, la mascotte de l'association, des alertes sur les arnaques du moment et des jeux pour apprendre à repérer les pièges.\n\nChaque planche de BD est transcrite en texte, et le site est pensé pour rester léger et lisible sur des appareils modestes."
+      "story": "Beaucoup de gens décrochent face au numérique, non par manque d'intérêt mais parce que tout est expliqué dans un jargon qui n'est pas le leur. J'ai créé Le Singe du Numérique pour répondre à ça, avec une règle simple : tout est gratuit et pensé pour tous les niveaux.\n\nLe site rassemble plusieurs portes d'entrée selon les envies : un lexique où chaque mot part d'une situation du quotidien, des guides pas à pas, une BD hebdomadaire avec Octet, la mascotte de l'association, des alertes sur les arnaques du moment et des jeux pour apprendre à repérer les pièges.\n\nChaque planche de BD est transcrite en texte, et le site est pensé pour rester léger et lisible sur des appareils modestes.",
+      "service": {
+        "audience": "Toute personne que le jargon numérique décourage, et les petites associations.",
+        "problem": "On décroche du numérique parce qu'il est expliqué avec des mots que l'on ne connaît pas.",
+        "change": "Chercher un mot, suivre un guide, repérer une arnaque ou jouer en famille, gratuitement."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Site statique Astro, reconstruit trois fois par jour pour rafraîchir les alertes. Elles viennent du Signal Clair, avec un flux de secours si l'API ne répond pas."
+        },
+        {
+          "title": "Accessibilité",
+          "text": "Chaque pull request est scannée par astro-a11y, mon propre outil : un défaut majeur la fait échouer. Chaque BD est accompagnée de sa transcription en texte."
+        },
+        {
+          "title": "Sécurité",
+          "text": "La construction du site n'a pas accès aux identifiants d'hébergement : un paquet npm piégé ne peut pas les lire. Un contrôle quotidien compare le site en ligne au dernier envoi."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Plus de 180 tests JavaScript couvrent les liens internes, le lexique, les jeux et la lettre. Un jeu oublié ou un lien interne cassé fait échouer la pull request."
+        }
+      ]
     },
     {
       "slug": "stan-bouchet-eu",
@@ -302,25 +524,51 @@
       "url": "https://stan-bouchet.eu/",
       "repoUrl": "https://github.com/Stan69000/portfolio-photo",
       "extensionUrl": "",
-      "screenshot": "/images/projects/stan-bouchet-eu.jpg",
+      "screenshot": "/images/projects/galerie-accueil.jpg",
       "images": [
-        "/images/projects/stan-bouchet-eu.jpg"
+        "/images/projects/galerie-accueil.jpg",
+        "/images/projects/galerie-series.jpg",
+        "/images/projects/galerie-carte.jpg"
       ],
-      "pitch": "Ma galerie photo : plus de 1 000 images rangées en séries, à parcourir au hasard, sur une carte ou au fil des instants du quotidien.",
+      "pitch": "Ma galerie photo : plus de 1 400 images rangées en séries, à parcourir au hasard, sur une carte ou au fil des instants du quotidien.",
       "role": "Photographe. Conception de la galerie et de son administration, pilotage du développement.",
       "results": [
-        "Plus de 1 000 photos publiées, avec une page de statistiques publique",
-        "Plusieurs façons d'explorer : carte, recherche, Instants du quotidien, visite guidée en 12 images",
-        "Installable comme une application sur téléphone et ordinateur (PWA)",
-        "Séries, tags et couvertures gérés depuis une admin sur mesure"
+        "Plus de 1 400 photos publiées, avec une page de statistiques publique",
+        "Plusieurs façons d'explorer : carte, recherche, Instants du quotidien, visite guidée en 12 images",
+        "Galeries privées pour les proches et les clients : choix, commentaires et téléchargement",
+        "Installable comme une application sur téléphone et ordinateur (PWA)"
       ],
       "tags": [
         "Astro",
         "PWA",
         "Node.js",
+        "kDrive",
         "Photographie"
       ],
-      "story": "Les plateformes photo imposent leurs règles : compression, algorithmes, publicité. Je voulais un endroit à moi, où les images passent avant l'interface.\n\nLa galerie a beaucoup grandi depuis la première version : un accueil qui tire une photo au hasard, des séries, des Instants publiés au fil des jours, une carte, une recherche, une visite guidée pour une première découverte et une page qui donne les chiffres de la galerie. Elle s'installe comme une application, sans rien stocker hors ligne.\n\nCôté coulisses, tout se publie depuis Studio Stan, l'administration centralisée qui gère aussi mes autres sites."
+      "story": "Les plateformes photo imposent leurs règles : compression, algorithmes, publicité. Je voulais un endroit à moi, où les images passent avant l'interface.\n\nLa galerie a beaucoup grandi depuis la première version : un accueil qui tire une photo au hasard, des séries, des Instants publiés au fil des jours, une carte, une recherche, une visite guidée pour une première découverte et une page qui donne les chiffres de la galerie. Elle s'installe comme une application, sans rien stocker hors ligne.\n\nCôté coulisses, tout se publie depuis Studio Stan, l'administration centralisée qui gère aussi mes autres sites.",
+      "service": {
+        "audience": "Les visiteurs curieux de photo, et les proches ou clients qui attendent leurs images.",
+        "problem": "Les plateformes photo imposent leur compression, leurs algorithmes et leur publicité.",
+        "change": "Se promener dans les séries, ou ouvrir une galerie privée pour choisir et télécharger ses photos."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Chaque photo a sa fiche texte versionnée dans Git. Astro en tire un site statique : les pages publiques sont préparées d'avance, sans base de données à interroger."
+        },
+        {
+          "title": "Données",
+          "text": "Les images sont stockées sur kDrive, dans une version miniature, une web et une zoom. Un relais les diffuse, mais refuse les originaux et les photos non publiées."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les galeries privées s'ouvrent avec un code, sur une adresse séparée du site public. Le client y choisit, commente et télécharge ses photos, sans créer de compte."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Un relais Python envoie des photos vers un téléviseur Samsung Frame. Il n'établit que des connexions sortantes, donc aucun port n'est à ouvrir sur la box."
+        }
+      ]
     },
     {
       "draft": false,
@@ -330,29 +578,57 @@
       "url": "https://rvaz.fr/",
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/rvaz.jpg",
+      "screenshot": "/images/projects/rvaz-accueil.jpg",
       "images": [
-        "/images/projects/rvaz.jpg"
+        "/images/projects/rvaz-accueil.jpg",
+        "/images/projects/rvaz-reportages.jpg",
+        "/images/projects/rvaz-partenaires.jpg"
       ],
       "slug": "rvaz",
       "type": "Création web",
       "name": "RVAz, la Radio du Val d'Azergues",
       "startedAt": "2026-06-01",
-      "pitch": "Le site de la web TV associative du Val d'Azergues : reportages, agenda, partenaires et un espace membres pour la trentaine de bénévoles.",
-      "role": "Bénévole à RVAz : conception, pilotage du développement et hébergement du site.",
+      "pitch": "Le site de la web radio associative du Val d'Azergues : reportages, agenda, partenaires et un espace membres pour la trentaine de bénévoles.",
+      "role": "Bénévole à RVAz : conception, pilotage du développement et hébergement du site.",
       "results": [
         "Pages composées de blocs activables depuis l'administration, sans toucher au code",
-        "Espace membres : documents internes, formations, idées de sujets, demandes d'adhésion",
-        "Cinq rôles, du superadmin à l'annonceur qui gère ses propres campagnes",
-        "Mesure d'audience anonyme hébergée par l'association, sans cookie de suivi"
+        "Espace membres : documents, formations, prêt de matériel, agenda avec inscriptions, carte de membre",
+        "Chaque vidéo YouTube devient un article en brouillon, prêt à être relu",
+        "Sept rôles, du superadmin au partenaire, et une mesure d'audience sans cookie ni outil tiers"
       ],
       "tags": [
         "Next.js",
         "Payload CMS",
         "PostgreSQL",
+        "TypeScript",
+        "API YouTube",
+        "API HelloAsso",
         "Docker"
       ],
-      "story": "RVAz est une web TV locale et associative : une trentaine de bénévoles filment et racontent l'actualité de la vallée d'Azergues. Il lui fallait un site à la hauteur, que l'équipe puisse faire vivre sans dépendre d'une seule personne.\n\nLe site repose sur Next.js et Payload CMS. Chaque page est un assemblage de blocs (reportages, vidéos, agenda, partenaires, équipe) que les bénévoles activent et réordonnent depuis l'administration. Le thème lui-même se règle sans toucher au code.\n\nDerrière la partie publique, un espace membres centralise la vie de l'association : documents internes, formations, idées de sujets, programme et demandes d'adhésion. La mesure d'audience est anonyme et hébergée par l'association. Ce projet prolonge la mise en place de Google Workspace que j'avais menée pour RVAz."
+      "story": "RVAz est une web radio locale et associative : une trentaine de bénévoles filment et racontent l'actualité de la vallée d'Azergues. Il lui fallait un site à la hauteur, que l'équipe puisse faire vivre sans dépendre d'une seule personne.\n\nLe site repose sur Next.js et Payload CMS. Chaque page est un assemblage de blocs (reportages, vidéos, agenda, partenaires, équipe) que les bénévoles activent et réordonnent depuis l'administration. Le thème lui-même se règle sans toucher au code.\n\nDerrière la partie publique, un espace membres centralise la vie de l'association : documents internes, formations, idées de sujets, prêt de matériel et demandes d'adhésion. La mesure d'audience est anonyme et reste sur le site. Ce projet prolonge la mise en place de Google Workspace que j'avais menée pour RVAz.",
+      "service": {
+        "audience": "Les bénévoles de l'association, ses adhérents, ses partenaires et les habitants de la vallée.",
+        "problem": "L'équipe avait besoin d'un site qu'elle puisse faire vivre sans dépendre d'une seule personne.",
+        "change": "Publier un reportage, emprunter du matériel, s'inscrire à un événement ou retrouver un document, avec un seul compte."
+      },
+      "underTheHood": [
+        {
+          "title": "Données",
+          "text": "Payload CMS sur PostgreSQL : plus de 40 collections et plus de 100 migrations versionnées. Pages et articles ont leurs brouillons, et un article peut être programmé."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Chaque nouvelle vidéo YouTube devient un article en brouillon, avec description et image. Le nombre créé par passage est plafonné et rien ne paraît sans relecture."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Un don ou une adhésion n'est enregistré qu'après relecture de la commande chez HelloAsso. La mesure d'audience ne garde ni adresse IP, ni cookie, ni navigateur."
+        },
+        {
+          "title": "Exploitation",
+          "text": "Chaque déploiement sauvegarde la base, joue les migrations et attend que le site réponde. En cas d'échec, l'image précédente est remise en service."
+        }
+      ]
     },
     {
       "slug": "natur-au-feminin",
@@ -366,23 +642,51 @@
       "url": "https://naturaufeminin.fr/",
       "repoUrl": "https://github.com/Stan69000/natureaufeminin",
       "extensionUrl": "",
-      "screenshot": "/images/projects/natur-au-feminin.jpg",
+      "screenshot": "/images/projects/naturaufeminin-accueil.jpg",
       "images": [
-        "/images/projects/natur-au-feminin.jpg"
+        "/images/projects/naturaufeminin-accueil.jpg",
+        "/images/projects/naturaufeminin-prestations.jpg",
+        "/images/projects/naturaufeminin-tarifs.jpg"
       ],
-      "pitch": "Refonte du site d'une naturopathe installée depuis 2016 : moins de pages, un parcours plus direct.",
+      "pitch": "Refonte du site d'une naturopathe installée depuis 2016 : quitter WordPress pour un parcours plus direct.",
       "role": "Refonte UX/UI, pilotage du développement Astro et mise en ligne.",
       "results": [
         "Arborescence réorganisée autour des accompagnements proposés",
         "Pages, tarifs et actualités gérés depuis Studio Stan, mon admin centralisée",
-        "Mise en page repensée pour la lecture sur mobile"
+        "Pages par commune pour être trouvée dans l'Ouest lyonnais",
+        "Anciennes adresses redirigées une à une vers les nouvelles pages"
       ],
       "tags": [
+        "Astro",
         "Refonte",
         "UX",
-        "Astro"
+        "SEO local",
+        "GitHub Actions"
       ],
-      "story": ""
+      "story": "",
+      "service": {
+        "audience": "Une naturopathe, et les femmes qui cherchent un accompagnement près de chez elles.",
+        "problem": "L'ancien site WordPress demandait une refonte pour mener plus directement aux accompagnements proposés.",
+        "change": "Trouver un accompagnement, ses tarifs et la prise de rendez-vous. Textes et actualités se modifient depuis l'admin."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Site statique Astro, alimenté par l'API de l'admin au moment de la construction. Si l'admin est indisponible, la construction échoue plutôt que de publier un site incomplet."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Plus de 20 redirections permanentes mènent les anciennes adresses WordPress vers les nouvelles pages, pour garder les liens déjà connus de Google."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les textes venus de l'admin sont filtrés par une liste de balises autorisées. Le formulaire de contact combine contrôle anti-robot et limite d'envois."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Chaque pull request vérifie les types et construit le site avec des contenus de test fixes. CodeQL et une recherche de secrets complètent le contrôle."
+        }
+      ]
     },
     {
       "slug": "google-workspace-rvaz",
@@ -414,7 +718,13 @@
         "Gouvernance",
         "Conduite du changement"
       ],
-      "story": ""
+      "story": "",
+      "service": {
+        "audience": "Les bénévoles d'une radio associative.",
+        "problem": "L'association fonctionnait avec les comptes personnels de chacun.",
+        "change": "Chaque équipe a son espace partagé, et chacun a les accès que son rôle demande."
+      },
+      "underTheHood": []
     },
     {
       "slug": "stan-bouchet-com",
@@ -428,11 +738,12 @@
       "url": "https://stan-bouchet.com/",
       "repoUrl": "https://github.com/Stan69000/cv-blog",
       "extensionUrl": "",
-      "screenshot": "/images/projects/stan-bouchet-com.jpg",
+      "screenshot": "/images/projects/stan-bouchet-accueil.jpg",
       "images": [
-        "/images/projects/stan-bouchet-com.jpg"
+        "/images/projects/stan-bouchet-accueil.jpg",
+        "/images/projects/stan-bouchet-parcours.jpg"
       ],
-      "pitch": "Ce site : parcours, projets, engagement et blog réunis au même endroit.",
+      "pitch": "Ce site : parcours, projets, engagement et blog réunis au même endroit.",
       "role": "Conception, design et pilotage du développement.",
       "results": [
         "Contenus pilotés depuis Studio Stan, mon admin qui gère aussi trois autres sites",
@@ -440,9 +751,34 @@
       ],
       "tags": [
         "Astro",
-        "Design system"
+        "TypeScript",
+        "Accessibilité",
+        "GitHub Actions"
       ],
-      "story": ""
+      "story": "",
+      "service": {
+        "audience": "Les recruteurs, et toute personne qui veut savoir ce que je fais.",
+        "problem": "Parcours, projets, engagement associatif et articles n'étaient pas réunis au même endroit.",
+        "change": "Lire le parcours, voir les projets en détail et imprimer le CV depuis une seule adresse."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Site statique Astro. Les textes sont des fichiers JSON et Markdown versionnés dans Git : l'admin y enregistre ses modifications, puis GitHub reconstruit et publie le site."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Les années d'expérience sont calculées à la construction, à partir des dates de début. Une reconstruction automatique chaque mois les garde justes sans retouche."
+        },
+        {
+          "title": "Accessibilité",
+          "text": "Lien d'évitement, focus visible au clavier et animations réduites si le système le demande. Le thème suit le réglage de l'appareil, puis retient le choix du visiteur."
+        },
+        {
+          "title": "Exploitation",
+          "text": "L'audience est mesurée sans cookie ni service tiers. Chaque jour, un contrôle compare les fichiers en ligne aux empreintes du dernier déploiement et signale tout écart."
+        }
+      ]
     },
     {
       "draft": false,
@@ -452,30 +788,54 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/tablee.jpg",
+      "screenshot": "/images/projects/tablee-app.jpg",
       "images": [
-        "/images/projects/tablee.jpg"
+        "/images/projects/tablee-app.jpg"
       ],
       "slug": "tablee",
       "type": "Application PWA",
       "name": "Tablée",
       "startedAt": "2026-06-01",
-      "pitch": "Menu de la semaine, liste de courses, prix et péremptions : les repas de la famille gérés au même endroit.",
+      "pitch": "Menu de la semaine, liste de courses, prix et péremptions : les repas de la famille gérés au même endroit.",
       "role": "Conception et pilotage du développement (usage familial privé).",
       "results": [
         "Tickets de caisse et recettes importés depuis une photo, grâce à Claude",
-        "Menu de la semaine généré selon qui est là, les régimes, le budget et ce qui va périmer",
-        "Historique des prix pour savoir où acheter quoi au meilleur tarif",
-        "Données nutritionnelles CIQUAL et Open Food Facts, rappels avant péremption"
+        "Menu de la semaine proposé selon qui est là, les régimes, le budget et ce qui va périmer",
+        "Historique des prix, et bilan entre le budget prévu et le ticket réel",
+        "Stock par zone de la maison, avec rappels avant péremption"
       ],
       "tags": [
         "Next.js",
-        "Prisma",
         "PostgreSQL",
+        "Prisma",
         "Claude API",
         "PWA"
       ],
-      "story": "Gérer les repas en famille, c'est une suite de petites frictions : qui est là ce soir, ce qu'il reste au frigo, ce qu'on rachète, combien on a dépensé, si le yaourt passe encore. Les apps de recettes sont trop généralistes, les tableurs trop rigides.\n\nTablée réunit tout dans une PWA pensée pour le téléphone : menu de la semaine, liste de courses rangée par magasin et par rayon, suivi des prix et des tickets, stock et péremptions, sorties au restaurant.\n\nClaude intervient à deux endroits précis : lire les tickets de caisse et importer une recette depuis un texte ou une photo. Le reste, génération des menus comme calcul des courses, repose sur des règles déterministes nourries par les vraies habitudes de la famille."
+      "story": "Gérer les repas en famille, c'est une suite de petites frictions : qui est là ce soir, ce qu'il reste au frigo, ce qu'on rachète, combien on a dépensé, si le yaourt passe encore. Les apps de recettes sont trop généralistes, les tableurs trop rigides.\n\nTablée réunit tout dans une PWA pensée pour le téléphone : menu de la semaine, liste de courses rangée par magasin et par rayon, suivi des prix et des tickets, stock et péremptions, sorties au restaurant.\n\nClaude intervient là où il fait gagner de la saisie : lire les tickets de caisse, importer une recette depuis un texte ou une photo, comprendre un ajout dicté à voix haute. La génération des menus et le calcul des courses, eux, reposent sur des règles, sans IA, nourries par les vraies habitudes de la famille.",
+      "service": {
+        "audience": "Une famille qui prépare ses menus et ses courses ensemble.",
+        "problem": "Savoir qui est là, ce qu'il reste au frigo, quoi racheter et combien on dépense demandait de tout suivre à la main.",
+        "change": "Chacun dit quand il mange à la maison, puis le menu et la liste de courses tiennent compte du stock et des prix relevés."
+      },
+      "underTheHood": [
+        {
+          "title": "IA",
+          "text": "Claude Haiku lit les tickets, structure les recettes et comprend les ajouts vocaux. Pour les tickets et recettes, la réponse passe par un schéma imposé, pas par du texte libre."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Le menu et les prix ne dépendent pas de l'IA. Un prix est la médiane des trois derniers relevés, pour qu'une promotion isolée ne fausse pas le budget."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "La logique métier est écrite en fonctions pures, séparées des accès à la base. Plus de 650 tests et le contrôle des types passent sur chaque pull request."
+        },
+        {
+          "title": "Exploitation",
+          "text": "L'image Docker est construite par GitHub, pas par le serveur. Chaque déploiement sauvegarde la base et remet l'image précédente si l'application ne répond pas."
+        }
+      ],
+      "demoData": true
     },
     {
       "draft": false,
@@ -485,29 +845,54 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/royaume-de-victoria.jpg",
+      "screenshot": "/images/projects/royaume-accueil.jpg",
       "images": [
-        "/images/projects/royaume-de-victoria.jpg"
+        "/images/projects/royaume-accueil.jpg",
+        "/images/projects/royaume-exercice.jpg"
       ],
       "slug": "royaume-de-victoria",
       "type": "Application PWA",
       "name": "Le Royaume de Victoria",
       "startedAt": "2026-07-01",
-      "pitch": "Une app de révision du CE2 vers le CM1, sur tablette, hors ligne, sans compte et sans publicité.",
+      "pitch": "Une app de révision du CE2 vers le CM1, sur tablette, hors ligne, sans inscription et sans publicité.",
       "role": "Conception pédagogique, choix des sources officielles, pilotage du développement et des tests.",
       "results": [
         "Contenus adossés aux programmes officiels en vigueur (BO 2024 et 2026)",
-        "Exercices générés avec leur réponse calculée : aucune réponse saisie à la main",
-        "Plus de 8 000 exercices contrôlés automatiquement avant chaque mise à jour",
+        "Exercices de calcul générés avec leur réponse : elle sort de l'opération elle-même",
+        "Plus de 10 000 exercices contrôlés automatiquement avant chaque mise à jour",
         "Explications adaptées à chaque type d'erreur et trois indices gradués"
       ],
       "tags": [
-        "PWA",
+        "PWA hors ligne",
         "TypeScript",
-        "Pédagogie",
-        "Tests"
+        "React",
+        "Vitest",
+        "Pédagogie"
       ],
-      "story": "L'exigence de départ était simple : ne jamais faire réviser une notion fausse. Or les programmes de maths, de français et d'histoire-géographie ont changé entre 2024 et 2026, et la plupart des fiches en circulation sont périmées.\n\nLes seules sources sont donc les textes officiels. Chaque exercice est rattaché à une compétence du programme, et produit par un générateur qui calcule lui-même la bonne réponse. Une suite de tests passe en revue des milliers d'exercices avant chaque mise à jour.\n\nCôté pédagogie, on ne dit jamais seulement « faux » : chaque erreur prévisible déclenche son explication, et le dernier indice permet toujours de réussir. Pas de vies, pas de score qui baisse, pas de chronomètre imposé."
+      "story": "L'exigence de départ était simple : ne jamais faire réviser une notion fausse. Or les programmes de maths, de français et d'histoire-géographie ont changé entre 2024 et 2026, et la plupart des fiches en circulation sont périmées.\n\nLes seules sources sont donc les textes officiels. Chaque exercice est rattaché à une compétence du programme, et, en maths, produit par un générateur qui calcule lui-même la bonne réponse. Une suite de tests passe en revue des milliers d'exercices avant chaque mise à jour.\n\nCôté pédagogie, on ne dit jamais seulement « faux » : chaque erreur prévisible déclenche son explication, et le dernier indice permet toujours de réussir. Pas de vies, pas de score qui baisse, pas de chronomètre imposé.",
+      "service": {
+        "audience": "Un enfant qui passe du CE2 au CM1, sur sa tablette.",
+        "problem": "Les programmes ont changé entre 2024 et 2026, et beaucoup de fiches de révision en circulation sont périmées.",
+        "change": "Réviser sur sa tablette sans réseau, avec une explication adaptée à l'erreur et trois indices pour y arriver."
+      },
+      "underTheHood": [
+        {
+          "title": "Choix technique",
+          "text": "Chaque générateur part d'une graine : le même tirage redonne le même exercice, donc une erreur se rejoue. En calcul, la réponse sort de l'opération elle-même."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "À chaque passage, les tests produisent plus de 10 000 exercices. Ils vérifient la bonne réponse, les doublons et les limites du programme, comme les fractions de CE2."
+        },
+        {
+          "title": "Hors ligne",
+          "text": "L'application et tous les exercices sont installés sur la tablette. La progression y est enregistrée d'abord ; la copie vers le serveur attend le retour du réseau."
+        },
+        {
+          "title": "Données",
+          "text": "Pas de base de données pour un enregistrement par profil : un fichier JSON, écrit d'un seul bloc pour résister à une coupure, avec un historique de 60 sauvegardes."
+        }
+      ]
     },
     {
       "draft": false,
@@ -517,9 +902,9 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/loisir-famille.jpg",
+      "screenshot": "/images/projects/loisir-famille-app.jpg",
       "images": [
-        "/images/projects/loisir-famille.jpg"
+        "/images/projects/loisir-famille-app.jpg"
       ],
       "slug": "loisir-famille",
       "type": "Application PWA",
@@ -528,18 +913,43 @@
       "pitch": "Une app familiale pour trouver des sorties, les planifier et garder le souvenir de ce qu'on a aimé.",
       "role": "Conception et pilotage du développement (usage familial privé).",
       "results": [
-        "« Quoi faire ce week-end ? » : trois idées selon la météo, le budget et les envies",
-        "Recherche de sorties via Google Places : parcs, musées, restaurants, randonnées",
-        "Planification avec budget, carte, wishlist et favoris",
-        "Carnets de voyage et d'observation : photos, notes et avis de chaque membre"
+        "« Quoi faire ce week-end ? » : trois idées selon la météo, le budget et les envies, puis un vote",
+        "Recherche de sorties : parcs, musées, restaurants, agenda local",
+        "Annuaire rempli depuis la photo d'une carte de visite",
+        "Carnets de voyage et d'observation, consultables même sans réseau"
       ],
       "tags": [
         "Next.js",
-        "Prisma",
         "PostgreSQL",
-        "PWA"
+        "Prisma",
+        "PWA hors ligne",
+        "Claude API"
       ],
-      "story": ""
+      "story": "",
+      "service": {
+        "audience": "Une famille qui cherche quoi faire et veut garder trace de ses sorties.",
+        "problem": "Les idées, les adresses, les plannings et les souvenirs de sortie n'avaient pas d'endroit commun.",
+        "change": "Recevoir trois idées pour le week-end, voter, planifier, puis relire son voyage même sans réseau."
+      },
+      "underTheHood": [
+        {
+          "title": "Hors ligne",
+          "text": "Pages et données consultées sont gardées sur l'appareil. Si le réseau dépasse 5 secondes, la copie s'affiche. Elle est effacée à la déconnexion et exclut l'espace personnel."
+        },
+        {
+          "title": "IA",
+          "text": "Claude lit les cartes de visite, tickets et emplois du temps en photo, et rédige les bilans. Un plafond horaire par compte évite qu'une boucle fasse grimper la facture."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les sorties personnelles ont leur propre table et restent privées, même pour l'administrateur familial. Elles rejoignent l'espace commun seulement après un partage explicite."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Avant fusion, un PostgreSQL temporaire rejoue toutes les migrations, puis plus de 90 tests et deux scénarios HTTP vérifient notamment la séparation entre les comptes."
+        }
+      ],
+      "demoData": true
     },
     {
       "slug": "bar-radar",
@@ -553,24 +963,48 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/bar-radar.jpg",
+      "screenshot": "/images/projects/bar-radar-demo.jpg",
       "images": [
-        "/images/projects/bar-radar.jpg"
+        "/images/projects/bar-radar-demo.jpg"
       ],
-      "pitch": "Un petit outil fait pour un ami commercial : repérer les bars et restaurants qui ouvrent ou changent de mains, à partir des données publiques de l'INSEE.",
-      "role": "Projet pour un ami : conception, choix des critères de scoring et pilotage du développement.",
+      "pitch": "Un petit outil fait pour un ami commercial : repérer les bars et restaurants qui ouvrent ou changent de mains, à partir des données publiques de l'INSEE.",
+      "role": "Projet pour un ami : conception, choix des critères de scoring et pilotage du développement.",
       "results": [
         "Ouvertures récentes et à venir détectées, parfois avant l'ouverture au public",
-        "Score de potentiel : reprise, embauche, multi-sites, forme juridique",
+        "Score de potentiel : reprise, employeur, multi-sites, forme juridique",
         "Export CSV prêt à importer dans son CRM"
       ],
       "tags": [
-        "API Sirene",
         "JavaScript",
-        "Données publiques",
-        "Prospection"
+        "Node.js",
+        "API Sirene",
+        "Données publiques"
       ],
-      "story": "Un ami qui vend des boissons aux cafés et restaurants cherchait un moyen simple de savoir qui ouvre ou qui reprend un établissement près de chez lui : c'est le moment où un patron choisit ses fournisseurs.\n\nBar Radar interroge le registre Sirene de l'INSEE, filtre par activité et par zone, puis donne un score à chaque établissement. Une reprise, un établissement qui déclare du personnel ou qui appartient à un groupe passent en tête, et ceux déjà exportés ne reviennent pas.\n\nPetit projet, mais une vraie leçon de vérification des données : une première API publique ignorait en silence les filtres de date, et la restauration rapide noyait les résultats. Passer à l'API Sirene officielle et affiner les codes d'activité a réglé les deux."
+      "story": "Un ami qui vend des boissons aux cafés et restaurants cherchait un moyen simple de savoir qui ouvre ou qui reprend un établissement près de chez lui : c'est le moment où un patron choisit ses fournisseurs.\n\nBar Radar interroge le registre Sirene de l'INSEE, filtre par activité et par zone, puis donne un score à chaque établissement. Une reprise, un établissement qui déclare du personnel ou qui appartient à un groupe passent en tête, et ceux déjà exportés sont marqués « déjà vu ».\n\nPetit projet, mais une vraie leçon de vérification des données : une première API publique ignorait en silence les filtres de date, et la restauration rapide noyait les résultats. Passer à l'API Sirene officielle et affiner les codes d'activité a réglé les deux.",
+      "service": {
+        "audience": "Un ami commercial qui vend des boissons aux bars et restaurants.",
+        "problem": "Il n'avait pas de moyen simple de savoir qui ouvre ou reprend un établissement près de chez lui.",
+        "change": "Obtenir une liste classée des ouvertures et des reprises de sa zone, puis l'importer dans son CRM sans ressaisie."
+      },
+      "underTheHood": [
+        {
+          "title": "Architecture",
+          "text": "Une seule page HTML en JavaScript, sans bibliothèque ni étape de build. Les appels à l'INSEE passent par un proxy, pour que la clé d'accès reste côté serveur."
+        },
+        {
+          "title": "Données",
+          "text": "L'INSEE donne des coordonnées Lambert 93, le CRM attend du GPS : la conversion se fait dans la page. Les établissements aux données masquées sont écartés d'entrée."
+        },
+        {
+          "title": "Choix technique",
+          "text": "Une reprise n'est retenue que si l'entreprise change vraiment. Quand l'ancien et le nouveau numéro SIREN sont identiques, c'est un simple transfert interne."
+        },
+        {
+          "title": "Fiabilité",
+          "text": "L'historique des prospects exportés est partagé entre utilisateurs. Le serveur fusionne les ajouts au lieu d'écraser, une écriture après l'autre, et garde l'auteur d'origine."
+        }
+      ],
+      "demoData": true
     }
   ]
 }
