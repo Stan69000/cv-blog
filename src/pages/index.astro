@@ -125,7 +125,15 @@ const showcase = (homeConfig.showcase ?? [])
               <h3>{d.title}</h3>
               <p class="direction__text">{d.text}</p>
               <ul>
-                {d.proofs.map((proof) => <li>{proof}</li>)}
+                {d.proofs.map(({ text, url }) => (
+                  <li>
+                    {!url ? text : url.startsWith('/') ? <a href={url}>{text}</a> : (
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {text}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (nouvel onglet)</span>
+                      </a>
+                    )}
+                  </li>
+                ))}
               </ul>
               <a class="direction__link" href={d.url}>{d.cta} →</a>
             </article>

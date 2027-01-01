@@ -18,9 +18,15 @@
       "title": "Faire tourner l’informatique",
       "text": "Le support, puis toute la fonction informatique d’une entreprise en pleine croissance.",
       "proofs": [
-        "Près de 400 personnes accompagnées : postes, accès, outils et sécurité",
-        "Budget, achats et contribution à la conformité ISO 27001 (sécurité)",
-        "Une équipe de 20 personnes encadrée avant d’arriver dans l’informatique"
+        {
+          "text": "Près de 400 personnes accompagnées : postes, accès, outils et sécurité"
+        },
+        {
+          "text": "Budget, achats et contribution à la conformité ISO 27001 (sécurité)"
+        },
+        {
+          "text": "Une équipe de 20 personnes encadrée avant d’arriver dans l’informatique"
+        }
       ],
       "cta": "Voir mon parcours"
     },
@@ -32,9 +38,15 @@
       "title": "Concevoir des outils utiles",
       "text": "De l’idée à la mise en ligne. Le code, je l’écris avec Claude et ChatGPT.",
       "proofs": [
-        "Plus de 350 sources lues chaque jour par Cortex, ma plateforme de veille",
-        "Deux outils d’accessibilité publiés en open source",
-        "Des sites, une app Mac, des jeux de soirée et des applications de famille"
+        {
+          "text": "Plus de 350 sources lues chaque jour par Cortex, ma plateforme de veille"
+        },
+        {
+          "text": "Deux outils d’accessibilité publiés en open source"
+        },
+        {
+          "text": "Des sites, une app Mac, des jeux de soirée et des applications de famille"
+        }
       ],
       "cta": "Voir mes projets"
     },
@@ -46,9 +58,15 @@
       "title": "Faire vivre des associations",
       "text": "{{ans:1990}} de bénévolat, dans douze structures.",
       "proofs": [
-        "Deux associations fondées, dont Le Singe du Numérique",
-        "Président, trésorier, employeur bénévole et conseiller municipal",
-        "Sapeur-pompier volontaire, puis équipier secouriste à la Croix-Rouge"
+        {
+          "text": "Deux associations fondées, dont Le Singe du Numérique"
+        },
+        {
+          "text": "Président, trésorier, employeur bénévole et conseiller municipal"
+        },
+        {
+          "text": "Sapeur-pompier volontaire, puis équipier secouriste à la Croix-Rouge"
+        }
       ],
       "cta": "Voir mes engagements"
     },
@@ -60,9 +78,20 @@
       "title": "Expliquer et raconter",
       "text": "À l’oral, par écrit ou en image.",
       "proofs": [
-        "Une session outils et sécurité animée chaque mois en entreprise",
-        "Plus de 1 500 photos publiées sur ma galerie, stan-bouchet.eu",
-        "Tournage et montage vidéo pour RVAz, une radio associative"
+        {
+          "text": "Une session outils et sécurité animée chaque mois en entreprise"
+        },
+        {
+          "text": "Plus de 1 500 photos publiées sur ma galerie, stan-bouchet.eu",
+          "url": "https://stan-bouchet.eu/"
+        },
+        {
+          "text": "Tournage et montage vidéo pour RVAz, une radio associative",
+          "url": "/projets/rvaz/"
+        },
+        {
+          "text": "Des articles sur le blog : la naissance du Singe du Numérique, les coulisses de mes photos"
+        }
       ],
       "cta": "Lire le blog"
     }
