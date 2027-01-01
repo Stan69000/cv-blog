@@ -14,7 +14,7 @@
     { "name": "Cybersécurité", "level": 70 }
   ],
   "stats": [
-    { "value": "300+", "label": "Utilisateurs supportés" },
+    { "value": "Près de 400", "label": "Utilisateurs supportés" },
     { "value": "50+", "label": "Automatisations" },
     { "value": "100+", "label": "Docs créées" }
   ]
