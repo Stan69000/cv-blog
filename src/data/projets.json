@@ -494,17 +494,17 @@
       "images": [
         "/images/projects/singe-accueil.jpg",
         "/images/projects/singe-jeux.jpg",
+        "/images/projects/singe-ecouter.jpg",
         "/images/projects/singe-bd.jpg",
-        "/images/projects/singe-outils.jpg",
-        "/images/projects/singe-lexique.jpg"
+        "/images/projects/singe-ajour.jpg"
       ],
-      "pitch": "Le site de l'association que j'ai fondée : comprendre le numérique sans jargon, gratuitement, quel que soit son niveau.",
+      "pitch": "L'association que j'ai fondée pour comprendre le numérique sans jargon : lire, écouter, jouer, et savoir réagir. Gratuit, pour tous les niveaux.",
       "role": "Fondateur de l'association, responsable des contenus et de la conception du site.",
       "results": [
-        "Le lexique d'Octet : plus de 200 mots du quotidien expliqués avec le bon réflexe",
-        "Des guides classés par thème, un podcast et une BD par semaine transcrite en texte",
-        "Dix-huit jeux et deux contes illustrés pour apprendre à repérer les pièges",
-        "Des outils pratiques : vérifier un site, réagir à une fuite de données, savoir si l'on est à jour"
+        "Comprendre : un lexique de 210 mots, des guides pas à pas et une BD chaque lundi, transcrite en texte",
+        "Écouter : 17 épisodes de podcast pour vivre une arnaque de l'intérieur, et 7 chansons avec leurs paroles",
+        "Jouer : 18 jeux sans compte, deux contes illustrés et un mode atelier pour animer un groupe",
+        "Réagir : trois arnaques décryptées chaque semaine, quoi faire après une fuite, vérifier que ses appareils sont à jour"
       ],
       "tags": [
         "Astro",
@@ -513,11 +513,11 @@
         "GitHub Actions",
         "Pédagogie"
       ],
-      "story": "Beaucoup de gens décrochent face au numérique, non par manque d'intérêt mais parce que tout est expliqué dans un jargon qui n'est pas le leur. J'ai créé Le Singe du Numérique pour répondre à ça, avec une règle simple : tout est gratuit et pensé pour tous les niveaux.\n\nLe site rassemble plusieurs portes d'entrée selon les envies : un lexique où chaque mot part d'une situation du quotidien, des guides pas à pas, une BD hebdomadaire avec Octet, la mascotte de l'association, des alertes sur les arnaques du moment et des jeux pour apprendre à repérer les pièges.\n\nChaque planche de BD est transcrite en texte, et le site est pensé pour rester léger et lisible sur des appareils modestes.",
+      "story": "Beaucoup de gens décrochent face au numérique, non par manque d'intérêt mais parce que tout est expliqué dans un jargon qui n'est pas le leur. J'ai créé Le Singe du Numérique pour répondre à ça, avec une règle simple : tout est gratuit, bienveillant et pensé pour tous les niveaux.\n\nChacun apprend à sa façon, alors le site propose plusieurs portes d'entrée. On peut chercher un mot qui part d'une situation du quotidien, lire la BD du lundi avec Octet, la mascotte, écouter une histoire de deux minutes, ou mener l'enquête dans un jeu en 3D.\n\nLe site aide aussi dans les moments difficiles : que faire quand ses données ont fuité, qui appeler après une arnaque, comment vérifier que son téléphone est à jour.\n\nEnfin, il sort de l'écran. En classe, en médiathèque ou en association, un animateur crée un code, le groupe joue sur ses téléphones et la synthèse reste anonyme : aucun nom, aucune adresse e-mail.",
       "service": {
-        "audience": "Toute personne que le jargon numérique décourage, et les petites associations.",
+        "audience": "Toute personne que le jargon décourage, les familles, les seniors, et celles et ceux qui animent des ateliers.",
         "problem": "On décroche du numérique parce qu'il est expliqué avec des mots que l'on ne connaît pas.",
-        "change": "Chercher un mot, suivre un guide, repérer une arnaque ou jouer en famille, gratuitement."
+        "change": "Comprendre un mot, repérer une arnaque ou savoir quoi faire après un clic de trop, sans être jugé."
       },
       "underTheHood": [
         {
@@ -535,6 +535,14 @@
         {
           "title": "Fiabilité et tests",
           "text": "Plus de 180 tests JavaScript couvrent les liens internes, le lexique, les jeux et la lettre. Un jeu oublié ou un lien interne cassé fait échouer la pull request."
+        },
+        {
+          "title": "Transparence",
+          "text": "Chaque épisode du podcast dit que ses voix sont générées par IA, et que son sujet est choisi et vérifié par l'association. Une page publique détaille ce que le site mesure et comment s'en exclure."
+        },
+        {
+          "title": "Travail en atelier",
+          "text": "Les jeux envoient des compteurs anonymes, rattachés à un code temporaire. L'accès à la synthèse est effacé 30 jours après la séance, les compteurs au bout de 12 mois."
         }
       ]
     },
