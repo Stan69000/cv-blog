@@ -6,7 +6,7 @@ const backgrounds: Record<string, string> = {
   'studio-stan': '#0b0d14',
   'rgaa-audit': '#0b1120',
   'atelier-du-photographe': '#1a1820',
-  quizeo: '#7a0f52',
+  quizeo: '#1c0722',
   'astro-a11y': '#0b1718',
   'le-singe-du-numerique': '#0b1120',
   'stan-bouchet-eu': '#171512',

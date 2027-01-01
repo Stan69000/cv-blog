@@ -384,20 +384,21 @@
       "url": "https://quiz.stan-bouchet.fr/demo",
       "repoUrl": "https://github.com/Stan69000/Quizeo",
       "extensionUrl": "",
-      "screenshot": "/images/projects/quizeo-danse.jpg",
+      "screenshot": "/images/projects/quizeo-grand-ecran.jpg",
       "images": [
-        "/images/projects/quizeo-danse.jpg",
-        "/images/projects/quizeo-course.jpg",
-        "/images/projects/quizeo-grand-huit.jpg",
-        "/images/projects/quizeo-jeux.jpg"
+        "/images/projects/quizeo-grand-ecran.jpg",
+        "/images/projects/quizeo-jeux.jpg",
+        "/images/projects/quizeo-bluff.jpg",
+        "/images/projects/quizeo-telephones.jpg",
+        "/images/projects/quizeo-classement.jpg"
       ],
       "pitch": "28 jeux de soirée sur la télé, avec le téléphone de chacun comme manette. Rien à installer : on scanne, on joue.",
       "role": "Conception des jeux et des règles, pilotage du développement avec l'IA et hébergement sur mon VPS.",
       "results": [
-        "Un seul code pour toute la soirée : les téléphones suivent d'un jeu à l'autre, avec un classement commun",
-        "16 jeux jouables sans télé, avec les téléphones seuls",
-        "Des robots complètent la partie quand il manque du monde, dans les jeux qui s'y prêtent",
-        "Une démo publique où l'on voit de vraies parties se jouer toutes seules"
+        "Un seul code pour la soirée : les téléphones suivent d'un jeu à l'autre, et le classement aussi",
+        "Pas de télé ? 16 jeux se jouent avec les téléphones seuls",
+        "Pas assez de monde ? Jusqu'à 8 robots complètent la partie, dans les jeux qui s'y prêtent",
+        "Une démo ouverte à tous, où de vraies parties se jouent toutes seules"
       ],
       "tags": [
         "React",
@@ -408,11 +409,11 @@
         "Docker",
         "Tauri"
       ],
-      "story": "Un blind test maison, c'est souvent une playlist bricolée, un téléphone qui sonne au mauvais moment et quelqu'un qui compte les points sur un coin de table. La première version de Quizeo était une app de bureau pour s'en passer.\n\nLe projet a grandi jusqu'à devenir une salle de jeux en ligne : la télé sert de plateau, chaque téléphone de manette. On scanne un code, on donne son prénom, et on passe d'un jeu à l'autre sans rien ressaisir. Il y a de quoi dessiner, bluffer, courir, mimer, deviner ou faire deviner, et bien sûr le blind test du début.\n\nLa règle de conception tient en une phrase : le moins d'étapes possible avant de jouer. Un mode sans télé dépanne quand il n'y a pas de grand écran, et des robots complètent les petits groupes.\n\nJouer se fait sur invitation, mais la démo est ouverte à tous.",
+      "story": "Un blind test maison, c'est souvent une playlist bricolée, un téléphone qui sonne au mauvais moment et quelqu'un qui compte les points sur un coin de table. La première version de Quizeo était une app de bureau pour s'en passer.\n\nLe projet a grandi jusqu'à devenir une salle de jeux en ligne : la télé sert de plateau, chaque téléphone de manette. On scanne un code, on donne son prénom, et on passe d'un jeu à l'autre sans rien ressaisir.\n\nOn dessine une fusée sur son téléphone, et elle décolle sur la télé. On invente une fausse réponse, et toute la table tombe dans le panneau. On vole le trésor de sa voisine, on court en tapotant l'écran, on fait des squats, on assemble un monstre à trois sans voir ce que dessinent les autres. Et il y a toujours le blind test du début.\n\nLa règle de conception tient en une phrase : le moins d'étapes possible avant de jouer. Ceux qui ne savent pas dessiner ont des modèles à poser, le mode sans télé dépanne quand il n'y a pas de grand écran, et des robots complètent les petits groupes.\n\nJouer se fait sur invitation, mais la démo est ouverte à tous.",
       "service": {
-        "audience": "Des amis ou une famille réunis, à partir de deux joueurs, avec ou sans télé.",
-        "problem": "Un blind test maison, c'était une playlist bricolée et quelqu'un qui compte les points sur un coin de table.",
-        "change": "Scanner un code, donner son prénom et enchaîner 28 jeux. Les points se comptent tout seuls, sans compte ni installation."
+        "audience": "Des amis ou une famille réunis, toutes générations mélangées, à partir de deux joueurs, avec ou sans télé.",
+        "problem": "En soirée, chacun finit sur son téléphone. Et le blind test maison, c'est une playlist bricolée et quelqu'un qui compte les points.",
+        "change": "Les téléphones deviennent des manettes. On scanne un code, on donne son prénom et on enchaîne 28 jeux. Les points se comptent tout seuls, sans compte ni installation."
       },
       "underTheHood": [
         {
@@ -430,6 +431,14 @@
         {
           "title": "Fiabilité et tests",
           "text": "La CI contrôle plus de 1 300 questions et cartes, puis joue des parties au hasard où des joueurs partent et reviennent. Plus de 80 scénarios se lancent aussi dans Chrome."
+        },
+        {
+          "title": "Robots",
+          "text": "Un robot est un téléphone sans téléphone : il reçoit les mêmes messages que les joueurs et y répond après un délai. Il se trompe souvent, exprès, pour rester battable."
+        },
+        {
+          "title": "Accès",
+          "text": "Ouvrir une salle demande une connexion SSO. Les essais de code sont limités, le serveur vérifie chaque message, et un visiteur de la démo ne peut rien ouvrir d'autre."
         }
       ]
     },
