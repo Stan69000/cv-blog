@@ -957,28 +957,34 @@
       "extensionUrl": "",
       "screenshot": "/images/projects/loisir-famille-app.jpg",
       "images": [
-        "/images/projects/loisir-famille-app.jpg"
+        "/images/projects/loisir-famille-app.jpg",
+        "/images/projects/loisir-famille-weekend.jpg",
+        "/images/projects/loisir-famille-voyages.jpg",
+        "/images/projects/loisir-famille-quotidien.jpg",
+        "/images/projects/loisir-famille-souvenirs.jpg"
       ],
       "slug": "loisir-famille",
       "type": "Application PWA",
       "name": "Loisir Famille",
       "startedAt": "2026-06-01",
-      "pitch": "Une app familiale pour trouver des sorties, les planifier et garder le souvenir de ce qu'on a aimé.",
+      "pitch": "« On fait quoi ce week-end ? » Loisir Famille propose des idées, fait voter tout le monde et garde le souvenir des sorties.",
       "role": "Conception et pilotage du développement (usage familial privé).",
       "results": [
-        "« Quoi faire ce week-end ? » : trois idées selon la météo, le budget et les envies, puis un vote",
-        "Recherche de sorties : parcs, musées, restaurants, agenda local",
-        "Annuaire rempli depuis la photo d'une carte de visite",
-        "Carnets de voyage et d'observation, consultables même sans réseau"
+        "Trois idées pour le week-end, un vote de chacun, puis un tirage au sort pour trancher",
+        "Une envie ajoutée depuis un lien ou la photo d'une affiche, avec le trajet et le budget",
+        "Des voyages préparés étape par étape, consultables sur la route même sans réseau",
+        "Des avis, une carte des lieux visités et une rétrospective de l'année en famille"
       ],
       "tags": [
         "Next.js",
+        "TypeScript",
         "PostgreSQL",
         "Prisma",
+        "Claude API",
         "PWA hors ligne",
-        "Claude API"
+        "Web Push"
       ],
-      "story": "",
+      "story": "Le samedi matin, la question revient toujours : on fait quoi ? Les idées existent, mais elles sont éparpillées : un lien dans une conversation, une affiche prise en photo, une adresse notée quelque part, un emploi du temps sur le frigo.\n\nLoisir Famille les rassemble. Une envie s'ajoute en collant un lien ou en photographiant une affiche. Le moment venu, l'application en retient trois, chacun vote et un tirage au sort pondéré tranche. La sortie part dans l'agenda, à côté des cours, des semaines d'alternance, des vacances scolaires et de la météo.\n\nLes voyages ont leur propre carnet : étapes, budget, réservations, liste de départ et mots de chacun. Comme le réseau manque souvent sur la route, les écrans déjà ouverts restent lisibles hors connexion.\n\nAprès la sortie, il reste une note, un avis, un point sur la carte. En fin d'année, une rétrospective raconte tout ça : les lieux, les kilomètres et le coup de cœur de chacun.",
       "service": {
         "audience": "Une famille qui cherche quoi faire et veut garder trace de ses sorties.",
         "problem": "Les idées, les adresses, les plannings et les souvenirs de sortie n'avaient pas d'endroit commun.",
@@ -986,16 +992,24 @@
       },
       "underTheHood": [
         {
+          "title": "Choix technique",
+          "text": "Les idées du week-end sortent de règles, sans IA : budget du mois, saison, jours de fermeture, envies délaissées. Au tirage, une idée qui plaît a plus de chances de sortir."
+        },
+        {
+          "title": "IA",
+          "text": "Claude lit les affiches, cartes de visite, tickets et emplois du temps en photo, et rédige les bilans. Un plafond horaire par compte évite qu'une boucle fasse grimper la facture."
+        },
+        {
           "title": "Hors ligne",
           "text": "Pages et données consultées sont gardées sur l'appareil. Si le réseau dépasse 5 secondes, la copie s'affiche. Elle est effacée à la déconnexion et exclut l'espace personnel."
         },
         {
-          "title": "IA",
-          "text": "Claude lit les cartes de visite, tickets et emplois du temps en photo, et rédige les bilans. Un plafond horaire par compte évite qu'une boucle fasse grimper la facture."
+          "title": "Vie privée",
+          "text": "Les sorties personnelles ont leur propre table et restent privées, même pour l'administrateur familial. Elles rejoignent l'espace commun seulement après un partage explicite."
         },
         {
           "title": "Sécurité",
-          "text": "Les sorties personnelles ont leur propre table et restent privées, même pour l'administrateur familial. Elles rejoignent l'espace commun seulement après un partage explicite."
+          "text": "Quand on colle un lien, le serveur vérifie que l'adresse est publique avant de l'ouvrir, puis se connecte à cette adresse précise. Le réseau interne reste hors d'atteinte."
         },
         {
           "title": "Fiabilité et tests",
