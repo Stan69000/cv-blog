@@ -12,7 +12,6 @@ const backgrounds: Record<string, string> = {
   'stan-bouchet-eu': '#171512',
   rvaz: '#1b1310',
   'natur-au-feminin': '#14231d',
-  'google-workspace-rvaz': '#0f1524',
   'stan-bouchet-com': '#0c0a09',
   tablee: '#12201a',
   'royaume-de-victoria': '#2a1c5e',

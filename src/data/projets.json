@@ -639,7 +639,7 @@
     {
       "draft": false,
       "featured": false,
-      "startPrecision": "month",
+      "startPrecision": "year",
       "status": "ongoing",
       "url": "https://rvaz.fr/",
       "repoUrl": "",
@@ -655,7 +655,7 @@
       "slug": "rvaz",
       "type": "Création web",
       "name": "RVAz, la Radio du Val d'Azergues",
-      "startedAt": "2026-06-01",
+      "startedAt": "2025-01-01",
       "pitch": "Le site rvaz.fr et le Google Workspace d'une radio associative : publier, s'organiser et partager, pour une trentaine de bénévoles.",
       "role": "Bénévole à RVAz : conception et hébergement du site, mise en place de Google Workspace, accompagnement de l'équipe.",
       "results": [
@@ -764,44 +764,6 @@
           "text": "Chaque pull request vérifie les types et construit le site avec des contenus de test fixes. CodeQL et une recherche de secrets complètent le contrôle."
         }
       ]
-    },
-    {
-      "slug": "google-workspace-rvaz",
-      "type": "Déploiement IT",
-      "name": "Google Workspace pour RVAz",
-      "draft": false,
-      "featured": false,
-      "startedAt": "2025-01-01",
-      "startPrecision": "year",
-      "endedAt": "2025-12-01",
-      "endPrecision": "year",
-      "status": "completed",
-      "url": null,
-      "repoUrl": "",
-      "extensionUrl": "",
-      "screenshot": "/images/projects/google-workspace-rvaz.jpg",
-      "images": [
-        "/images/projects/google-workspace-rvaz.jpg"
-      ],
-      "pitch": "Faire passer une radio associative des comptes personnels à un Google Workspace organisé.",
-      "role": "Déploiement, gouvernance des accès et accompagnement des bénévoles.",
-      "results": [
-        "Comptes, groupes et Drive partagés structurés par équipe",
-        "Droits d'accès définis par rôle plutôt qu'au cas par cas",
-        "Prise en main accompagnée pour des bénévoles de tous profils"
-      ],
-      "tags": [
-        "Google Workspace",
-        "Gouvernance",
-        "Conduite du changement"
-      ],
-      "story": "",
-      "service": {
-        "audience": "Les bénévoles d'une radio associative.",
-        "problem": "L'association fonctionnait avec les comptes personnels de chacun.",
-        "change": "Chaque équipe a son espace partagé, et chacun a les accès que son rôle demande."
-      },
-      "underTheHood": []
     },
     {
       "slug": "stan-bouchet-com",
