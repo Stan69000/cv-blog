@@ -812,13 +812,17 @@
       "screenshot": "/images/projects/stan-bouchet-accueil.jpg",
       "images": [
         "/images/projects/stan-bouchet-accueil.jpg",
-        "/images/projects/stan-bouchet-parcours.jpg"
+        "/images/projects/stan-bouchet-projets.jpg",
+        "/images/projects/stan-bouchet-competences.jpg",
+        "/images/projects/stan-bouchet-recherche.jpg"
       ],
-      "pitch": "Ce site : parcours, projets, engagement et blog réunis au même endroit.",
+      "pitch": "Ce site : une boussole pour explorer mon parcours, mes projets et mes engagements, et une recherche pour aller droit à la bonne compétence.",
       "role": "Conception, design et pilotage du développement.",
       "results": [
-        "Contenus pilotés depuis Studio Stan, mon admin qui gère aussi trois autres sites",
-        "Thème clair et sombre, navigation au clavier soignée"
+        "Chaque compétence mène aux expériences, aux projets et aux associations qui la montrent",
+        "Une recherche au clavier (⌘ K ou Ctrl K) sur tout le site, des métiers aux technologies",
+        "Un CV d'une page, avec son PDF régénéré à chaque mise en ligne",
+        "Contenus pilotés depuis Studio Stan, mon admin qui gère aussi trois autres sites"
       ],
       "tags": [
         "Astro",
@@ -826,16 +830,20 @@
         "Accessibilité",
         "GitHub Actions"
       ],
-      "story": "",
+      "story": "Un CV tient sur une page. Une personne, non : des postes et des dates laissent peu de place aux associations, aux photos et aux outils que je construis à côté.\n\nJ'ai donc pris une boussole. Depuis l'accueil, quatre directions : le travail à l'est, les projets au sud, les récits à l'ouest, les associations au nord. Chacun part du côté qui l'intéresse.\n\nRestait le visiteur pressé, celui qui cherche une compétence précise. La recherche répond en quelques lettres, et chaque compétence mène à l'endroit où je m'en suis servi. Une affirmation sans exemple n'apparaît pas.\n\nPour écrire les contenus, j'ai d'abord essayé deux éditeurs existants, Decap puis Keystatic. J'ai fini par construire le mien, Studio Stan, qui gère aussi trois autres sites.",
       "service": {
         "audience": "Les recruteurs, et toute personne qui veut savoir ce que je fais.",
-        "problem": "Parcours, projets, engagement associatif et articles n'étaient pas réunis au même endroit.",
-        "change": "Lire le parcours, voir les projets en détail et imprimer le CV depuis une seule adresse."
+        "problem": "Un CV donne des postes et des dates. Il montre mal ce qu'on sait faire, et encore moins ce qu'on fait en dehors du travail.",
+        "change": "Explorer à la boussole, chercher une compétence et voir où elle a servi, ou télécharger le CV : tout part de la même adresse."
       },
       "underTheHood": [
         {
           "title": "Architecture",
           "text": "Site statique Astro. Les textes sont des fichiers JSON et Markdown versionnés dans Git : l'admin y enregistre ses modifications, puis GitHub reconstruit et publie le site."
+        },
+        {
+          "title": "Recherche",
+          "text": "L'index est préparé à la construction du site, puis tout se passe dans le navigateur : ce que l'on tape n'est envoyé nulle part. Les liens entre compétences, projets et expériences sont retrouvés dans les textes."
         },
         {
           "title": "Choix technique",
@@ -848,6 +856,10 @@
         {
           "title": "Exploitation",
           "text": "L'audience est mesurée sans cookie ni service tiers. Chaque jour, un contrôle compare les fichiers en ligne aux empreintes du dernier déploiement et signale tout écart."
+        },
+        {
+          "title": "Fiabilité et tests",
+          "text": "Chaque évolution du code passe une vérification des types, un contrôle des dépendances, une construction complète et un scan d'accessibilité avec astro-a11y, mon propre outil. Un défaut majeur fait échouer le contrôle."
         }
       ]
     },
