@@ -260,17 +260,21 @@
       "url": "https://lesingedunumerique.fr/outils/rgaa-audit/",
       "repoUrl": "https://github.com/Stan69000/rgaa-audit",
       "extensionUrl": "https://chromewebstore.google.com/detail/rgaa-audit/aiaiblaemmjcfeeobpjagdajbgbcabai",
-      "screenshot": "/images/projects/rgaa-audit-page.jpg",
+      "screenshot": "/images/projects/rgaa-audit-resultats.jpg",
       "images": [
+        "/images/projects/rgaa-audit-resultats.jpg",
+        "/images/projects/rgaa-audit-images.jpg",
+        "/images/projects/rgaa-audit-titres.jpg",
+        "/images/projects/rgaa-audit-clavier.jpg",
         "/images/projects/rgaa-audit-page.jpg"
       ],
-      "pitch": "Un auditeur RGAA open source : une extension Chrome pour tester en direct, une CLI pour automatiser les contrôles.",
+      "pitch": "Votre page est-elle lisible par tous ? Une extension Chrome repère les obstacles et vous guide pour le reste. Une ligne de commande surveille le site.",
       "role": "Conception, pilotage du développement, tests et publication sur le Chrome Web Store.",
       "results": [
-        "Un premier bilan automatique de la page, en un clic dans Chrome",
-        "Une vérification guidée, avec une question à la fois en langage clair",
-        "Ligne de commande publiée sur npm, pour automatiser les contrôles",
-        "Extension disponible sur le Chrome Web Store"
+        "En un clic : les erreurs de la page, chacune montrée à l'écran avec une piste pour la corriger",
+        "Vérification guidée : quinze questions en langage clair, trois profils, des repères dessinés sur la page",
+        "À partager : un rapport que tout le monde comprend et la grille d'audit officielle préremplie",
+        "En continu : plusieurs pages contrôlées d'un coup, et une alerte si un nouveau défaut apparaît"
       ],
       "tags": [
         "Accessibilité",
@@ -279,11 +283,11 @@
         "Playwright",
         "npm"
       ],
-      "story": "Un audit RGAA, c'est une centaine de critères, un référentiel touffu et des outils souvent pensés pour des experts. Résultat : beaucoup d'équipes repoussent l'audit à la toute fin du projet, quand corriger coûte le plus cher.\n\nRGAA Audit prend le problème par les deux bouts. L'extension Chrome analyse la page ouverte, puis guide les vérifications qui demandent un œil humain. C'est un pré-audit : il prépare le travail, il ne remplace pas un audit de conformité. La CLI, basée sur Playwright, automatise les contrôles qui peuvent l'être.\n\nLe code est ouvert pour que d'autres puissent l'adapter à leurs besoins et suivre les évolutions du référentiel.",
+      "story": "Un site peut être très réussi et rester fermé à une partie de ses visiteurs : une image que le lecteur d'écran ne sait pas décrire, un bouton trop pâle, un menu impossible à atteindre au clavier. Le RGAA, le référentiel français, liste 106 critères pour l'éviter. Mais il s'adresse aux experts, et l'audit arrive souvent à la fin du projet, quand corriger coûte le plus cher.\n\nJ'ai créé RGAA Audit avec l'association Le Singe du Numérique pour commencer plus tôt, et sans être expert. Un clic suffit pour voir les premières erreurs. L'extension pose ensuite, une par une, les questions qu'aucun programme ne peut trancher, en montrant dans la page l'élément dont elle parle. « Je ne sais pas » est une vraie réponse.\n\nPour les équipes techniques, la ligne de commande fait les mêmes contrôles sur plusieurs pages et simule un visiteur : navigation au clavier, zoom à 200 %, petit écran.\n\nC'est un pré-audit : il dit quoi corriger en premier, il ne délivre pas de certificat. Les captures montrent une page inventée, avec de vrais défauts.",
       "service": {
-        "audience": "Les équipes web et les associations qui veulent vérifier l'accessibilité d'une page.",
+        "audience": "Les associations, les petites structures et les équipes web qui veulent un site ouvert à tous.",
         "problem": "Le référentiel compte 106 critères et les outils visent les experts : l'audit est souvent repoussé à la fin.",
-        "change": "Obtenir un premier bilan de sa page, puis être guidé par des questions en langage clair pour le reste."
+        "change": "Savoir quoi corriger en premier, comprendre pourquoi, et ne plus laisser revenir les mêmes défauts."
       },
       "underTheHood": [
         {
@@ -301,6 +305,14 @@
         {
           "title": "Sécurité",
           "text": "L'extension n'accède qu'à l'onglet ouvert, après un clic, et n'envoie rien. Elle ne demande aucun accès permanent aux sites et n'utilise pas le stockage du navigateur."
+        },
+        {
+          "title": "Contraste mesuré",
+          "text": "Le moteur recompose la couleur réellement affichée sous le texte : transparences, calques, opacité. Sur une photo ou un dégradé, il demande un avis humain au lieu d'accuser."
+        },
+        {
+          "title": "Visite simulée",
+          "text": "La ligne de commande parcourt la page au clavier et compare les images avec et sans focus. Elle voit donc un contour rogné, invisible dans les styles."
         }
       ]
     },

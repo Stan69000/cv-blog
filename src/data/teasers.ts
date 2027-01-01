@@ -4,7 +4,7 @@ const backgrounds: Record<string, string> = {
   cortex: '#0a0a0b',
   'le-signal-clair': '#14110f',
   'studio-stan': '#0b0d14',
-  'rgaa-audit': '#0b1718',
+  'rgaa-audit': '#0b1120',
   'atelier-du-photographe': '#1a1820',
   quizeo: '#7a0f52',
   'astro-a11y': '#0b1718',
