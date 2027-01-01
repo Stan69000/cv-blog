@@ -647,48 +647,59 @@
       "screenshot": "/images/projects/rvaz-accueil.jpg",
       "images": [
         "/images/projects/rvaz-accueil.jpg",
-        "/images/projects/rvaz-reportages.jpg",
-        "/images/projects/rvaz-partenaires.jpg"
+        "/images/projects/rvaz-espace.jpg",
+        "/images/projects/rvaz-agenda.jpg",
+        "/images/projects/rvaz-groupes.jpg",
+        "/images/projects/rvaz-montages.jpg"
       ],
       "slug": "rvaz",
       "type": "Création web",
       "name": "RVAz, la Radio du Val d'Azergues",
       "startedAt": "2026-06-01",
-      "pitch": "Le site de la web radio associative du Val d'Azergues : reportages, agenda, partenaires et un espace membres pour la trentaine de bénévoles.",
-      "role": "Bénévole à RVAz : conception, pilotage du développement et hébergement du site.",
+      "pitch": "Le site rvaz.fr et le Google Workspace d'une radio associative : publier, s'organiser et partager, pour une trentaine de bénévoles.",
+      "role": "Bénévole à RVAz : conception et hébergement du site, mise en place de Google Workspace, accompagnement de l'équipe.",
       "results": [
-        "Pages composées de blocs activables depuis l'administration, sans toucher au code",
-        "Espace membres : documents, formations, prêt de matériel, agenda avec inscriptions, carte de membre",
-        "Chaque vidéo YouTube devient un article en brouillon, prêt à être relu",
-        "Sept rôles, du superadmin au partenaire, et une mesure d'audience sans cookie ni outil tiers"
+        "340 reportages en ligne, classés par thème et par année, avec recherche",
+        "Un espace membres : agenda avec inscriptions, prêt de matériel, documents, formations, carte de membre",
+        "Google Workspace relié au site : groupes choisis sur la fiche du membre, montages du Drive consultables",
+        "Chaque vidéo YouTube prépare un article et des posts Facebook et Instagram, à valider avant publication"
       ],
       "tags": [
         "Next.js",
         "Payload CMS",
         "PostgreSQL",
         "TypeScript",
+        "Google Workspace",
+        "API Google Drive",
         "API YouTube",
-        "API HelloAsso",
-        "Docker"
+        "API HelloAsso"
       ],
-      "story": "RVAz est une web radio locale et associative : une trentaine de bénévoles filment et racontent l'actualité de la vallée d'Azergues. Il lui fallait un site à la hauteur, que l'équipe puisse faire vivre sans dépendre d'une seule personne.\n\nLe site repose sur Next.js et Payload CMS. Chaque page est un assemblage de blocs (reportages, vidéos, agenda, partenaires, équipe) que les bénévoles activent et réordonnent depuis l'administration. Le thème lui-même se règle sans toucher au code.\n\nDerrière la partie publique, un espace membres centralise la vie de l'association : documents internes, formations, idées de sujets, prêt de matériel et demandes d'adhésion. La mesure d'audience est anonyme et reste sur le site. Ce projet prolonge la mise en place de Google Workspace que j'avais menée pour RVAz.",
+      "story": "RVAz est une web radio locale et associative : une trentaine de bénévoles filment et racontent l'actualité de la vallée d'Azergues. Chacun travaillait avec ses propres comptes et ses propres fichiers.\n\nLe premier chantier a été Google Workspace : des adresses @rvaz.fr, des groupes par équipe, un Drive partagé et des droits définis par rôle. Les bénévoles, de tous profils, ont été accompagnés dans la prise en main.\n\nLe site est venu ensuite. Côté public, les reportages, l'agenda et les partenaires. Les pages sont faites de blocs que l'équipe active et réordonne, et l'apparence se règle sans toucher au code. Côté membres, tout ce qui fait tourner l'association : qui vient filmer dimanche, quel matériel est réservé, où se trouve le livret d'accueil.\n\nLes deux se parlent. Un groupe choisi sur la fiche d'un membre l'inscrit dans le bon groupe Google. Les montages rangés sur le Drive s'affichent dans l'espace membres.",
       "service": {
-        "audience": "Les bénévoles de l'association, ses adhérents, ses partenaires et les habitants de la vallée.",
-        "problem": "L'équipe avait besoin d'un site qu'elle puisse faire vivre sans dépendre d'une seule personne.",
-        "change": "Publier un reportage, emprunter du matériel, s'inscrire à un événement ou retrouver un document, avec un seul compte."
+        "audience": "Les bénévoles, les adhérents, les partenaires et les habitants de la vallée.",
+        "problem": "Des comptes personnels, des fichiers dispersés, et un site que l'équipe devait pouvoir faire vivre sans dépendre d'une seule personne.",
+        "change": "Publier un reportage, dire si l'on vient, réserver une caméra ou retrouver un montage : tout part du même endroit."
       },
       "underTheHood": [
+        {
+          "title": "Google Workspace",
+          "text": "Deux comptes de service séparés, un pour le Drive, un pour les groupes. Le second peut ajouter ou retirer un membre, jamais supprimer un groupe."
+        },
         {
           "title": "Données",
           "text": "Payload CMS sur PostgreSQL : plus de 40 collections et plus de 100 migrations versionnées. Pages et articles ont leurs brouillons, et un article peut être programmé."
         },
         {
           "title": "Choix technique",
-          "text": "Chaque nouvelle vidéo YouTube devient un article en brouillon, avec description et image. Le nombre créé par passage est plafonné et rien ne paraît sans relecture."
+          "text": "Quand la fiche d'un membre change, seule la différence part vers Google. Un compte désactivé quitte tous les groupes gérés par le site."
+        },
+        {
+          "title": "Publication",
+          "text": "Une nouvelle vidéo YouTube crée un article en brouillon et propose les posts. Le nombre créé par passage est plafonné et rien ne part sans validation."
         },
         {
           "title": "Sécurité",
-          "text": "Un don ou une adhésion n'est enregistré qu'après relecture de la commande chez HelloAsso. La mesure d'audience ne garde ni adresse IP, ni cookie, ni navigateur."
+          "text": "Sept rôles et double authentification. Un don n'est enregistré qu'après relecture chez HelloAsso. La mesure d'audience ne garde ni adresse IP, ni cookie."
         },
         {
           "title": "Exploitation",
