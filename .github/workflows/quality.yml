@@ -18,6 +18,10 @@ jobs:
     name: Astro Check and Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      # Commentaire d'astro-a11y sur la PR.
+      pull-requests: write
 
     steps:
       - name: Check out repository
@@ -44,3 +48,12 @@ jobs:
 
       - name: Build the production site
         run: npm run build:o2switch
+
+      # Tout défaut majeur ou critique bloque la PR.
+      - name: Scan astro-a11y
+        if: github.event_name == 'pull_request'
+        uses: Stan69000/astro-a11y@f526b85051cecb7aaedb28dda0660567adf9d541 # v0.2.4
+        with:
+          target: dist
+          lang: fr
+          fail-on: major

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { lienEtiquette } from '../../data/competences';
 import { formatProjectDate, hasDetailPage, projectsOrdered, type Project } from '../../data/projects';
 
 export const prerender = true;
@@ -62,13 +63,38 @@ const [cover, ...gallery] = project.images;
       )}
     </header>
 
-    {cover && <img class="project-cover" src={cover} alt={`Capture d’écran de ${project.name}`} loading="eager" />}
+    {project.service && (
+      <section class="project-service" aria-labelledby="service-title">
+        <h2 id="service-title">Le service rendu</h2>
+        <dl>
+          <div>
+            <dt>Pour qui</dt>
+            <dd>{project.service.audience}</dd>
+          </div>
+          <div>
+            <dt>Le problème</dt>
+            <dd>{project.service.problem}</dd>
+          </div>
+          <div class="project-service__change">
+            <dt>Ce que ça change</dt>
+            <dd>{project.service.change}</dd>
+          </div>
+        </dl>
+      </section>
+    )}
 
-    <div class="project-content">
-      <div class="project-story">
-        <h2>L’histoire</h2>
-        {project.story.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+    {cover && <img class="project-cover" src={cover} alt={`Capture d’écran de ${project.name}`} loading="eager" />}
+    {cover && project.demoData && (
+      <p class="project-demo-note">Application privée : les captures montrent des données inventées.</p>
+    )}
+
+    <div class:list={['project-content', { 'project-content--single': project.story.length === 0 }]}>
+      {project.story.length > 0 && (
+        <div class="project-story">
+          <h2>L’histoire</h2>
+          {project.story.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      )}
 
       <aside class="project-facts" aria-label="En bref">
         {project.results.length > 0 && (
@@ -87,14 +113,31 @@ const [cover, ...gallery] = project.images;
         )}
         {project.tags.length > 0 && (
           <section>
-            <h2>Technologies</h2>
+            <h2>Compétences et technologies</h2>
             <ul class="project-tags">
-              {project.tags.map((tag) => <li>{tag}</li>)}
+              {project.tags.map((tag) => {
+                const lien = lienEtiquette(tag);
+                return <li>{lien ? <a href={lien}>{tag}</a> : tag}</li>;
+              })}
             </ul>
           </section>
         )}
       </aside>
     </div>
+
+    {project.underTheHood.length > 0 && (
+      <section class="project-hood" aria-labelledby="hood-title">
+        <h2 id="hood-title">Sous le capot</h2>
+        <dl>
+          {project.underTheHood.map((note) => (
+            <div>
+              <dt>{note.title}</dt>
+              <dd>{note.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
 
     {gallery.length > 0 && (
       <section class="project-gallery" aria-label="Autres captures">
@@ -118,6 +161,10 @@ const [cover, ...gallery] = project.images;
 <style>
   .project-page {
     max-width: 68rem;
+  }
+
+  .project-back {
+    margin-top: 1.5rem;
   }
 
   .project-back a {
@@ -148,7 +195,7 @@ const [cover, ...gallery] = project.images;
   .project-lead {
     max-width: 60ch;
     margin: 0;
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-size: var(--text-md);
     line-height: 1.5;
   }
 
@@ -189,11 +236,79 @@ const [cover, ...gallery] = project.images;
     box-shadow: var(--shadow);
   }
 
+  .project-demo-note {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
   .project-content {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     gap: 2.5rem;
     margin-top: 2.5rem;
+  }
+
+  .project-content--single {
+    grid-template-columns: 1fr;
+  }
+
+  .project-service {
+    margin: 0 0 2rem;
+  }
+
+  .project-service h2,
+  .project-hood h2 {
+    margin: 0 0 1rem;
+  }
+
+  .project-service dl,
+  .project-hood dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .project-service dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-service dl > div {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .project-service dl > .project-service__change {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  }
+
+  .project-service dt,
+  .project-hood dt {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+  }
+
+  .project-service dd,
+  .project-hood dd {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .project-hood {
+    margin-top: 2.5rem;
+  }
+
+  .project-hood dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+
+  .project-hood dl > div {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
   }
 
   .project-story h2,
@@ -256,7 +371,7 @@ const [cover, ...gallery] = project.images;
     border-radius: 50%;
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     color: var(--accent);
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     font-weight: 700;
   }
 
@@ -274,7 +389,27 @@ const [cover, ...gallery] = project.images;
     border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
+  }
+
+  .project-tags li:has(> a) {
+    padding: 0;
+  }
+
+  .project-tags a {
+    display: block;
+    padding: 0.25rem 0.6rem;
+    border-radius: inherit;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-tags li:has(> a):hover {
+    border-color: var(--accent);
+  }
+
+  .project-tags a:hover {
+    color: var(--accent);
   }
 
   .project-gallery {
@@ -287,6 +422,7 @@ const [cover, ...gallery] = project.images;
   .project-gallery img {
     width: 100%;
     height: auto;
+    aspect-ratio: auto 16 / 10;
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
@@ -311,7 +447,7 @@ const [cover, ...gallery] = project.images;
 
   .project-next a {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: var(--text-lg);
     font-weight: 600;
     text-decoration: none;
   }
@@ -326,7 +462,9 @@ const [cover, ...gallery] = project.images;
   }
 
   @media (max-width: 860px) {
-    .project-content {
+    .project-content,
+    .project-service dl,
+    .project-hood dl {
       grid-template-columns: 1fr;
     }
   }

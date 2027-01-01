@@ -5,6 +5,8 @@ Options -Indexes
 # http:// et www. répondaient en 200 et dupliquaient le site
 # (Search Console : « Autre page avec balise canonique correcte »).
 RewriteEngine On
+# Fiche réunie avec celle de RVAz le 01/01/2027.
+RewriteRule ^projets/google-workspace-rvaz/?$ https://stan-bouchet.com/projets/rvaz/ [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://stan-bouchet.com%{REQUEST_URI} [L,R=301]

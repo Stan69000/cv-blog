@@ -2,179 +2,281 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import socialConfig from '../data/social.json';
 
-const linkedInUrl = 'https://www.linkedin.com/in/stanislas-bouchet/';
-const githubUrl = 'https://github.com/Stan69000';
+const endpoint = import.meta.env.DEV
+  ? (import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? 'http://localhost:3000/api/public/cv-blog/contact')
+  : 'https://admin.stan-bouchet.fr/api/public/cv-blog/contact';
 ---
 
 <BaseLayout
   title="Contact | Stan Bouchet"
-  description="Contactez Stan Bouchet via LinkedIn ou GitHub. Disponible pour des échanges sur les projets web, l'IT terrain, l'accessibilité et les sujets associatifs."
+  description="Écrire à Stan Bouchet : informatique, projets web, accessibilité, photographie et vie associative."
   ogImage="/images/og/contact.jpg"
   breadcrumb={[{ name: 'Contact', path: '/contact/' }]}
 >
   <SiteHeader />
 
-  <main id="main-content" class="container section contact-page">
-    <section class="contact-hero section">
-      <div class="hero-panel">
-        <p class="eyebrow">Contact</p>
-        <h1>Prenons contact.</h1>
-        <p class="lead muted">
-          Le meilleur canal reste LinkedIn pour un premier échange.
-          Je réponds généralement sous 2-3 jours aux messages liés aux projets web,
-          à l'IT terrain, à l'accessibilité et aux sujets associatifs.
-        </p>
-        <p class="contact-hero__cta">
-          <a class="button button--primary" href={linkedInUrl} target="_blank" rel="noopener noreferrer">
-            Écrire sur LinkedIn
-          </a>
-          <a class="button" href={githubUrl} target="_blank" rel="noopener noreferrer">
-            Voir GitHub
-          </a>
-        </p>
-      </div>
-    </section>
+  <main id="main-content" class="container contact">
+    <div class="contact__intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Écrivez-moi.</h1>
+      <p class="lead">
+        Une question, une association à aider, un outil à imaginer&nbsp;: je réponds généralement sous deux à trois jours.
+      </p>
+      <ul class="contact__links">
+        <li>
+          <a href={socialConfig.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a>
+          <span>pour un échange professionnel</span>
+        </li>
+        <li>
+          <a href={socialConfig.github} target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (nouvel onglet)</span></a>
+          <span>pour les projets open source</span>
+        </li>
+      </ul>
+    </div>
 
-    <section class="section contact-grid" aria-labelledby="contact-info-title">
-      <h2 id="contact-info-title" class="sr-only">Informations de contact</h2>
+    <div class="contact__main">
+      <noscript>
+        <p>Le formulaire a besoin de JavaScript. Sans lui, écrivez-moi sur <a href={socialConfig.linkedin}>LinkedIn</a>.</p>
+      </noscript>
 
-      <article class="contact-card contact-card--highlight">
-        <p class="contact-card__icon" aria-hidden="true">💼</p>
-        <h3>LinkedIn</h3>
-        <p>
-          <a href={linkedInUrl} target="_blank" rel="noopener noreferrer">linkedin.com/in/stanislas-bouchet</a>
+      <form id="contact-form" class="form" data-endpoint={endpoint} novalidate hidden>
+        <p class="form__hint">Seul l’objet est facultatif.</p>
+        <div class="field">
+          <label for="c-name">Votre nom</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="c-name-error" />
+          <p class="field__error" id="c-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="c-email">Votre adresse e-mail</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="c-email-error" />
+          <p class="field__error" id="c-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="c-subject">Objet (facultatif)</label>
+          <input id="c-subject" name="subject" type="text" maxlength="150" />
+        </div>
+        <div class="field">
+          <label for="c-message">Votre message</label>
+          <textarea id="c-message" name="message" rows="7" maxlength="5000" required aria-describedby="c-message-error"></textarea>
+          <p class="field__error" id="c-message-error"></p>
+        </div>
+        <div class="form__trap" aria-hidden="true">
+          <label for="c-site">Ne pas remplir</label>
+          <input id="c-site" name="site" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="button button--primary" type="submit">Envoyer</button>
+        <p class="form__privacy">
+          Votre message n’est lu que par moi. Il sert à vous répondre, puis il est effacé au bout d’un an.
         </p>
-        <p class="muted">Pour les échanges pro, projets et collaborations associatives.</p>
-      </article>
+      </form>
 
-      <article class="contact-card">
-        <p class="contact-card__icon" aria-hidden="true">🛠️</p>
-        <h3>GitHub</h3>
-        <p>
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer">github.com/Stan69000</a>
-        </p>
-        <p class="muted">Pour les projets open source : issues, contributions, retours.</p>
-      </article>
-
-    </section>
+      <div id="contact-status" class="form__status" role="status" tabindex="-1"></div>
+    </div>
   </main>
 
   <SiteFooter />
 </BaseLayout>
 
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLElement>('#contact-status');
+
+  if (form && status) {
+    const shownAt = Date.now();
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+    form.hidden = false;
+
+    const problem = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      if (!field.value.trim()) {
+        return { name: 'Indiquez votre nom.', email: 'Indiquez votre adresse e-mail.', message: 'Écrivez votre message.' }[field.name] ?? '';
+      }
+      return field.validity.typeMismatch ? 'Cette adresse semble incomplète. Exemple : prenom@exemple.fr' : '';
+    };
+
+    const check = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const text = problem(field);
+      field.setAttribute('aria-invalid', String(text !== ''));
+      document.getElementById(`${field.id}-error`)!.textContent = text;
+      return text === '';
+    };
+
+    fields.forEach((field) =>
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') check(field);
+      }),
+    );
+
+    const say = (text: string, kind: 'ok' | 'error' | '') => {
+      status.textContent = text;
+      status.dataset.kind = kind;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const wrong = fields.filter((field) => !check(field));
+      if (wrong.length > 0) {
+        wrong[0].focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Envoi…';
+      say('', '');
+      const fallback = 'L’envoi a échoué et votre message n’est pas parti. Réessayez dans un moment, ou écrivez-moi sur LinkedIn.';
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), t: Date.now() - shownAt }),
+          signal: AbortSignal.timeout(15_000),
+        });
+        const answer = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+        if (res.ok && answer?.ok) {
+          form.hidden = true;
+          say('Merci, votre message est bien arrivé. Je vous réponds dès que possible.', 'ok');
+          status.focus();
+          return;
+        }
+        say(answer?.error ?? fallback, 'error');
+      } catch {
+        say(fallback, 'error');
+      }
+      button.disabled = false;
+      button.textContent = 'Envoyer';
+    });
+  }
+</script>
+
 <style>
-  .contact-page {
-    padding-top: 1rem;
-    padding-bottom: 3rem;
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 4rem;
+    align-items: start;
+    padding-block: 3.5rem 5rem;
   }
 
-  .contact-hero {
-    display: block;
-    min-height: auto;
-    padding-top: 0;
+  .contact__links {
+    display: grid;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
   }
 
-  .contact-hero h1 {
-    width: 100%;
-  }
-
-  .contact-hero__cta {
-    margin-top: 1.25rem;
+  .contact__links li {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
+    gap: 0.25rem 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
   }
 
-  .button--primary {
-    background: var(--accent);
-    color: var(--accent-contrast);
-    border-color: var(--accent);
+  .contact__links a {
+    min-width: 5rem;
+    font-weight: 600;
   }
 
-  .button--primary:hover {
-    background: color-mix(in srgb, var(--accent) 85%, var(--text));
-    border-color: color-mix(in srgb, var(--accent) 85%, var(--text));
+  .contact__links span:not(.visually-hidden),
+  .form__hint,
+  .form__privacy {
+    color: var(--muted);
+    font-size: var(--text-sm);
   }
 
-  .contact-grid {
+  .form {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
-  .contact-card {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 1.35rem;
+  .form[hidden] {
+    display: none;
+  }
+
+  .field {
     display: grid;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
-  .contact-card__icon {
-    margin: 0;
-    font-size: 1.5rem;
-    line-height: 1;
+  label {
+    font-weight: 600;
+    font-size: var(--text-sm);
   }
 
-  .contact-card h3 {
-    margin: 0.1rem 0 0;
-    font-size: clamp(1.1rem, 1.4vw, 1.28rem);
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line-control);
+    border-radius: 0.6rem;
+    background: var(--surface-strong);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-base);
   }
 
-  .contact-card p,
-  .contact-card li {
-    line-height: 1.6;
+  textarea {
+    resize: vertical;
+    line-height: 1.55;
   }
 
-  .contact-card ul {
-    margin: 0;
-    padding-left: 1.1rem;
-    display: grid;
-    gap: 0.3rem;
+  [aria-invalid='true'] {
+    border-color: var(--error);
   }
 
-  .contact-card--highlight {
-    background:
-      radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 50%),
-      var(--surface);
+  .field__error {
+    color: var(--error);
+    font-size: var(--text-sm);
+    font-weight: 600;
   }
 
-  .contact-card a {
-    color: var(--accent-2);
-    font-weight: 700;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--transition), color var(--transition);
+  .field__error:empty,
+  .form__status:empty {
+    display: none;
   }
 
-  .contact-card a:hover {
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-
-  .sr-only {
+  .form__trap {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    left: -9999px;
   }
 
-  @media (max-width: 760px) {
-    .contact-grid {
+  .form .button {
+    justify-self: start;
+  }
+
+  .form .button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .form__status {
+    margin-top: 1.25rem;
+    padding: 1rem 0 1rem 1.1rem;
+    border-left: 3px solid var(--accent);
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+
+  .form__status[data-kind='error'] {
+    border-color: var(--error);
+    font-size: var(--text-base);
+  }
+
+  .form__status:focus-visible {
+    outline: none;
+  }
+
+  @media (max-width: 860px) {
+    .contact {
       grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-block: 2rem 3rem;
     }
 
-    .contact-hero__cta .button {
-      width: 100%;
-      justify-content: center;
+    .contact__links {
+      margin-top: 1.5rem;
     }
   }
 </style>

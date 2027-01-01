@@ -47,6 +47,13 @@ const navItems = [
     </nav>
 
     <div class="header-actions">
+      <button class="search-link" type="button" data-search-open aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" hidden>
+        <span class="visually-hidden">Rechercher</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>
+        </svg>
+        <kbd aria-hidden="true"></kbd>
+      </button>
       <a href="/cv/" class="cv-link" aria-label="Voir mon CV">CV</a>
       <ThemeToggle />
       <button
@@ -185,7 +192,7 @@ const navItems = [
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 0.7rem 0;
+    padding-block: 0.7rem;
   }
 
   .brand {
@@ -212,7 +219,7 @@ const navItems = [
   .brand__name {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: var(--text-base);
     line-height: 1;
     letter-spacing: -0.01em;
   }
@@ -222,38 +229,33 @@ const navItems = [
     align-items: center;
     gap: 0.1rem;
     margin: 0;
-    padding: 0.25rem;
+    padding: 0;
     list-style: none;
-    background: color-mix(in srgb, var(--surface) 72%, transparent);
-    border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-    border-radius: 999px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
   }
 
   .site-nav a {
     display: block;
-    padding: 0.4rem 0.88rem;
+    padding: 0.4rem 0.8rem;
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     font-weight: 500;
     color: var(--muted);
     text-decoration: none;
-    border-radius: 999px;
     white-space: nowrap;
-    transition: color var(--transition), background var(--transition);
+    transition: color var(--transition);
   }
 
   .site-nav a:hover {
     color: var(--text);
-    background: color-mix(in srgb, var(--surface-strong) 70%, transparent);
   }
 
   .site-nav a.is-active {
     color: var(--text);
-    background: var(--surface-strong);
     font-weight: 600;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
   }
 
   .header-actions {
@@ -265,7 +267,7 @@ const navItems = [
 
   .cv-link {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     font-weight: 600;
     letter-spacing: 0.04em;
     text-decoration: none;
@@ -279,6 +281,45 @@ const navItems = [
   .cv-link:hover {
     opacity: 0.88;
     transform: translateY(-1px);
+  }
+
+  .search-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-control);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color var(--transition);
+  }
+
+  .search-link[hidden] {
+    display: none;
+  }
+
+  .search-link:hover {
+    border-color: var(--accent);
+  }
+
+  .search-link kbd {
+    display: none;
+    font: 500 var(--text-xs) var(--font-sans);
+    color: var(--muted);
+  }
+
+  @media (min-width: 1000px) and (pointer: fine) {
+    .search-link {
+      padding-inline: 0.8rem;
+    }
+
+    .search-link kbd {
+      display: inline;
+    }
   }
 
   .mobile-menu-toggle {
@@ -319,6 +360,16 @@ const navItems = [
   @media (min-width: 900px) {
     .site-nav-desktop {
       display: block;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .site-header__inner {
+      gap: 0.5rem;
+    }
+
+    .header-actions {
+      gap: 0.25rem;
     }
   }
 
@@ -371,7 +422,7 @@ const navItems = [
 
   .mobile-sheet__title {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -414,7 +465,7 @@ const navItems = [
     display: block;
     padding: 0.78rem 0.95rem;
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--muted);
     text-decoration: none;

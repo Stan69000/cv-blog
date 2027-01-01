@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { bilan, familles, technos } from '../data/competences';
+---
+
+<BaseLayout
+  title="Compétences et technologies | Stan Bouchet"
+  description="Ce que je sais faire, et où je l’ai fait : chaque compétence et chaque technologie mène aux expériences, aux projets et aux associations concernés."
+  ogImage="/images/og/parcours.jpg"
+  breadcrumb={[{ name: 'Compétences', path: '/competences/' }]}
+>
+  <SiteHeader />
+
+  <main id="main-content" class="container section universe universe--pro">
+    <section class="intro" aria-labelledby="hero-title">
+      <p class="eyebrow">Compétences</p>
+      <h1 id="hero-title">Ce que je sais faire, et où je l’ai fait.</h1>
+      <p class="lead muted">Chaque compétence mène aux expériences, aux projets et aux associations où je m’en suis servi.</p>
+      <p class="intro__search">
+        <button type="button" data-search-open aria-haspopup="dialog" hidden>Chercher une compétence <kbd aria-hidden="true"></kbd></button>
+      </p>
+    </section>
+
+    <nav class="sommaire" aria-label="Familles de compétences">
+      <ul>
+        {familles.map((f, i) => <li><a href={`#famille-${i + 1}`}>{f.titre}</a></li>)}
+        <li><a href="#technologies">Technologies et outils</a></li>
+      </ul>
+    </nav>
+
+    {familles.map((famille, i) => (
+      <section class="famille" aria-labelledby={`famille-${i + 1}`}>
+        <h2 id={`famille-${i + 1}`}>{famille.titre}</h2>
+        <div class="liste">
+          {famille.competences.map((c) => (
+            <article class="competence" id={c.id}>
+              <details>
+                <summary><h3>{c.nom}</h3><span class="bilan">{bilan(c)}</span></summary>
+                <dl>
+                  {[{ nom: 'Au travail', preuves: c.travail }, { nom: 'En association', preuves: c.associations }].map(({ nom, preuves }) =>
+                    preuves.length > 0 && (
+                      <div>
+                        <dt>{nom}</dt>
+                        {preuves.map((p) => (
+                          <dd><a href={p.url}>{p.titre}</a>{p.texte && <span class="preuve">{p.texte}</span>}</dd>
+                        ))}
+                      </div>
+                    ),
+                  )}
+                  {c.projets.length > 0 && (
+                    <div class="projets">
+                      <dt>{c.projets.length > 1 ? 'Projets' : 'Projet'}</dt>
+                      {c.projets.map((p) => <dd><a href={p.url}>{p.titre}</a></dd>)}
+                    </div>
+                  )}
+                </dl>
+              </details>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="famille" aria-labelledby="technologies">
+      <h2 id="technologies">Technologies et outils</h2>
+      <ul class="technos">
+        {technos.map((t) => (
+          <li id={t.id}>
+            <details>
+              <summary><h3>{t.nom}</h3><span class="bilan">{bilan(t)}</span></summary>
+              <ul>
+                {[...t.travail, ...t.projets, ...t.associations].map((p) => <li><a href={p.url}>{p.titre}</a></li>)}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: 46rem;
+    padding-top: 1rem;
+  }
+
+  .intro h1 {
+    text-wrap: balance;
+  }
+
+  .intro__search {
+    margin-top: 1.25rem;
+  }
+
+  .intro__search button {
+    min-height: 2.75rem;
+    padding: 0 1.2rem;
+    border: 1px solid var(--line-control);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 600 var(--text-sm) var(--font-sans);
+    cursor: pointer;
+  }
+
+  .intro__search button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .intro__search kbd {
+    margin-left: 0.5rem;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+  }
+
+  .sommaire {
+    margin-top: 2rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .sommaire ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+  }
+
+  .sommaire a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .famille {
+    margin-top: 3.5rem;
+  }
+
+  .liste {
+    margin-top: 1rem;
+  }
+
+  .competence {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.85rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary h3 {
+    margin: 0;
+  }
+
+  summary h3::before {
+    content: '+';
+    display: inline-block;
+    width: 1.4rem;
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  [open] > summary h3::before {
+    content: '−';
+  }
+
+  summary:hover h3 {
+    color: var(--accent);
+  }
+
+  .bilan {
+    padding-left: 1.4rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .competence dl {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0 0 1.5rem 1.4rem;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  dd {
+    max-width: 70ch;
+    margin: 0.2rem 0 0;
+  }
+
+  .preuve {
+    display: block;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .projets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+  }
+
+  .projets dt {
+    flex-basis: 100%;
+  }
+
+  .technos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0 2.5rem;
+    align-items: start;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .technos > li {
+    border-top: 1px solid var(--line);
+  }
+
+  .technos h3 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .technos ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin: 0;
+    padding: 0 0 1rem 1.4rem;
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+
+  .competence:target h3,
+  .technos > li:target h3 {
+    width: fit-content;
+    box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  @media (pointer: coarse) {
+    .intro__search kbd {
+      display: none;
+    }
+  }
+</style>

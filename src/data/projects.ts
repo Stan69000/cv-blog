@@ -6,6 +6,9 @@ export type ProjectStatus = 'ongoing' | 'completed';
 
 export type Stat = { value: string; label: string };
 
+export type Service = { audience: string; problem: string; change: string };
+export type TechNote = { title: string; text: string };
+
 export type Project = {
   slug: string;
   type: string;
@@ -25,6 +28,9 @@ export type Project = {
   tags: string[];
   story: string[];
   images: string[];
+  service?: Service;
+  underTheHood: TechNote[];
+  demoData: boolean;
 };
 
 export type WorkSection = {
@@ -63,6 +69,9 @@ type StoredProject = {
   context?: string;
   technique?: string[];
   impact?: string[];
+  service?: Partial<Service>;
+  underTheHood?: Partial<TechNote>[];
+  demoData?: boolean;
 };
 
 type StoredData = {
@@ -93,6 +102,16 @@ const firstSentence = (text = '') => {
 
 const clean = (lines: string[] = []) => lines.map((line) => line.trim()).filter(Boolean);
 
+const toService = (s: StoredProject['service']): Service | undefined => {
+  const service = { audience: s?.audience?.trim() ?? '', problem: s?.problem?.trim() ?? '', change: s?.change?.trim() ?? '' };
+  return service.audience && service.problem && service.change ? service : undefined;
+};
+
+const toTechNotes = (notes: StoredProject['underTheHood'] = []): TechNote[] =>
+  notes
+    .map((note) => ({ title: note.title?.trim() ?? '', text: note.text?.trim() ?? '' }))
+    .filter((note) => note.title && note.text);
+
 const toProject = (p: StoredProject): Project => {
   const images = clean(p.images).slice(0, 5);
   const story = p.story ?? [p.context, ...(p.technique ?? [])].filter(Boolean).join('\n\n');
@@ -119,6 +138,9 @@ const toProject = (p: StoredProject): Project => {
       .map((paragraph) => paragraph.trim())
       .filter(Boolean),
     images: images.length > 0 ? images : p.screenshot ? [p.screenshot] : [],
+    service: toService(p.service),
+    underTheHood: toTechNotes(p.underTheHood),
+    demoData: p.demoData === true,
   };
 };
 
@@ -138,7 +160,8 @@ export const projectsOrdered: Project[] = [
 
 export const projectTypes = [...new Set(projects.map((p) => p.type).filter(Boolean))];
 
-export const hasDetailPage = (project: Project) => project.story.length > 0;
+export const hasDetailPage = (project: Project) => 
+  project.story.length > 0 || Boolean(project.service) || project.underTheHood.length > 0;
 
 export const projectsPage = {
   heroEyebrow: data.heroEyebrow || 'Projets',

@@ -5,7 +5,7 @@
   },
   "heroEyebrow": "Parcours professionnel",
   "heroTitle": "Une carrière construite sur le terrain, structurée par l’impact.",
-  "heroLead": "De l’opérationnel au pilotage IT, avec une constante: rendre les outils, les usages et les process plus simples, plus fiables et plus utiles pour les équipes.",
+  "heroLead": "De l’opérationnel au pilotage IT, avec une constante : rendre les outils et les façons de travailler plus simples, plus fiables et plus utiles pour les équipes.",
   "heroLinkedinUrl": "https://www.linkedin.com/in/stanislas-bouchet/",
   "heroLinkedinLabel": "Voir mon profil LinkedIn",
   "impactTitle": "Impact en un coup d’œil",
@@ -46,7 +46,7 @@
       "text": "Onboarding, offboarding, formation et pédagogie pour rendre l’IT lisible et autonome."
     }
   ],
-  "timelineTitle": "Timeline de carrière",
+  "timelineTitle": "Mes expériences",
   "stackTitle": "Environnement de travail",
   "stack": [
     "Slack",
@@ -54,6 +54,7 @@
     "1Password",
     "Google Workspace",
     "IA générative",
+    "API et intégrations",
     "MDM",
     "macOS / Windows / Linux",
     "Documentation",
@@ -73,18 +74,19 @@
       "mode": "Hybride",
       "summary": "Premier collaborateur IT recruté chez Indy en 2022, j'ai grandi en même temps que l'entreprise en passant d'un poste de Technicien Help Desk à celui d'IT Officer (Responsable Informatique), une fonction créée pour accompagner sa croissance.\n \nAujourd'hui, je pilote de manière autonome les opérations IT et contribue à la structuration de l'IT au travers de sujets tels que la sécurité, l'automatisation, les outils SaaS, les projets transverses et l'amélioration continue.",
       "highlights": [
-        "Pilotage des opérations IT.",
         "Élaboration et suivi du budget IT.",
-        "Gestion des achats, des fournisseurs et du parc informatique.",
-        "Administration de Google Workspace, Slack, Notion, FleetDM et 1Password.",
         "Contribution aux sujets de sécurité, de conformité et de gouvernance IT (ISO 27001).",
-        "Conception d'automatisations et de workflows.",
-        "Conception d'un cockpit IT sur mesure (Next.js, développé avec l'IA) pour piloter budgets et parc informatique.",
+        "API : connexion des outils IT entre eux pour automatiser les arrivées, les départs et les achats.",
+        "IA : développement d'un cockpit IT sur mesure (Next.js) pour piloter budgets et parc, et d'autres applications internes.",
+        "Administration de Google Workspace, Slack, Notion, FleetDM et 1Password.",
+        "Pilotage des opérations IT.",
+        "Gestion des achats, des fournisseurs et du parc informatique.",
         "Suivi des collaborateurs, licences, automatisations et activités opérationnelles, avec l'appui de l'IA.",
-        "Conception d'intégrations avec différents outils de l'écosystème IT",
         "Contribution aux sujets liés aux bureaux, à la sécurité des locaux et à l'expérience collaborateur.",
-        "Pilotage de projets transverses tel que le bilan Carbone",
-        "Trésorier du CSE & Sauveteur Secouriste du Travail (SST)"
+        "Pilotage de projets transverses, tels que le bilan carbone.",
+        "Référent Handicap.",
+        "Trésorier du CSE.",
+        "Sauveteur Secouriste du Travail (SST)."
       ]
     },
     {
@@ -104,13 +106,13 @@
       "summary": "Premier collaborateur IT recruté chez Indy en 2022. Construction des bases opérationnelles du support et de l’environnement de travail.",
       "highlights": [
         "Support utilisateur, comptes, droits d’accès, onboarding et offboarding.",
-        "Configuration de plus de 400 ordinateurs en 2,5 ans et gestion du parc multi-OS.",
+        "Plus de 400 ordinateurs configurés depuis mon arrivée, et gestion du parc multi-OS.",
         "Administration Slack, Notion, 1Password et Google Workspace.",
         "Déploiement et pilotage de la solution MDM.",
         "Formation mensuelle des nouveaux collaborateurs sur les outils et la sécurité.",
         "Mise en place de documentation, automatisations et amélioration des processus.",
         "Responsable achats IT et SAV matériel.",
-        "Contributions transverses: RSE, office management, CSE, captation évènementielle, SST."
+        "Contributions transverses : RSE, office management, CSE, captation évènementielle, SST."
       ]
     },
     {
@@ -131,7 +133,7 @@
       "highlights": [
         "Management direct de 20 techniciens et gestionnaires traitement de l’information.",
         "Coordination transverse de l’encadrement pour superviser les flux de 82 collaborateurs.",
-        "Formations suivies: Manager Coach, entretiens individuels, management des télétravailleurs."
+        "Formations suivies : Manager Coach, entretiens individuels, management des télétravailleurs."
       ]
     },
     {
@@ -151,10 +153,11 @@
       "summary": "Responsabilités opérationnelles et encadrement adjoint dans le traitement de documents et de données associées aux moyens de paiement.",
       "highlights": [
         "Encadrement adjoint d’une équipe de 15 personnes.",
-        "Pilotage d’activités: numérisation, saisie de masse, enrichissement, archivage et restitution.",
+        "Pilotage d’activités : numérisation, saisie de masse, enrichissement, archivage et restitution.",
         "Suivi incidents, supervision technique matérielle et logicielle.",
         "Gestion des réclamations clients et suivi de tableaux de bord.",
-        "Formation des nouveaux arrivants et documentation qualité (procédures, mémos)."
+        "Formation des nouveaux arrivants et documentation qualité (procédures, mémos).",
+        "Sauveteur Secouriste du Travail (SST)."
       ]
     },
     {
