@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import rawParcoursData from '../data/parcours.json';
 import { ancreExperience } from '../data/ancres';
+import { lienEtiquette } from '../data/competences';
 import { fillDurations } from '../data/durations';
 
 const parcoursData = fillDurations(rawParcoursData);
@@ -156,10 +157,12 @@ const experiences = parcoursData.experiences.map((xp) => {
     <section class="section" aria-labelledby="stack-title">
       <h2 id="stack-title">{parcoursData.stackTitle}</h2>
       <ul class="tags tags--large" aria-label="Stack et outils utilisés">
-        {stack.map((tool) => (
-          <li>{tool}</li>
-        ))}
+        {stack.map((tool) => {
+          const lien = lienEtiquette(tool);
+          return <li>{lien ? <a href={lien}>{tool}</a> : tool}</li>;
+        })}
       </ul>
+      <p class="stack-more"><a href="/competences/">Toutes mes compétences, et où je m’en suis servi →</a></p>
     </section>
   </main>
 
@@ -180,6 +183,11 @@ const experiences = parcoursData.experiences.map((xp) => {
     gap: 0.6rem 1.25rem;
     margin-top: 1.2rem;
     font-size: var(--text-sm);
+  }
+
+  .stack-more {
+    margin-top: 1.25rem;
+    font-weight: 600;
   }
 
   .hero-cta a {

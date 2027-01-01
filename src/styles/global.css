@@ -541,8 +541,35 @@ main > .section:first-child {
   font-family: var(--font-sans);
 }
 
-.tags--large li {
+.tags li:has(> a) {
+  padding: 0;
+}
+
+.tags a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tags li:has(> a):hover {
+  border-color: var(--accent);
+}
+
+.tags a:hover {
+  color: var(--accent);
+}
+
+.tags--large a {
   padding: 0.4rem 0.85rem;
+}
+
+.tags--large li:not(:has(> a)) {
+  padding: 0.4rem 0.85rem;
+}
+
+.tags--large li {
   font-size: var(--text-sm);
 }
 

@@ -26,7 +26,7 @@ const motsCherches = (requete: string) => {
 /** Début de mot seulement : « it » ne doit pas trouver « site ». */
 const contient = (texte: string, mot: string) => ` ${texte}`.includes(` ${mot}`);
 
-export function chercher(entrees: Entree[], requete: string, max = 12): Resultat[] {
+export function chercher(entrees: Entree[], requete: string, max = 20): Resultat[] {
   const mots = motsCherches(requete);
   if (mots.length === 0) return [];
   const phrase = mots.join(' ');
@@ -53,10 +53,12 @@ export function chercher(entrees: Entree[], requete: string, max = 12): Resultat
       return true;
     });
     if (!complet) continue;
+    // « react » : d'abord la compétence, qui réunit tout, puis chaque projet.
+    if (entree.type === 'Compétence' || entree.type === 'Techno') points += 8;
 
     const nombre = detail.map((d) => mots.filter((mot) => contient(d, mot)).length);
     const meilleur = nombre.indexOf(Math.max(...nombre));
-    trouves.push({ entree, points, extrait: dansDetail ? entree.detail![meilleur] : entree.texte });
+    trouves.push({ entree, points, extrait: dansDetail ? entree.detail![meilleur] : (entree.bilan ?? entree.texte) });
   }
 
   return trouves.sort((a, b) => b.points - a.points).slice(0, max);
