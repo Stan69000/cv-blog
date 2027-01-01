@@ -1043,28 +1043,34 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/bar-radar-demo.jpg",
+      "screenshot": "/images/projects/bar-radar-liste.jpg",
       "images": [
-        "/images/projects/bar-radar-demo.jpg"
+        "/images/projects/bar-radar-liste.jpg",
+        "/images/projects/bar-radar-selection.jpg",
+        "/images/projects/bar-radar-alertes.jpg",
+        "/images/projects/bar-radar-associations.jpg",
+        "/images/projects/bar-radar-cibles.jpg"
       ],
-      "pitch": "Un petit outil fait pour un ami commercial : repérer les bars et restaurants qui ouvrent ou changent de mains, à partir des données publiques de l'INSEE.",
+      "pitch": "Savoir quel bar ouvre ou change de patron avant les concurrents. Un outil de prospection fait pour un ami commercial, à partir des données de l'INSEE.",
       "role": "Projet pour un ami : conception, choix des critères de scoring et pilotage du développement.",
       "results": [
-        "Ouvertures récentes et à venir détectées, parfois avant l'ouverture au public",
-        "Score de potentiel : reprise, employeur, multi-sites, forme juridique",
-        "Export CSV prêt à importer dans son CRM"
+        "Ouvertures récentes et à venir repérées, parfois avant que le lieu n'accueille du public",
+        "Un score sur 100 pour savoir qui appeler d'abord : reprise, personnel déclaré, groupe, société",
+        "Associations et comités des fêtes inclus, classés selon leur potentiel de buvette",
+        "Export prêt pour son CRM, et un prospect déjà sorti par un collègue est signalé"
       ],
       "tags": [
         "JavaScript",
         "Node.js",
         "API Sirene",
-        "Données publiques"
+        "Données publiques",
+        "Google Places"
       ],
-      "story": "Un ami qui vend des boissons aux cafés et restaurants cherchait un moyen simple de savoir qui ouvre ou qui reprend un établissement près de chez lui : c'est le moment où un patron choisit ses fournisseurs.\n\nBar Radar interroge le registre Sirene de l'INSEE, filtre par activité et par zone, puis donne un score à chaque établissement. Une reprise, un établissement qui déclare du personnel ou qui appartient à un groupe passent en tête, et ceux déjà exportés sont marqués « déjà vu ».\n\nPetit projet, mais une vraie leçon de vérification des données : une première API publique ignorait en silence les filtres de date, et la restauration rapide noyait les résultats. Passer à l'API Sirene officielle et affiner les codes d'activité a réglé les deux.",
+      "story": "Un ami qui vend des boissons aux cafés et restaurants cherchait un moyen simple de savoir qui ouvre ou qui reprend un établissement près de chez lui : c'est le moment où un patron choisit ses fournisseurs. Arriver un mois plus tard, c'est souvent arriver trop tard.\n\nBar Radar interroge le registre Sirene de l'INSEE, filtre par activité et par zone, puis donne un score à chaque établissement. Une reprise, un lieu qui déclare du personnel ou qui appartient à un groupe passent en tête. Il choisit ses cibles, coche celles qui l'intéressent et les envoie dans son CRM.\n\nPetit projet, mais une vraie leçon de vérification des données. Une première API publique ignorait en silence les filtres de date, et la restauration rapide noyait les résultats : 347 lignes sur 573 dans un vrai export. Passer à l'API Sirene officielle et affiner les codes d'activité a réglé les deux.",
       "service": {
         "audience": "Un ami commercial qui vend des boissons aux bars et restaurants.",
         "problem": "Il n'avait pas de moyen simple de savoir qui ouvre ou reprend un établissement près de chez lui.",
-        "change": "Obtenir une liste classée des ouvertures et des reprises de sa zone, puis l'importer dans son CRM sans ressaisie."
+        "change": "Une liste classée des ouvertures et des reprises de sa zone, avec les meilleures pistes en haut, importée dans son CRM sans ressaisie."
       },
       "underTheHood": [
         {
@@ -1078,6 +1084,14 @@
         {
           "title": "Choix technique",
           "text": "Une reprise n'est retenue que si l'entreprise change vraiment. Quand l'ancien et le nouveau numéro SIREN sont identiques, c'est un simple transfert interne."
+        },
+        {
+          "title": "Qualité des données",
+          "text": "Un mauvais numéro coûte plus cher qu'un numéro absent. Une fiche Google n'est retenue qu'à environ 800 m de l'adresse et si le nom correspond, sinon la case reste vide."
+        },
+        {
+          "title": "Faux positifs",
+          "text": "Certains serveurs indépendants s'immatriculent comme des bars. Sans enseigne, sans salarié et sans société, la ligne perd 35 points et porte la mention « Sans lieu ? »."
         },
         {
           "title": "Fiabilité",
