@@ -54,6 +54,7 @@
     "1Password",
     "Google Workspace",
     "IA générative",
+    "API et intégrations",
     "MDM",
     "macOS / Windows / Linux",
     "Documentation",
@@ -75,13 +76,12 @@
       "highlights": [
         "Élaboration et suivi du budget IT.",
         "Contribution aux sujets de sécurité, de conformité et de gouvernance IT (ISO 27001).",
-        "Conception d'un cockpit IT sur mesure (Next.js, développé avec l'IA) pour piloter budgets et parc informatique.",
+        "API : connexion des outils IT entre eux pour automatiser les arrivées, les départs et les achats.",
+        "IA : conception d'un cockpit IT sur mesure (Next.js) pour piloter budgets et parc, et usages quotidiens toujours relus par un humain.",
         "Administration de Google Workspace, Slack, Notion, FleetDM et 1Password.",
         "Pilotage des opérations IT.",
         "Gestion des achats, des fournisseurs et du parc informatique.",
-        "Conception d'automatisations et de workflows.",
         "Suivi des collaborateurs, licences, automatisations et activités opérationnelles, avec l'appui de l'IA.",
-        "Conception d'intégrations avec différents outils de l'écosystème IT.",
         "Contribution aux sujets liés aux bureaux, à la sécurité des locaux et à l'expérience collaborateur.",
         "Pilotage de projets transverses, tels que le bilan carbone.",
         "Trésorier du CSE & Sauveteur Secouriste du Travail (SST)."
