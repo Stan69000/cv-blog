@@ -328,47 +328,59 @@
       "url": null,
       "repoUrl": "",
       "extensionUrl": "",
-      "screenshot": "/images/projects/photo-triage.jpg",
+      "screenshot": "/images/projects/atelier-photo-tri.jpg",
       "images": [
-        "/images/projects/photo-triage.jpg"
+        "/images/projects/atelier-photo-tri.jpg",
+        "/images/projects/atelier-photo-grille.jpg",
+        "/images/projects/atelier-photo-comparer.jpg",
+        "/images/projects/atelier-photo-export.jpg",
+        "/images/projects/atelier-photo-publier.jpg"
       ],
-      "pitch": "Du tri à la livraison d'une série photo, au clavier, sans jongler entre les fenêtres du Finder.",
-      "role": "Conception de l'app et du workflow de tri, pilotage du développement SwiftUI, tests sur mes propres séries.",
+      "pitch": "L'app Mac qui accompagne une série photo, du tri à l'envoi : une touche pour garder ou écarter, puis comparer, signer et envoyer vers mon site.",
+      "role": "Conception de l'app et du parcours de tri, pilotage du développement SwiftUI, essais sur mes propres séries.",
       "results": [
-        "Tri entièrement au clavier : garder, déplacer, revoir ou rejeter d'une touche",
-        "Doublons, photos floues et visages repérés sur le Mac, sans envoyer d'image",
-        "Notes lisibles par Lightroom et Capture One",
-        "Assistant de livraison client, avec rapport PDF"
+        "Tri entièrement au clavier : chaque photo part dans le bon dossier d'une touche, et tout s'annule",
+        "Doublons, flous, rafales et visages repérés sur le Mac, sans envoyer d'image",
+        "Une série de 112 photos signée et envoyée depuis l'app, en ligne sur stan-bouchet.eu",
+        "RAW lus, notes et étiquettes transmises à Lightroom et Capture One"
       ],
       "tags": [
         "SwiftUI",
         "macOS",
         "Vision",
-        "MVVM",
-        "XMP"
+        "RAW et XMP",
+        "Sparkle"
       ],
-      "story": "Après une sortie photo, il y a souvent plusieurs centaines d'images à trier. Les logiciels complets sont lourds pour ça, et le Finder oblige à enchaîner les glisser-déposer entre fenêtres.\n\nJ'ai donc conçu une app macOS native, d'abord pour une seule chose : faire défiler les photos et les envoyer au bon endroit d'une touche. Elle sait maintenant aussi comparer, noter, repérer les doublons, renommer par lot et préparer une livraison. Les infos de prise de vue s'affichent à côté de l'image pour décider vite, et les accès fichiers passent par le système de sécurité de macOS.",
+      "story": "Après une sortie photo, il y a souvent plusieurs centaines d'images à trier. Les logiciels complets sont lourds pour ça, et le Finder oblige à enchaîner les glisser-déposer entre fenêtres.\n\nJ'ai donc conçu une app macOS native, d'abord pour une seule chose : faire défiler les photos et les envoyer au bon endroit d'une touche. Elle accompagne maintenant toute la série : comparer les prises proches, noter, renommer, signer, puis envoyer vers mon site public ou vers une galerie privée.\n\nLe premier envoi réel m'a appris quelque chose : ce sont les photos écartées qui sont parties, pas les gardées. Elles étaient en brouillon, rien n'a été publié. Depuis, l'app montre les miniatures, demande une confirmation et oblige à choisir la destination.",
       "service": {
         "audience": "Les photographes qui rentrent avec plusieurs centaines d'images à trier.",
         "problem": "Le Finder oblige à enchaîner les glisser-déposer, et les logiciels complets sont lourds pour un simple tri.",
-        "change": "Garder, écarter ou classer chaque photo d'une touche, revenir en arrière, puis préparer le dossier à livrer."
+        "change": "Garder ou écarter chaque photo d'une touche, départager les prises proches, puis signer, exporter et envoyer sans changer d'outil."
       },
       "underTheHood": [
         {
           "title": "Architecture",
-          "text": "Application macOS native en SwiftUI, organisée en MVVM, avec plus de 20 services séparés de l'interface. Elle n'utilise que les briques d'Apple, sans bibliothèque externe."
+          "text": "Application macOS native en SwiftUI, avec plus de 30 services séparés de l'interface. Une seule bibliothèque externe, pour proposer des mises à jour signées."
         },
         {
           "title": "IA",
           "text": "Vision, la brique d'analyse d'images d'Apple, repère sur le Mac les visages et les photos presque identiques. La netteté est notée par un calcul de contraste local."
         },
         {
+          "title": "Performance",
+          "text": "Mesurée sur 5 000 photos de 24 mégapixels : la photo suivante s'affiche en quelques millisecondes et l'analyse complète du dossier prend environ 30 secondes."
+        },
+        {
+          "title": "Respect des originaux",
+          "text": "Un fichier remplacé part à la Corbeille et revient avec Cmd+Z. Un RAW n'est jamais modifié, et retirer la position GPS ne recompresse pas l'image."
+        },
+        {
           "title": "Sécurité",
-          "text": "L'app tourne dans le bac à sable de macOS, sans autorisation réseau. Elle n'accède qu'aux dossiers choisis par l'utilisateur, et les photos restent sur le Mac."
+          "text": "L'app tourne dans le bac à sable de macOS et n'ouvre que les dossiers choisis. La clé d'envoi reste dans le Trousseau, et la position GPS n'est publiée que sur demande."
         },
         {
           "title": "Fiabilité et tests",
-          "text": "Un remplacement garde l'ancien fichier de côté et le restaure en cas d'échec ; les déplacements s'annulent. Plus de 50 tests passent sur macOS à chaque pull request."
+          "text": "Plus de 150 tests passent sur macOS à chaque pull request. Les métadonnées écrites sont relues avec le lecteur d'Apple, indépendant du code testé."
         }
       ]
     },
