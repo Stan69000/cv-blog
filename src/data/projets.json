@@ -191,17 +191,18 @@
       "screenshot": "/images/projects/studio-accueil.jpg",
       "images": [
         "/images/projects/studio-accueil.jpg",
-        "/images/projects/studio-articles.jpg",
+        "/images/projects/studio-relecture.jpg",
         "/images/projects/studio-calendrier.jpg",
-        "/images/projects/studio-mediatheque.jpg"
+        "/images/projects/studio-reseaux.jpg",
+        "/images/projects/studio-lettre.jpg"
       ],
-      "pitch": "Mon back-office maison : une seule interface pour éditer, publier et déployer quatre de mes sites, des photos aux articles relus par IA.",
+      "pitch": "Mon poste de pilotage : articles, photos, podcast, lettre et réseaux de quatre sites, préparés et publiés depuis un seul écran.",
       "role": "Conception et choix techniques, développement piloté avec l'IA, hébergement sur mon VPS.",
       "results": [
-        "Quatre sites pilotés au même endroit : galerie photo, association, site d'une naturopathe et ce site",
-        "Circuit éditorial de l'association : statuts, charte vérifiée, relecture par Claude, publication programmée",
-        "Lettre d'information, réseaux sociaux et votes en direct pendant les ateliers, depuis la même interface",
-        "Connexion par passkey ou TOTP, journal d'audit et sauvegarde chiffrée chaque nuit"
+        "Quatre sites au même endroit : galerie photo, association, naturopathe et ce site",
+        "Un article suivi de bout en bout : charte vérifiée, relecture par Claude, publication programmée, cartes pour Instagram et Facebook",
+        "Pour l'association : lettre mensuelle, podcast, chansons, BD, jeux et votes en direct pendant les ateliers",
+        "Galeries photo privées, ouvertes par un code, où chaque invité choisit et télécharge ses images"
       ],
       "tags": [
         "Next.js",
@@ -213,11 +214,11 @@
         "GitHub Actions",
         "Docker"
       ],
-      "story": "Avec plusieurs sites statiques à faire vivre, je jonglais entre des CMS différents, Notion, des fichiers Markdown et des commandes de déploiement. Studio Stan remplace tout ça par une seule interface.\n\nChaque site y a son espace : photos, séries et tags pour la galerie, pages et tarifs pour le site de Natur' Au Féminin, articles et réglages pour ce site. Pour trois sites, les modifications sont écrites directement dans le dépôt Git, puis déployées ; le quatrième lit son contenu par une API.\n\nPour Le Singe du Numérique, l'admin porte tout le circuit éditorial : un article passe de brouillon à publié en suivant des statuts, une pré-vérification de la charte, puis une relecture par Claude qui propose une version corrigée, un score, une description et des tags.\n\nL'accès est protégé par passkey ou code TOTP, avec un journal d'audit et une sauvegarde automatique chaque nuit. L'application tourne en Docker derrière Caddy, sur un VPS que j'administre.",
+      "story": "Avec plusieurs sites à faire vivre, je jonglais entre des CMS différents, Notion, des fichiers Markdown et des commandes de déploiement. Studio Stan remplace tout ça par une seule interface, installable sur le téléphone comme une application.\n\nChaque site y a son espace : photos, séries et galeries privées pour le portfolio, pages et tarifs pour le site de Natur' Au Féminin, articles, projets et CV pour ce site.\n\nPour Le Singe du Numérique, c'est une petite rédaction. Un article passe de brouillon à publié en suivant des statuts, une vérification de la charte, puis une relecture par Claude qui propose une version corrigée, une description et des tags. Le planning montre tout ce qui va sortir. La lettre, le podcast, les BD et les posts pour les réseaux se préparent au même endroit, et les messages reçus par l'association y trouvent leur réponse.\n\nLa règle est la même partout : l'IA fait gagner du temps, mais rien ne part sans une validation humaine.",
       "service": {
         "audience": "Les personnes qui font vivre quatre sites, dont une association et une naturopathe.",
         "problem": "Chaque site avait ses outils : plusieurs CMS, Notion, des fichiers et des commandes de déploiement.",
-        "change": "Écrire, faire relire, programmer et mettre en ligne depuis un seul écran, y compris sur téléphone, sans ligne de commande."
+        "change": "Écrire, faire relire, programmer et publier depuis un seul écran, même sur téléphone. L'IA prépare, un humain décide."
       },
       "underTheHood": [
         {
@@ -226,7 +227,7 @@
         },
         {
           "title": "Sécurité",
-          "text": "Les jeux publiés tournent dans un bac à sable, sans accès à la session de l'admin. Les actions sensibles redemandent une passkey ou un code, et les sauvegardes sont chiffrées."
+          "text": "Les jeux publiés tournent dans un bac à sable, sans accès à la session de l'admin. Les actions sensibles redemandent une clé d'accès ou un code, et les sauvegardes sont chiffrées."
         },
         {
           "title": "Fiabilité et tests",
@@ -235,6 +236,14 @@
         {
           "title": "Temps réel",
           "text": "En atelier, les votes des téléphones passent par un service WebSocket séparé, avec des salles gardées en mémoire. S'il redémarre, l'animateur continue à main levée."
+        },
+        {
+          "title": "Envois",
+          "text": "La lettre se valide, puis se programme, et toute modification annule la validation. Chaque message est réservé en base avant de partir : une coupure ne crée jamais de doublon."
+        },
+        {
+          "title": "Accès",
+          "text": "Connexion par clé d'accès ou code temporaire, droits par personne et par site, et journal des actions. Une sauvegarde part automatiquement chaque nuit."
         }
       ],
       "demoData": true
