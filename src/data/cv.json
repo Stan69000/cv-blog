@@ -28,7 +28,8 @@
         "Pilotage autonome de l’informatique de près de 400 personnes : parc macOS, Windows et Linux, MDM, accès, outils.",
         "Élaboration et suivi du budget IT, achats et fournisseurs, avec l’équipe Finance.",
         "Contribution à la sécurité, à la conformité et à la gouvernance IT (ISO 27001).",
-        "Automatisations des arrivées, des départs et des achats ; cockpit sur mesure pour le budget et le parc.",
+        "API : outils IT reliés entre eux pour automatiser arrivées, départs et achats.",
+        "IA : cockpit conçu sur mesure pour le budget et le parc, usages relus par un humain.",
         "Session mensuelle outils et cybersécurité. Trésorier du CSE, sauveteur secouriste du travail."
       ]
     },
@@ -128,10 +129,17 @@
       ]
     },
     {
-      "category": "Conception web avec l’IA",
+      "category": "IA et automatisation",
       "items": [
         "Claude",
         "ChatGPT",
+        "API et intégrations",
+        "automatisation"
+      ]
+    },
+    {
+      "category": "Conception web",
+      "items": [
         "Astro",
         "TypeScript",
         "SwiftUI",
@@ -144,8 +152,7 @@
       "items": [
         "management",
         "formation",
-        "documentation",
-        "automatisation"
+        "documentation"
       ]
     },
     {
