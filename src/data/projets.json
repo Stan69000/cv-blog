@@ -501,10 +501,10 @@
       "pitch": "L'association que j'ai fondée pour comprendre le numérique sans jargon : lire, écouter, jouer, et savoir réagir. Gratuit, pour tous les niveaux.",
       "role": "Fondateur de l'association, responsable des contenus et de la conception du site.",
       "results": [
-        "Comprendre : un lexique de 210 mots, des guides pas à pas et une BD chaque lundi, transcrite en texte",
-        "Écouter : 17 épisodes de podcast pour vivre une arnaque de l'intérieur, et 7 chansons avec leurs paroles",
-        "Jouer : 18 jeux sans compte, deux contes illustrés et un mode atelier pour animer un groupe",
-        "Réagir : trois arnaques décryptées chaque semaine, quoi faire après une fuite, vérifier que ses appareils sont à jour"
+        "Lire : un lexique de 210 mots, des guides, une BD chaque lundi, un manga et deux contes illustrés",
+        "Écouter : 17 histoires en podcast pour vivre une arnaque de l'intérieur, et 7 chansons avec leurs paroles",
+        "Jouer : 18 jeux sans compte, seul, en famille ou en groupe avec le mode atelier",
+        "Réagir : trois arnaques décryptées chaque semaine, les numéros utiles, quoi faire après une fuite, des appareils à jour"
       ],
       "tags": [
         "Astro",
@@ -513,7 +513,7 @@
         "GitHub Actions",
         "Pédagogie"
       ],
-      "story": "Beaucoup de gens décrochent face au numérique, non par manque d'intérêt mais parce que tout est expliqué dans un jargon qui n'est pas le leur. J'ai créé Le Singe du Numérique pour répondre à ça, avec une règle simple : tout est gratuit, bienveillant et pensé pour tous les niveaux.\n\nChacun apprend à sa façon, alors le site propose plusieurs portes d'entrée. On peut chercher un mot qui part d'une situation du quotidien, lire la BD du lundi avec Octet, la mascotte, écouter une histoire de deux minutes, ou mener l'enquête dans un jeu en 3D.\n\nLe site aide aussi dans les moments difficiles : que faire quand ses données ont fuité, qui appeler après une arnaque, comment vérifier que son téléphone est à jour.\n\nEnfin, il sort de l'écran. En classe, en médiathèque ou en association, un animateur crée un code, le groupe joue sur ses téléphones et la synthèse reste anonyme : aucun nom, aucune adresse e-mail.",
+      "story": "Beaucoup de gens décrochent face au numérique, non par manque d'intérêt mais parce que tout est expliqué dans un jargon qui n'est pas le leur. J'ai créé Le Singe du Numérique pour répondre à ça, avec une règle simple : tout est gratuit, bienveillant et pensé pour tous les niveaux.\n\nChacun apprend à sa façon, alors le site propose plusieurs portes d'entrée. On peut chercher un mot qui part d'une situation du quotidien, lire la BD du lundi ou un conte illustré avec Octet, la mascotte, écouter une histoire de deux minutes ou une chanson, ou mener l'enquête dans un jeu en 3D.\n\nLe site aide aussi dans les moments difficiles : quelles arnaques circulent, que faire quand ses données ont fuité, qui appeler après une arnaque, comment vérifier que son téléphone est à jour.\n\nEnfin, il sort de l'écran. En classe, en médiathèque ou en association, un animateur crée un code, le groupe joue sur ses téléphones et la synthèse reste anonyme : aucun nom, aucune adresse e-mail.\n\nIl s'ouvre aussi aux autres. L'Exploratoire rassemble des ressources créées ailleurs, chacune examinée par une personne de l'association. La Boussole aide les petites structures à voir ce qu'elles peuvent améliorer sur leur site.",
       "service": {
         "audience": "Toute personne que le jargon décourage, les familles, les seniors, et celles et ceux qui animent des ateliers.",
         "problem": "On décroche du numérique parce qu'il est expliqué avec des mots que l'on ne connaît pas.",
