@@ -11,7 +11,7 @@ const backgrounds: Record<string, string> = {
   'le-singe-du-numerique': '#0b1120',
   'stan-bouchet-eu': '#171512',
   rvaz: '#1b1310',
-  'natur-au-feminin': '#14231d',
+  'natur-au-feminin': '#101a16',
   'stan-bouchet-com': '#0c0a09',
   tablee: '#12201a',
   'royaume-de-victoria': '#1b1440',

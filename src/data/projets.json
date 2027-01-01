@@ -722,16 +722,18 @@
       "screenshot": "/images/projects/naturaufeminin-accueil.jpg",
       "images": [
         "/images/projects/naturaufeminin-accueil.jpg",
-        "/images/projects/naturaufeminin-prestations.jpg",
-        "/images/projects/naturaufeminin-tarifs.jpg"
+        "/images/projects/naturaufeminin-ecoute.jpg",
+        "/images/projects/naturaufeminin-tarifs.jpg",
+        "/images/projects/naturaufeminin-zones.jpg",
+        "/images/projects/naturaufeminin-contact.jpg"
       ],
-      "pitch": "Refonte du site d'une naturopathe installée depuis 2016 : quitter WordPress pour un parcours plus direct.",
+      "pitch": "Le site d'une naturopathe et doula installée dans l'Ouest lyonnais : comprendre ses accompagnements, voir les tarifs et prendre rendez-vous sans se perdre.",
       "role": "Refonte UX/UI, pilotage du développement Astro et mise en ligne.",
       "results": [
-        "Arborescence réorganisée autour des accompagnements proposés",
-        "Pages, tarifs et actualités gérés depuis Studio Stan, mon admin centralisée",
-        "Pages par commune pour être trouvée dans l'Ouest lyonnais",
-        "Anciennes adresses redirigées une à une vers les nouvelles pages"
+        "Prise de rendez-vous accessible depuis toutes les pages, sur ordinateur comme sur téléphone",
+        "Huit pages de communes et une page de secteur pour être trouvée près de chez soi",
+        "Pages, tarifs et actualités modifiés depuis Studio Stan, mon admin centralisée",
+        "Anciennes adresses WordPress redirigées une à une vers les nouvelles pages"
       ],
       "tags": [
         "Astro",
@@ -740,11 +742,11 @@
         "SEO local",
         "GitHub Actions"
       ],
-      "story": "",
+      "story": "L'ancien site tournait sous WordPress. La refonte part des questions que se pose une visiteuse : quel accompagnement me correspond, combien ça coûte, où se passe la consultation ? Chaque approche a sa page et ses questions fréquentes, les tarifs sont affichés, et le bouton de rendez-vous reste à portée partout.\n\nL'ambiance compte autant que le plan : des verts doux, une typographie posée, un thème clair et un thème sombre. Pour passer de l'un à l'autre, on clique sur une petite sorcière.\n\nLa leçon est venue après la mise en ligne. Le fichier qui porte les redirections et les règles de sécurité n'arrivait jamais sur le serveur : l'outil de publication écartait les fichiers cachés sans le signaler. Depuis, je vérifie le site en ligne, et pas seulement le voyant vert du déploiement.",
       "service": {
         "audience": "Une naturopathe, et les femmes qui cherchent un accompagnement près de chez elles.",
         "problem": "L'ancien site WordPress demandait une refonte pour mener plus directement aux accompagnements proposés.",
-        "change": "Trouver un accompagnement, ses tarifs et la prise de rendez-vous. Textes et actualités se modifient depuis l'admin."
+        "change": "Trouver un accompagnement, son tarif et un rendez-vous en quelques clics. Les textes et les actualités se modifient depuis l'admin."
       },
       "underTheHood": [
         {
@@ -754,6 +756,14 @@
         {
           "title": "Choix technique",
           "text": "Plus de 20 redirections permanentes mènent les anciennes adresses WordPress vers les nouvelles pages, pour garder les liens déjà connus de Google."
+        },
+        {
+          "title": "Référencement local",
+          "text": "Le site comptait des adresses avec et sans barre finale : chaque lien passait par une redirection et des pages sortaient de Google. Une seule forme est utilisée partout."
+        },
+        {
+          "title": "Publication",
+          "text": "Dépublier une page la retire vraiment : elle quitte le serveur, le plan du site et les liens internes. Son texte reste dans l'admin, prêt à revenir."
         },
         {
           "title": "Sécurité",
