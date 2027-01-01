@@ -456,15 +456,18 @@
       "extensionUrl": "",
       "screenshot": "/images/projects/astro-a11y-page.jpg",
       "images": [
-        "/images/projects/astro-a11y-page.jpg"
+        "/images/projects/astro-a11y-page.jpg",
+        "/images/projects/astro-a11y-pr.jpg",
+        "/images/projects/astro-a11y-terminal.jpg",
+        "/images/projects/astro-a11y-explications.jpg"
       ],
-      "pitch": "Un scanner d'accessibilité pour les sites Astro, qui explique quoi corriger au lieu d'empiler les erreurs.",
+      "pitch": "Vérifie l'accessibilité d'un site Astro à chaque mise à jour, et explique qui est gêné et comment corriger.",
       "role": "Conception, pilotage du développement et maintenance.",
       "results": [
-        "Analyse des pages rendues avec Playwright et axe-core, plus un vrai parcours au clavier",
-        "Chaque problème expliqué en français : qui est gêné, comment corriger",
-        "Rapports au choix : terminal, HTML, JSON ou Markdown",
-        "Une action GitHub qui commente la pull request"
+        "Site du Singe du Numérique : 382 signalements en novembre, plus aucun fin décembre, sur 171 pages",
+        "Chaque problème expliqué en français : pourquoi, qui est gêné, comment le constater et le corriger",
+        "Un nouveau défaut peut bloquer la mise en ligne, sans exiger d'avoir corrigé tous les anciens",
+        "Le bilan s'affiche en commentaire sur chaque pull request"
       ],
       "tags": [
         "Accessibilité",
@@ -474,11 +477,11 @@
         "RGAA 4.1.2",
         "npm"
       ],
-      "story": "Les problèmes d'accessibilité sont beaucoup plus simples à corriger quand on les voit pendant le développement plutôt qu'à l'audit final.\n\nastro-a11y s'intègre au build d'un site Astro, scanne chaque page générée et produit un rapport lisible, avec pour chaque problème une explication et une piste de correction.",
+      "story": "Un bouton illisible, une image muette, un formulaire impossible à remplir au lecteur d'écran : ces défauts se corrigent en quelques minutes quand on vient de les écrire, et beaucoup moins bien six mois plus tard, à l'audit.\n\nastro-a11y s'ajoute à la configuration d'un site Astro, en deux lignes. À chaque construction, il ouvre les pages dans un vrai navigateur, les parcourt aussi au clavier, et dit ce qui bloque, qui est gêné et comment corriger.\n\nLe premier terrain d'essai a été le site du Singe du Numérique. Les défauts connus ont été enregistrés, puis corrigés par étapes, pendant que tout nouveau défaut majeur était refusé. Fin décembre 2026, la liste était vide. Ce chantier a aussi servi à l'outil : ses fausses alertes ont été corrigées au passage.\n\nUn test automatique ne voit pas tout. Le rapport le dit, et indique les critères qu'une personne doit encore vérifier.",
       "service": {
         "audience": "Les personnes qui créent des sites Astro, même sans être expertes en accessibilité.",
-        "problem": "Les défauts d'accessibilité se découvrent souvent à l'audit final, quand ils sont plus durs à corriger.",
-        "change": "Voir les problèmes à chaque construction du site, comprendre qui est gêné et comment corriger."
+        "problem": "Les défauts d'accessibilité se découvrent souvent à l'audit final, ou quand un visiteur reste bloqué.",
+        "change": "Les défauts apparaissent avant la mise en ligne, avec une explication claire. On corrige par étapes, et le site ne peut plus régresser sans qu'on le voie."
       },
       "underTheHood": [
         {
@@ -496,6 +499,14 @@
         {
           "title": "Sécurité",
           "text": "Pendant un scan, chaque requête du navigateur est filtrée pour protéger le réseau interne. Les paquets sont publiés par GitHub avec preuve d'origine, sans jeton npm stocké."
+        },
+        {
+          "title": "Pédagogie",
+          "text": "Un mode pour les ateliers regroupe les problèmes par sujet et propose de les vivre soi-même : au clavier seul, en niveaux de gris, avec un lecteur d'écran. Il ne bloque jamais rien."
+        },
+        {
+          "title": "Fiabilité",
+          "text": "L'outil contrôle chaque pull request d'un vrai site. La version 0.2.4 a ainsi supprimé de fausses alertes au clavier, sur les cartes cliquables et les champs de date."
         }
       ]
     },
