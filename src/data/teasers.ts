@@ -14,7 +14,7 @@ const backgrounds: Record<string, string> = {
   'natur-au-feminin': '#14231d',
   'stan-bouchet-com': '#0c0a09',
   tablee: '#12201a',
-  'royaume-de-victoria': '#2a1c5e',
+  'royaume-de-victoria': '#1b1440',
   'loisir-famille': '#0d1426',
   'bar-radar': '#0f1117',
 };

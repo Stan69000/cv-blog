@@ -901,37 +901,45 @@
       "screenshot": "/images/projects/royaume-accueil.jpg",
       "images": [
         "/images/projects/royaume-accueil.jpg",
-        "/images/projects/royaume-exercice.jpg"
+        "/images/projects/royaume-erreur.jpg",
+        "/images/projects/royaume-indice.jpg",
+        "/images/projects/royaume-carte.jpg",
+        "/images/projects/royaume-progres.jpg"
       ],
       "slug": "royaume-de-victoria",
       "type": "Application PWA",
       "name": "Le Royaume de Victoria",
       "startedAt": "2026-07-01",
-      "pitch": "Une app de révision du CE2 vers le CM1, sur tablette, hors ligne, sans inscription et sans publicité.",
+      "pitch": "Réviser le CE2 et préparer le CM1 dans un royaume où l'erreur est expliquée, jamais punie. Sur tablette, hors ligne, sans publicité.",
       "role": "Conception pédagogique, choix des sources officielles, pilotage du développement et des tests.",
       "results": [
-        "Contenus adossés aux programmes officiels en vigueur (BO 2024 et 2026)",
-        "Exercices de calcul générés avec leur réponse : elle sort de l'opération elle-même",
-        "Plus de 10 000 exercices contrôlés automatiquement avant chaque mise à jour",
-        "Explications adaptées à chaque type d'erreur et trois indices gradués"
+        "29 notions de maths, français, histoire et géographie, rattachées aux programmes officiels",
+        "Une explication propre à chaque erreur prévisible, puis des indices qui mènent à la réponse",
+        "Des aventures de huit défis, qui font revenir une notion au moment où elle risque d'être oubliée",
+        "Plus de 10 000 exercices contrôlés automatiquement avant chaque mise à jour"
       ],
       "tags": [
-        "PWA hors ligne",
-        "TypeScript",
         "React",
+        "TypeScript",
+        "Vite",
+        "PWA hors ligne",
         "Vitest",
         "Pédagogie"
       ],
-      "story": "L'exigence de départ était simple : ne jamais faire réviser une notion fausse. Or les programmes de maths, de français et d'histoire-géographie ont changé entre 2024 et 2026, et la plupart des fiches en circulation sont périmées.\n\nLes seules sources sont donc les textes officiels. Chaque exercice est rattaché à une compétence du programme, et, en maths, produit par un générateur qui calcule lui-même la bonne réponse. Une suite de tests passe en revue des milliers d'exercices avant chaque mise à jour.\n\nCôté pédagogie, on ne dit jamais seulement « faux » : chaque erreur prévisible déclenche son explication, et le dernier indice permet toujours de réussir. Pas de vies, pas de score qui baisse, pas de chronomètre imposé.",
+      "story": "L'exigence de départ était simple : ne jamais faire réviser une notion fausse. Or les programmes de maths, de français et d'histoire-géographie ont changé entre 2024 et 2026, et beaucoup de fiches en circulation sont périmées. Les seules sources sont donc les textes officiels, et chaque exercice est rattaché à une compétence du programme.\n\nLe reste est un royaume. Nino la licorne pose les questions, le capibara souffle les indices, et les étoiles gagnées font pousser un jardin. Une aventure compte huit défis : assez pour progresser, assez court pour finir avant la lassitude.\n\nOn ne dit jamais seulement « faux ». Écrire 3/2 au lieu de 2/3 déclenche l'explication de l'inversion, pas un message générique, et la règle s'affiche au même moment. Les notions ratées peuvent se rejouer plus tard, avec une courte leçon avant la question.\n\nPas de vies, pas de score qui baisse, pas de chronomètre. Un jour manqué ne casse pas la série : deux jokers par semaine sont prévus pour ça.",
       "service": {
         "audience": "Un enfant qui passe du CE2 au CM1, sur sa tablette.",
         "problem": "Les programmes ont changé entre 2024 et 2026, et beaucoup de fiches de révision en circulation sont périmées.",
-        "change": "Réviser sur sa tablette sans réseau, avec une explication adaptée à l'erreur et trois indices pour y arriver."
+        "change": "Réviser sur sa tablette sans réseau, avec une explication adaptée à l'erreur et des indices pour y arriver."
       },
       "underTheHood": [
         {
           "title": "Choix technique",
           "text": "Chaque générateur part d'une graine : le même tirage redonne le même exercice, donc une erreur se rejoue. En calcul, la réponse sort de l'opération elle-même."
+        },
+        {
+          "title": "Pédagogie",
+          "text": "La révision espacée range chaque notion dans cinq boîtes. Réussie, elle revient plus tard, jusqu'à trois semaines ; ratée, elle redescend d'une seule boîte."
         },
         {
           "title": "Fiabilité et tests",
@@ -944,8 +952,13 @@
         {
           "title": "Données",
           "text": "Pas de base de données pour un enregistrement par profil : un fichier JSON, écrit d'un seul bloc pour résister à une coupure, avec un historique de 60 sauvegardes."
+        },
+        {
+          "title": "Sécurité",
+          "text": "La clé de sauvegarde est saisie une fois sur la tablette. Placée dans le code, elle aurait été lisible par n'importe quel visiteur. Elle est aussi exclue de l'export."
         }
-      ]
+      ],
+      "demoData": true
     },
     {
       "draft": false,
