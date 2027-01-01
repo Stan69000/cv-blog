@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:o2switch": "astro build && node scripts/remove-hidden-sections.mjs",
+    "build:o2switch": "astro build && node scripts/remove-hidden-sections.mjs && node scripts/cv-pdf.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

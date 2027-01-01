@@ -9,6 +9,7 @@ import { fillDurations } from '../data/durations';
 import seoConfig from '../data/seo.json';
 import socialConfig from '../data/social.json';
 import cvConfig from '../data/cv.json';
+import { hasDetailPage, projectsOrdered } from '../data/projects';
 
 const homeConfig = fillDurations(rawHomeConfig);
 
@@ -69,6 +70,10 @@ const homeLd = {
 };
 
 const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parcours : mon travail, les projets que je construis, mes engagements associatifs et ce que j\'aime partager par écrit.';
+const directions = (homeConfig.directions ?? []).filter((d) => d.key !== 'o' || siteConfig.blogPublished);
+const showcase = (homeConfig.showcase ?? [])
+  .map((slug) => projectsOrdered.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined);
 ---
 
 <BaseLayout
@@ -80,53 +85,77 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
   <SiteHeader />
 
   <main id="main-content" class="home container">
-    <section class="home-intro">
-      <p class="eyebrow">{eyebrow}</p>
-      <h1 class="home-intro__title">{headline}</h1>
-      <p class="lead muted home-intro__lead">
-        {bio}
-      </p>
-    </section>
+    <div class="home-top">
+      <section class="home-intro">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="home-intro__title">{headline}</h1>
+        <p class="lead home-intro__lead">{bio}</p>
+        <p class="home-intro__actions">
+          <a class="button button--primary" href="/cv/">Voir mon CV</a>
+          <a class="button" href="/contact/">M’écrire</a>
+        </p>
+      </section>
 
-    {homeConfig.showMap !== false && (
-      <section class="home-compass-shell">
+      {homeConfig.showMap !== false && (
         <nav class="compass-nav" aria-label="Navigation par rose des vents">
-
-          <a href="/engagement-associatif/" class="compass-label compass-label--n">
-            <span class="compass-label__main">Engagement</span>
-            <span class="compass-label__sub">associatif</span>
-          </a>
-
-          {siteConfig.blogPublished ? (
-            <a href="/blog/" class="compass-label compass-label--o">
-              <span class="compass-label__main">Blog</span>
+          {directions.map((d) => (
+            <a href={d.url} class={`compass-label compass-label--${d.key}`}>
+              <span class="compass-label__main">{d.label}</span>
+              <span class="compass-label__sub">{d.sub}</span>
             </a>
-          ) : (
-            <div
-              class="compass-label compass-label--o compass-label--disabled"
-              aria-label="Blog, à venir"
-            >
-              <span class="compass-label__main">Blog</span>
-              <span class="compass-label__sub">À venir</span>
-            </div>
-          )}
-
+          ))}
           <div class="compass-rose-wrapper">
-            <CompassRose size={360} ariaLabel="Rose des vents — navigation du site" />
+            <CompassRose size={340} ariaLabel="Rose des vents" />
           </div>
-
-          <a href="/parcours/" class="compass-label compass-label--e">
-            <span class="compass-label__main">Parcours</span>
-            <span class="compass-label__sub">professionnel</span>
-          </a>
-
-          <a href="/projets/" class="compass-label compass-label--s">
-            <span class="compass-label__main">Projets</span>
-          </a>
-
         </nav>
+      )}
+    </div>
+
+    {directions.length > 0 && (
+      <section class="home-section" aria-labelledby="directions-title">
+        <h2 id="directions-title">{homeConfig.directionsTitle}</h2>
+        <p class="home-section__lead">{homeConfig.directionsLead}</p>
+        <div class="directions">
+          {directions.map((d) => (
+            <article class="direction">
+              <p class="direction__cardinal" aria-hidden="true">{d.key}</p>
+              <h3>{d.title}</h3>
+              <p class="direction__text">{d.text}</p>
+              <ul>
+                {d.proofs.map((proof) => <li>{proof}</li>)}
+              </ul>
+              <a class="direction__link" href={d.url}>{d.cta} →</a>
+            </article>
+          ))}
+        </div>
       </section>
     )}
+
+    {showcase.length > 0 && (
+      <section class="home-section" aria-labelledby="showcase-title">
+        <div class="home-section__head">
+          <h2 id="showcase-title">{homeConfig.showcaseTitle}</h2>
+          <a href="/projets/">Tous les projets →</a>
+        </div>
+        <ul class="showcase">
+          {showcase.map((p) => (
+            <li>
+              <a href={hasDetailPage(p) ? `/projets/${p.slug}/` : '/projets/'}>
+                {p.images[0] && <img src={p.images[0]} alt="" width="1280" height="800" loading="lazy" decoding="async" />}
+                <h3>{p.name}</h3>
+                <p>{p.pitch}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="home-closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">{homeConfig.closingTitle}</h2>
+      <p>{homeConfig.closingText}</p>
+      <a class="button button--primary" href="/contact/">M’écrire</a>
+    </section>
   </main>
 
 <script>
@@ -156,31 +185,32 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
 
 <style>
   .home {
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
+    padding-block: 2.5rem 4rem;
   }
 
-  .home-intro {
-    margin: 0 auto 2.25rem;
-    text-align: center;
+  .home-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 2rem;
   }
 
   .home-intro__title {
-    margin-bottom: 1rem;
-    line-height: 1.05;
+    font-size: clamp(2.2rem, 4.1vw, 3.3rem);
     text-wrap: balance;
   }
 
   .home-intro__lead {
-    margin: 0 auto;
     text-wrap: pretty;
+    font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
+    line-height: 1.65;
   }
 
-  /* ── Compass navigation ─────────────────────────────── */
-
-  .home-compass-shell {
-    margin-bottom: 2.75rem;
-    overflow: hidden; /* évite le scroll horizontal sur mobile */
+  .home-intro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
   }
 
   /* Mapping des tokens du site vers ceux du composant */
@@ -192,36 +222,18 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
     grid-area: rose;
   }
 
-  /* Mobile-first : grille 2 colonnes, rose pleine largeur */
   .compass-nav {
     display: grid;
     grid-template-areas:
-      "n    n"
-      "rose rose"
-      "s    s"
-      "o    e";
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem 0.5rem;
+      ".  n  ."
+      "o rose e"
+      ".  s  .";
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.5rem 0.75rem;
     align-items: center;
     justify-items: center;
-    max-width: 780px;
-    margin: 0 auto;
   }
 
-  /* Desktop : disposition en croix */
-  @media (min-width: 640px) {
-    .compass-nav {
-      grid-template-areas:
-        ".  n  ."
-        "o rose e"
-        ".  s  .";
-      grid-template-columns: 1fr auto 1fr;
-      grid-template-rows: auto auto auto;
-      gap: 1.75rem 2.5rem;
-    }
-  }
-
-  /* Labels directionnels */
   .compass-label {
     display: flex;
     flex-direction: column;
@@ -235,45 +247,30 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
     transform: scale(1.04);
   }
 
-  .compass-label--disabled {
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  .compass-label--disabled:hover {
-    opacity: 0.55;
-    transform: none;
-  }
-
   .compass-label--n {
     grid-area: n;
     text-align: center;
-    align-items: center;
   }
 
   .compass-label--s {
     grid-area: s;
     text-align: center;
-    align-items: center;
   }
 
   .compass-label--e {
     grid-area: e;
-    text-align: left;
-    align-items: flex-start;
     justify-self: start;
   }
 
   .compass-label--o {
     grid-area: o;
     text-align: right;
-    align-items: flex-end;
     justify-self: end;
   }
 
   .compass-label__main {
     font-family: var(--font-heading);
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-size: var(--text-md);
     font-weight: 700;
     font-style: italic;
     color: var(--text);
@@ -281,23 +278,189 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
   }
 
   .compass-label__sub {
-    font-family: var(--font-sans);
     font-size: var(--text-xs);
     color: var(--muted);
     font-weight: 500;
-    font-style: normal;
+  }
+
+  .home-section {
+    margin-top: 5rem;
+  }
+
+  .home-section h2,
+  .home-closing h2 {
+    margin: 0;
+  }
+
+  .home-section__lead {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+
+  .home-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .home-section__head a,
+  .direction__link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .home-section__head a:hover,
+  .direction__link:hover {
+    text-decoration: underline;
+  }
+
+  .directions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .direction {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.75rem 0 2.25rem 3.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .direction__cardinal {
+    position: absolute;
+    left: 0;
+    top: 1.35rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .direction h3 {
+    font-size: var(--text-lg);
+  }
+
+  .direction__text {
+    color: var(--muted);
+  }
+
+  .direction ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.2rem 0 0.4rem;
+    padding-left: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .direction li::marker {
+    color: var(--accent);
+  }
+
+  .direction__link {
+    margin-top: auto;
+  }
+
+  .showcase {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .showcase a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .showcase img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+  }
+
+  .showcase h3 {
+    margin: 1rem 0 0.35rem;
+    font-size: var(--text-md);
+  }
+
+  .showcase a:hover h3 {
+    color: var(--accent);
+  }
+
+  .showcase p {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .home-closing {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin-top: 5rem;
+    padding-top: 3.5rem;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .home-closing .button {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 1080px) {
+    .home-top {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .compass-nav {
+      max-width: 700px;
+      width: 100%;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .home {
+      padding-block: 1.5rem 3rem;
+    }
+
+    .directions,
+    .showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .direction {
+      padding: 1.5rem 0 1.75rem 2.75rem;
+    }
+
+    .home-section,
+    .home-closing {
+      margin-top: 3.5rem;
+    }
   }
 
   @media (max-width: 640px) {
-    .home {
-      padding-top: 1rem;
-    }
-
-    .home-intro {
-      margin-bottom: 1.5rem;
-    }
-
-    /* Mobile : rose pleine largeur + 4 liens en grille 2×2 en dessous */
+    /* Rose pleine largeur, puis les quatre liens en grille 2×2 */
     .compass-nav {
       grid-template-areas:
         "rose rose"
@@ -307,35 +470,18 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
       gap: 1.25rem 1rem;
     }
 
-    .compass-label--n {
-      text-align: left;
-      align-items: flex-start;
-      justify-self: start;
-    }
-
-    .compass-label--e {
-      text-align: right;
-      align-items: flex-end;
-      justify-self: end;
-    }
-
+    .compass-label--n,
     .compass-label--o {
       text-align: left;
-      align-items: flex-start;
       justify-self: start;
     }
 
+    .compass-label--e,
     .compass-label--s {
       text-align: right;
-      align-items: flex-end;
       justify-self: end;
     }
 
-    .compass-label__main {
-      font-size: 0.95rem;
-    }
-
-    /* Rose : contrainte à 88vw pour éviter le débordement */
     :global(.compass-rose-wrapper .rose) {
       width: min(var(--halo), 88vw);
       height: min(var(--halo), 88vw);

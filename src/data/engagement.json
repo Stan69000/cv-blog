@@ -1,6 +1,6 @@
 {
   "heroEyebrow": "Engagement associatif",
-  "heroTitle": "Un fil rouge : être utile, transmettre et construire avec les autres.",
+  "heroTitle": "Un fil rouge : être utile, transmettre et construire avec les autres.",
   "heroLead": "Mon engagement associatif ne s'est pas construit d'un coup. Il s'inscrit dans le temps, à travers différentes expériences, contextes et rôles. Ce qui ne change pas, c'est l'envie d'aider, de partager et de participer à des projets collectifs.",
   "stats": [
     {
@@ -23,7 +23,7 @@
       "period": "Dès 1990",
       "title": "Louveteau puis Pionnier – Scouts de France",
       "url": "https://sgdf.fr/",
-      "text": "Premiers pas dans l'engagement, dès l'enfance : vie en groupe, autonomie et sens du service.",
+      "text": "Premiers pas dans l'engagement, dès l'enfance : vie en groupe, autonomie et sens du service.",
       "active": false,
       "details": []
     },
@@ -71,8 +71,8 @@
       "active": false,
       "details": [
         "Formation permis d'exploitation Licence IV.",
-        "Gestion opérationnelle : caisse, service, conflits.",
-        "Création de l'image de marque : site web, logo, polo, menu, flyers."
+        "Gestion opérationnelle : caisse, service, conflits.",
+        "Création de l'image de marque : site web, logo, polo, menu, flyers."
       ]
     },
     {
@@ -100,7 +100,7 @@
         "Photographe.",
         "Monteur vidéo (DaVinci Resolve).",
         "Cadreur.",
-        "Webmaster : conception du nouveau site rvaz.fr."
+        "Webmaster : conception du nouveau site rvaz.fr."
       ]
     },
     {
@@ -135,26 +135,26 @@
       ]
     }
   ],
-  "spotlightEyebrow": "Focus actuel",
-  "spotlightTitle": "Aujourd'hui : Le Singe du Numérique",
-  "spotlightIntro": "Rendre le numérique compréhensible et accessible à tous — particuliers, bénévoles, petites associations. Co-fondée avec mon fils, l'association agit concrètement sur le terrain : formations, sensibilisation, accompagnement.",
+  "spotlightEyebrow": "En ce moment",
+  "spotlightTitle": "Zoom sur Le Singe du Numérique",
+  "spotlightIntro": "Rendre le numérique compréhensible et accessible à tous — particuliers, bénévoles, petites associations. Co-fondée avec mon fils, l'association agit concrètement sur le terrain : formations, sensibilisation, accompagnement.",
   "spotlightUrl": "https://lesingedunumerique.fr/",
   "spotlightCta": "Voir l'association →",
   "workEyebrow": "Impact métier",
   "workTitle": "Le lien avec mon travail",
   "workParagraphs": [
     "Cet engagement influence directement ma manière de travailler. La pédagogie, l'écoute, la clarté et le sens du collectif sont au cœur de mon quotidien IT.",
-    "Que ce soit dans le support, la cybersécurité ou la documentation, je retrouve les mêmes logiques : rendre les choses compréhensibles et utiles.",
+    "Que ce soit dans le support, la cybersécurité ou la documentation, je retrouve les mêmes logiques : rendre les choses compréhensibles et utiles.",
     "Ces expériences ne sont pas à côté de mon parcours professionnel. Elles en font partie."
   ],
   "spotlightCards": [
     {
       "title": "Rendre le numérique plus accessible",
-      "text": "Avec Le Singe du Numérique, l'idée est de rendre les sujets numériques plus accessibles : cybersécurité, outils, usages… avec une approche simple et concrète."
+      "text": "Avec Le Singe du Numérique, l'idée est de rendre les sujets numériques plus accessibles : cybersécurité, outils, usages… avec une approche simple et concrète."
     },
     {
       "title": "Relier métier et engagement",
-      "text": "C'est une manière de faire le lien entre mon métier et mon engagement : expliquer, transmettre et rendre les choses utiles pour les autres."
+      "text": "C'est une manière de faire le lien entre mon métier et mon engagement : expliquer, transmettre et rendre les choses utiles pour les autres."
     }
   ],
   "learningsEyebrow": "Apprentissages",

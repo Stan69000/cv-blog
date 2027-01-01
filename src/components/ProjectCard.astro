@@ -13,7 +13,7 @@ const titleHref = detailHref ?? project.url;
 const isExternalTitle = !detailHref && Boolean(project.url);
 const image = project.images[0];
 const teaser = getTeaser(project.slug);
-const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
+const featured = variant === 'featured';
 ---
 
 <article class:list={['project-card', `project-card--${variant}`]} data-type={project.type}>
@@ -64,31 +64,14 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
 
     <p class="project-pitch">{project.pitch}</p>
 
-    {project.service && (
+    {featured && project.service && (
       <p class="project-change"><strong>Ce que ça change</strong> {project.service.change}</p>
     )}
 
-    {variant === 'featured' && project.results.length > 0 && (
-      <ul class="project-results" aria-label={`Résultats de ${project.name}`}>
-        {project.results.map((line) => <li>{line}</li>)}
-      </ul>
-    )}
-
-    {variant === 'featured' && project.role && (
-      <p class="project-role"><strong>Mon rôle</strong> {project.role}</p>
-    )}
-
-    {tags.length > 0 && (
-      <ul class="project-tags" aria-label={`Technologies de ${project.name}`}>
-        {tags.map((tag) => <li>{tag}</li>)}
-      </ul>
-    )}
-
     <p class="project-links">
-      {detailHref && (
+      {featured && detailHref && (
         <a href={detailHref} class="project-link project-link--primary">
-          {variant === 'featured' ? 'L’histoire du projet' : 'En savoir plus'}
-          <span class="visually-hidden"> : {project.name}</span>
+          L’histoire du projet<span class="visually-hidden"> : {project.name}</span>
         </a>
       )}
       {project.url && (
@@ -114,43 +97,30 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
   .project-card {
     position: relative;
     display: grid;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    align-content: start;
   }
 
   .project-card[hidden] {
     display: none;
   }
 
-  .project-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 66%, transparent);
-    box-shadow: 0 18px 34px color-mix(in srgb, var(--accent) 11%, transparent);
+  .project-card:hover .project-title {
+    color: var(--accent);
   }
 
   .project-card--featured {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
   }
 
   .project-thumb {
     position: relative;
     overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
     aspect-ratio: 16 / 10;
     background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface)), color-mix(in srgb, var(--accent-2) 18%, var(--surface)));
-  }
-
-  .project-card--featured .project-thumb {
-    aspect-ratio: auto;
-    min-height: 100%;
-    border-right: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
-  }
-
-  .project-card--compact .project-thumb {
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
   }
 
   .project-thumb img {
@@ -187,20 +157,20 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
     display: grid;
     place-items: center;
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    font-size: var(--text-lg);
     color: color-mix(in srgb, var(--text) 55%, transparent);
   }
 
   .project-body {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.25rem;
+    gap: 0.5rem;
+    padding-top: 1rem;
   }
 
   .project-card--featured .project-body {
     gap: 0.9rem;
-    padding: 1.75rem;
+    padding: 0;
   }
 
   .project-meta {
@@ -221,7 +191,7 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
   }
 
   .project-card--featured .project-title {
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-size: var(--text-xl);
   }
 
   .project-title-link {
@@ -243,17 +213,13 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
     border-radius: 2px;
   }
 
-  .project-card:focus-within {
-    border-color: var(--focus-ring);
-  }
-
   .project-pitch {
     margin: 0;
     line-height: 1.55;
   }
 
   .project-card--featured .project-pitch {
-    font-size: 1.08rem;
+    font-size: var(--text-base);
   }
 
   .project-change {
@@ -269,69 +235,6 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-  }
-
-  .project-results {
-    display: grid;
-    gap: 0.45rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .project-results li {
-    position: relative;
-    padding-left: 1.6rem;
-    line-height: 1.45;
-    font-size: var(--text-sm);
-  }
-
-  .project-results li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    top: 0.05rem;
-    display: grid;
-    place-items: center;
-    width: 1.1rem;
-    height: 1.1rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
-    color: var(--accent);
-    font-size: 0.7rem;
-    font-weight: 700;
-  }
-
-  .project-role {
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--text-sm);
-    line-height: 1.5;
-  }
-
-  .project-role strong {
-    display: block;
-    color: var(--text);
-    font-size: var(--text-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .project-tags li {
-    padding: 0.25rem 0.6rem;
-    border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: 0.8rem;
   }
 
   .project-links {
@@ -377,27 +280,36 @@ const tags = variant === 'compact' ? project.tags.slice(0, 4) : project.tags;
   @media (max-width: 900px) {
     .project-card--featured {
       grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .project-card--compact {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 1rem;
+      padding-block: 1.1rem;
+      border-top: 1px solid var(--line);
     }
 
-    .project-card--featured .project-thumb {
-      aspect-ratio: 16 / 10;
-      min-height: 0;
-      border-right: 0;
-      border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    .project-card--compact .project-body {
+      padding: 0;
     }
 
-    .project-card--featured .project-body {
-      padding: 1.25rem;
+    .project-card--compact .project-pitch {
+      font-size: var(--text-sm);
+    }
+
+    .project-card--compact .project-teaser {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-card,
     .project-thumb img {
       transition: none;
     }
 
-    .project-card:hover,
     .project-card:hover .project-thumb img {
       transform: none;
     }

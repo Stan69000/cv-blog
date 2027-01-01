@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     ligne('Projets', url('/projets/'), 'plateformes web, applications, outils open source et sites'),
     ligne('Engagement associatif', url('/engagement-associatif/'), 'bénévolat et associations, des Scouts de France au Singe du Numérique'),
     ...(siteConfig.blogPublished ? [ligne('Blog', url('/blog/'))] : []),
-    ligne('Contact', url('/contact/'), 'par LinkedIn'),
+    ligne('Contact', url('/contact/'), 'par formulaire ou LinkedIn'),
   ];
 
   const projets = projectsOrdered

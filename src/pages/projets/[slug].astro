@@ -159,6 +159,10 @@ const [cover, ...gallery] = project.images;
     max-width: 68rem;
   }
 
+  .project-back {
+    margin-top: 1.5rem;
+  }
+
   .project-back a {
     font-weight: 600;
     text-decoration: none;
@@ -187,7 +191,7 @@ const [cover, ...gallery] = project.images;
   .project-lead {
     max-width: 60ch;
     margin: 0;
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-size: var(--text-md);
     line-height: 1.5;
   }
 
@@ -363,7 +367,7 @@ const [cover, ...gallery] = project.images;
     border-radius: 50%;
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     color: var(--accent);
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     font-weight: 700;
   }
 
@@ -381,7 +385,7 @@ const [cover, ...gallery] = project.images;
     border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
 
   .project-gallery {
@@ -419,7 +423,7 @@ const [cover, ...gallery] = project.images;
 
   .project-next a {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: var(--text-lg);
     font-weight: 600;
     text-decoration: none;
   }

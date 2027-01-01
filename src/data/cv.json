@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "CV — Stan Bouchet · IT Officer",
-    "description": "Curriculum vitae de Stan Bouchet : IT Officer, concepteur d'outils web assistés par l'IA, {{ans:2005-04}} d'expérience opérationnelle.",
-    "subtitle": "IT Officer",
+    "description": "Curriculum vitae de Stan Bouchet : IT Officer, concepteur d'outils web assistés par l'IA, {{ans:2005-04}} d'expérience opérationnelle.",
+    "subtitle": "IT Officer (responsable informatique)",
     "location": "Lyon, France",
     "linkedinUrl": "https://www.linkedin.com/in/stanislas-bouchet/",
     "linkedinHandle": "linkedin.com/in/stanislas-bouchet",
@@ -11,145 +11,202 @@
     "website": "stan-bouchet.com"
   },
   "summary": [
-    "IT Officer autonome et orienté amélioration continue, j'accompagne depuis {{ans:2022-07}} la structuration et l'évolution des environnements IT dans un contexte startup en forte croissance.",
-    "Chez Indy, je pilote l'IT interne pour plus de 300 collaborateurs : support, parc multi-OS, Google Workspace, Slack, Notion, cybersécurité, onboarding/offboarding, gestion des achats et automatisations. J'interviens également sur la gouvernance des usages, l'accompagnement des équipes sur les outils IA et l'optimisation des processus afin de rendre l'IT plus fluide, fiable et accessible.",
-    "Passionné par la transmission et la culture numérique, j'anime une fois par mois des formations vivantes et pédagogiques autour de la cybersécurité, avec une approche concrète, vulgarisée et orientée usages réels. Cette volonté de rendre le numérique plus accessible a également donné naissance à l'association Le Singe du Numérique, dédiée à la sensibilisation et à l'inclusion numérique.",
-    "Je collabore étroitement avec les équipes Finance sur le suivi budgétaire, les licences et les arbitrages liés aux outils et équipements IT.",
-    "Autodidacte et pragmatique, j'aime transformer des besoins concrets en solutions utiles, durables et adaptées aux équipes."
+    "Premier informaticien recruté chez Indy en 2022, je pilote aujourd’hui l’informatique interne de plus de 300 personnes : support, parc, accès, budget, sécurité et automatisations. J’ai d’abord encadré des équipes pendant plus de quinze ans, et j’en garde le goût d’expliquer simplement. À côté, je conçois des outils web avec l’IA et je fais vivre des associations."
   ],
   "experiences": [
     {
-      "role": "Information Technology Officer",
+      "role": "IT Officer (responsable informatique)",
       "company": "Indy",
       "contract": "CDI",
-      "start": { "year": 2024, "month": 1 },
+      "start": {
+        "year": 2024,
+        "month": 1
+      },
       "end": null,
       "location": "Lyon (hybride)",
       "highlights": [
-        "Pilotage IT autonome pour 300+ collaborateurs : parc multi-OS (macOS, Windows, Linux), MDM, gestion des accès, outils.",
-        "Structuration du support : SLA, documentation, procédures, gouvernance des usages.",
-        "Automatisations ciblées réduisant les frictions quotidiennes (onboarding, offboarding, achats).",
-        "Animation mensuelle de formations outils et cybersécurité.",
-        "Développement de la fonction IT au rythme de la croissance de la scale-up.",
-        "Sauveteur Secouriste du Travail (SST).",
-        "Trésorier du CSE."
+        "Pilotage autonome de l’informatique de plus de 300 personnes : parc macOS, Windows et Linux, MDM, accès, outils.",
+        "Élaboration et suivi du budget IT, achats et fournisseurs, avec l’équipe Finance.",
+        "Contribution à la sécurité, à la conformité et à la gouvernance IT (ISO 27001).",
+        "Automatisations des arrivées, des départs et des achats ; cockpit sur mesure pour le budget et le parc.",
+        "Session mensuelle outils et cybersécurité. Trésorier du CSE, sauveteur secouriste du travail."
       ]
     },
     {
       "role": "Technicien Helpdesk",
       "company": "Indy",
       "contract": "CDI",
-      "start": { "year": 2022, "month": 7 },
-      "end": { "year": 2024, "month": 1 },
+      "start": {
+        "year": 2022,
+        "month": 7
+      },
+      "end": {
+        "year": 2024,
+        "month": 1
+      },
       "location": "Lyon (hybride)",
       "highlights": [
-        "Premier IT recruté chez Indy : construction des bases opérationnelles du support.",
-        "Configuration de 400+ postes multi-OS en 2,5 ans, gestion du parc et du MDM.",
-        "Administration Google Workspace, Slack, Notion, 1Password.",
-        "Onboarding / offboarding, comptes, droits d'accès.",
-        "Mise en place de la documentation, des automatisations et de l'amélioration des processus.",
-        "Responsable achats IT et SAV matériel."
+        "Premier informaticien de l’entreprise : mise en place du support, de la documentation et du MDM.",
+        "Plus de 400 ordinateurs configurés depuis mon arrivée.",
+        "Administration de Google Workspace, Slack, Notion et 1Password."
       ]
     },
     {
       "role": "Manager de proximité",
       "company": "Carsat Rhône-Alpes",
       "contract": "Mission",
-      "start": { "year": 2022, "month": 1 },
-      "end": { "year": 2022, "month": 3 },
+      "start": {
+        "year": 2022,
+        "month": 1
+      },
+      "end": {
+        "year": 2022,
+        "month": 3
+      },
       "location": "Lyon",
       "highlights": [
-        "Management direct de 20 techniciens et gestionnaires.",
-        "Coordination transverse pour superviser les flux de 82 collaborateurs.",
-        "Formations : Manager Coach, entretiens individuels, management des télétravailleurs."
+        "Management direct de 20 techniciens et gestionnaires, et coordination des flux de 82 personnes."
       ]
     },
     {
-      "role": "Agent de maîtrise — Chef d'équipe adjoint",
-      "company": "EURO.TVS — Traitement Valeurs Services",
+      "role": "Agent de maîtrise, chef d’équipe adjoint",
+      "company": "EURO.TVS, Traitement Valeurs Services",
       "contract": "CDI",
-      "start": { "year": 2005, "month": 4 },
-      "end": { "year": 2021, "month": 12 },
+      "start": {
+        "year": 2005,
+        "month": 4
+      },
+      "end": {
+        "year": 2021,
+        "month": 12
+      },
       "location": "Tassin-la-Demi-Lune",
       "highlights": [
-        "Encadrement adjoint d'une équipe de 15 personnes.",
-        "Pilotage d'activités : numérisation, saisie de masse, enrichissement, archivage.",
-        "Supervision technique (matériel et logiciel), suivi des incidents.",
-        "Gestion des réclamations clients, suivi de tableaux de bord.",
-        "Formation des nouveaux arrivants et documentation qualité (procédures, mémos)."
+        "Encadrement adjoint de 15 personnes : numérisation, saisie de masse, archivage.",
+        "Supervision technique, suivi des incidents, réclamations clients et tableaux de bord.",
+        "Formation des nouveaux arrivants et documentation qualité."
       ]
     },
     {
-      "role": "Travailleur indépendant — Création de sites web",
+      "role": "Créateur de sites web",
       "company": "Monkey of The Net",
       "contract": "Indépendant",
-      "start": { "year": 2009, "month": 1 },
-      "end": { "year": 2011, "month": 12 },
+      "start": {
+        "year": 2009,
+        "month": 1
+      },
+      "end": {
+        "year": 2011,
+        "month": 12
+      },
       "location": "Toussieu",
       "highlights": [
-        "Création de sites Joomla / WordPress, chartes graphiques, maintenance et hébergement.",
-        "Production de diaporamas photo, rendus vidéo/DVD."
+        "Sites Joomla et WordPress, chartes graphiques, maintenance et hébergement."
       ]
     }
   ],
   "skills": [
     {
-      "category": "IT & Support",
-      "items": ["Support utilisateur", "Helpdesk", "Gestion de parc (300+ postes)", "MDM", "Onboarding / Offboarding", "Multi-OS (macOS · Windows · Linux)", "Achats IT · SAV"]
+      "category": "Informatique interne",
+      "items": [
+        "support",
+        "gestion de parc",
+        "MDM",
+        "arrivées et départs",
+        "achats",
+        "budget"
+      ]
     },
     {
-      "category": "Outils & Plateformes",
-      "items": ["Google Workspace (Admin)", "Slack", "Notion", "1Password", "Microsoft 365", "IA générative"]
+      "category": "Outils",
+      "items": [
+        "Google Workspace",
+        "Slack",
+        "Notion",
+        "1Password",
+        "Microsoft 365"
+      ]
     },
     {
-      "category": "Conception web assistée par IA",
-      "items": ["Pilotage de Claude et ChatGPT", "Astro", "TypeScript", "HTML / CSS", "SwiftUI (macOS)", "Git", "Accessibilité RGAA / WCAG"]
+      "category": "Conception web avec l’IA",
+      "items": [
+        "Claude",
+        "ChatGPT",
+        "Astro",
+        "TypeScript",
+        "SwiftUI",
+        "Git",
+        "accessibilité RGAA"
+      ]
     },
     {
-      "category": "Organisation & Process",
-      "items": ["Documentation technique", "SLA", "Automatisation", "Formation", "Amélioration continue", "Management de proximité"]
+      "category": "Équipe et méthode",
+      "items": [
+        "management",
+        "formation",
+        "documentation",
+        "automatisation"
+      ]
+    },
+    {
+      "category": "Image",
+      "items": [
+        "photographie",
+        "montage vidéo (DaVinci Resolve)"
+      ]
     }
   ],
   "associations": [
     {
-      "title": "Membre du conseil d'administration — Une Rose Un Espoir, secteur Rhône Nord",
+      "title": "Le Singe du Numérique",
       "period": "depuis 2026",
-      "description": "Vente de roses au profit de soins d'accompagnement pour les adolescents et jeunes adultes soignés pour un cancer à l'hôpital Lyon Sud."
+      "description": "Président fondateur. Inclusion numérique."
     },
     {
-      "title": "Président fondateur — Le Singe du Numérique",
+      "title": "Une Rose Un Espoir, Rhône Nord",
       "period": "depuis 2026",
-      "description": "Association pour l'inclusion et la démocratisation numérique."
+      "description": "Conseil d’administration."
     },
     {
-      "title": "Trésorier adjoint — RVAz (Radio Val d'Azergues)",
+      "title": "EDEN School",
+      "period": "depuis 2025",
+      "description": "Parrain d’un jeune développeur."
+    },
+    {
+      "title": "RVAz, radio associative",
       "period": "depuis 2023",
-      "description": "Déploiement et administration Google Workspace, conception du site rvaz.fr. Photographe et caméraman, montages photos et vidéos avec DaVinci Resolve."
+      "description": "Trésorier adjoint, site web, photo et vidéo."
     },
     {
-      "title": "Conseiller municipal — Fleurieux-sur-l'Arbresle",
+      "title": "Fleurieux-sur-l’Arbresle",
       "period": "2021 → 2022",
-      "description": ""
+      "description": "Conseiller municipal."
     },
     {
-      "title": "Président fondateur — Au Chouette Bar",
+      "title": "Au Chouette Bar",
       "period": "2020 → 2021",
-      "description": "Création et gestion d'un bar associatif avec une salariée."
+      "description": "Président fondateur, une salariée."
     },
     {
-      "title": "Président — Ludothèque Pause Jeux",
+      "title": "Espace Animation Pause Jeux",
       "period": "2010 → 2014",
-      "description": "Espace d'accueil pour les enfants de 0 à 6 ans avec une salariée. Subventionné CAF et Mairie de Saint-Priest."
+      "description": "Président, une salariée."
     },
     {
-      "title": "Équipier secouriste — Croix-Rouge Lyon",
+      "title": "Croix-Rouge, Lyon",
       "period": "2007 → 2009",
-      "description": ""
+      "description": "Équipier secouriste."
     },
     {
-      "title": "Sapeur-pompier volontaire — SDIS du Rhône",
+      "title": "Sapeurs-pompiers du Rhône",
       "period": "2000 → 2005",
-      "description": ""
+      "description": "Volontaire."
     }
+  ],
+  "projects": [
+    "cortex",
+    "le-signal-clair",
+    "rgaa-audit",
+    "le-singe-du-numerique"
   ]
 }

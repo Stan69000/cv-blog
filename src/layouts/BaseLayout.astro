@@ -3,6 +3,7 @@ import '../styles/global.css';
 import siteConfig from '../data/site.json';
 import seoConfig from '../data/seo.json';
 import AudienceBeacon from '../components/AudienceBeacon.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 
 interface Props {
   title?: string;
@@ -61,6 +62,15 @@ const structuredData = [jsonLd, breadcrumbLd].filter(Boolean);
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    {/* Avant le premier affichage : sinon la page apparaît claire puis bascule. */}
+    <script is:inline>
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme-preference'); } catch {}
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : dark ? 'dark' : 'light';
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
     <meta name="author" content={siteConfig.author} />
@@ -142,6 +152,7 @@ const structuredData = [jsonLd, breadcrumbLd].filter(Boolean);
         updateVisibility();
       });
     </script>
+    <SearchDialog />
     <AudienceBeacon />
   </body>
 </html>
@@ -159,7 +170,7 @@ const structuredData = [jsonLd, breadcrumbLd].filter(Boolean);
     background: var(--text);
     color: var(--bg);
     font-family: var(--font-sans);
-    font-size: 1.1rem;
+    font-size: var(--text-base);
     font-weight: 700;
     cursor: pointer;
     box-shadow: var(--shadow);
