@@ -606,15 +606,17 @@
       "images": [
         "/images/projects/galerie-accueil.jpg",
         "/images/projects/galerie-series.jpg",
-        "/images/projects/galerie-carte.jpg"
+        "/images/projects/galerie-carte.jpg",
+        "/images/projects/galerie-visionneuse.jpg",
+        "/images/projects/galerie-privee.jpg"
       ],
-      "pitch": "Ma galerie photo : plus de 1 400 images rangées en séries, à parcourir au hasard, sur une carte ou au fil des instants du quotidien.",
+      "pitch": "Ma galerie photo : plus de 1 500 images à découvrir au hasard, en séries ou sur une carte, et des galeries privées pour livrer leurs photos aux proches.",
       "role": "Photographe. Conception de la galerie et de son administration, pilotage du développement.",
       "results": [
-        "Plus de 1 400 photos publiées, avec une page de statistiques publique",
-        "Plusieurs façons d'explorer : carte, recherche, Instants du quotidien, visite guidée en 12 images",
-        "Galeries privées pour les proches et les clients : choix, commentaires et téléchargement",
-        "Installable comme une application sur téléphone et ordinateur (PWA)"
+        "Plus de 1 500 photos publiées, toutes de vraies prises de vue, sans image générée par IA",
+        "Six façons d'explorer : hasard, séries, carte, recherche, ambiances et visite en 12 images",
+        "Galeries privées avec code : garder ses préférées, commenter, noter et télécharger",
+        "S'installe comme une application sur téléphone et ordinateur"
       ],
       "tags": [
         "Astro",
@@ -623,16 +625,16 @@
         "kDrive",
         "Photographie"
       ],
-      "story": "Les plateformes photo imposent leurs règles : compression, algorithmes, publicité. Je voulais un endroit à moi, où les images passent avant l'interface.\n\nLa galerie a beaucoup grandi depuis la première version : un accueil qui tire une photo au hasard, des séries, des Instants publiés au fil des jours, une carte, une recherche, une visite guidée pour une première découverte et une page qui donne les chiffres de la galerie. Elle s'installe comme une application, sans rien stocker hors ligne.\n\nCôté coulisses, tout se publie depuis Studio Stan, l'administration centralisée qui gère aussi mes autres sites.",
+      "story": "Les plateformes photo imposent leurs règles : compression, algorithmes, publicité. Je voulais un endroit à moi, où les images passent avant l'interface.\n\nL'accueil tire une photo au hasard. Ensuite, chacun suit son envie : une série, un lieu sur la carte, un mot dans la recherche, une ambiance comme « Ralentir » ou « Se perdre », ou les Instants publiés au fil des jours.\n\nLes galeries privées sont venues plus tard, pour remettre leurs photos à des proches ou à des clients. Elles ont demandé un détour : Safari bloque les cookies venus d'un autre site. La page et ses images partagent donc une même adresse, séparée du site public.\n\nEn coulisses, je trie avec l'Atelier du Photographe et je publie depuis Studio Stan, l'administration qui gère aussi mes autres sites.",
       "service": {
         "audience": "Les visiteurs curieux de photo, et les proches ou clients qui attendent leurs images.",
         "problem": "Les plateformes photo imposent leur compression, leurs algorithmes et leur publicité.",
-        "change": "Se promener dans les séries, ou ouvrir une galerie privée pour choisir et télécharger ses photos."
+        "change": "Flâner sans publicité ni algorithme, ou ouvrir sa galerie privée pour choisir et télécharger ses photos."
       },
       "underTheHood": [
         {
           "title": "Architecture",
-          "text": "Chaque photo a sa fiche texte versionnée dans Git. Astro en tire un site statique : les pages publiques sont préparées d'avance, sans base de données à interroger."
+          "text": "Chaque photo a sa fiche texte versionnée dans Git. Astro en tire plus de 1 600 pages statiques : rien à calculer à chaque visite, aucune base de données à interroger."
         },
         {
           "title": "Données",
@@ -640,11 +642,19 @@
         },
         {
           "title": "Sécurité",
-          "text": "Les galeries privées s'ouvrent avec un code, sur une adresse séparée du site public. Le client y choisit, commente et télécharge ses photos, sans créer de compte."
+          "text": "Les galeries privées s'ouvrent avec un code, sur une adresse séparée du site public. Leurs photos ont un statut à part : le site et son relais d'images les ignorent."
+        },
+        {
+          "title": "Accessibilité",
+          "text": "La visionneuse se pilote au clavier et rend le focus à sa fermeture. La carte a son équivalent en liste, avec chaque lieu, sa précision et ses photos."
+        },
+        {
+          "title": "Exploitation",
+          "text": "L'audience est mesurée sans cookie ni service tiers. Chaque jour, un contrôle compare les fichiers en ligne au dernier déploiement et signale tout écart."
         },
         {
           "title": "Choix technique",
-          "text": "Un relais Python envoie des photos vers un téléviseur Samsung Frame. Il n'établit que des connexions sortantes, donc aucun port n'est à ouvrir sur la box."
+          "text": "Un relais Python envoie des photos vers un téléviseur Samsung Frame. Il n'établit que des connexions sortantes : aucun port n'est à ouvrir sur la box."
         }
       ]
     },

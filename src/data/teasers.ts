@@ -9,7 +9,7 @@ const backgrounds: Record<string, string> = {
   quizeo: '#1c0722',
   'astro-a11y': '#0b1718',
   'le-singe-du-numerique': '#0b1120',
-  'stan-bouchet-eu': '#171512',
+  'stan-bouchet-eu': '#14130f',
   rvaz: '#1b1310',
   'natur-au-feminin': '#101a16',
   'stan-bouchet-com': '#0c0a09',
