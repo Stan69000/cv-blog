@@ -829,45 +829,59 @@
       "extensionUrl": "",
       "screenshot": "/images/projects/tablee-app.jpg",
       "images": [
-        "/images/projects/tablee-app.jpg"
+        "/images/projects/tablee-app.jpg",
+        "/images/projects/tablee-menu.jpg",
+        "/images/projects/tablee-courses.jpg",
+        "/images/projects/tablee-tickets.jpg",
+        "/images/projects/tablee-stock.jpg"
       ],
       "slug": "tablee",
       "type": "Application PWA",
       "name": "Tablée",
       "startedAt": "2026-06-01",
-      "pitch": "Menu de la semaine, liste de courses, prix et péremptions : les repas de la famille gérés au même endroit.",
+      "pitch": "« Qu'est-ce qu'on mange ? » Tablée y répond : qui est là, quel menu, quoi acheter, combien ça coûte et ce qu'il faut finir.",
       "role": "Conception et pilotage du développement (usage familial privé).",
       "results": [
-        "Tickets de caisse et recettes importés depuis une photo, grâce à Claude",
-        "Menu de la semaine proposé selon qui est là, les régimes, le budget et ce qui va périmer",
-        "Historique des prix, et bilan entre le budget prévu et le ticket réel",
-        "Stock par zone de la maison, avec rappels avant péremption"
+        "Un lien personnel, sans compte à créer, pour dire quand on mange, donner son avis et proposer un plat",
+        "Un menu qui tient compte des présents, des goûts, des régimes, du budget, de la saison et du stock",
+        "Une liste rangée par magasin et par rayon, puis un bilan entre ce qui était prévu et ce qui a été payé",
+        "Des rappels avant péremption, avec les recettes qui permettent de finir les produits"
       ],
       "tags": [
         "Next.js",
+        "TypeScript",
         "PostgreSQL",
         "Prisma",
         "Claude API",
-        "PWA"
+        "PWA",
+        "Web Push"
       ],
-      "story": "Gérer les repas en famille, c'est une suite de petites frictions : qui est là ce soir, ce qu'il reste au frigo, ce qu'on rachète, combien on a dépensé, si le yaourt passe encore. Les apps de recettes sont trop généralistes, les tableurs trop rigides.\n\nTablée réunit tout dans une PWA pensée pour le téléphone : menu de la semaine, liste de courses rangée par magasin et par rayon, suivi des prix et des tickets, stock et péremptions, sorties au restaurant.\n\nClaude intervient là où il fait gagner de la saisie : lire les tickets de caisse, importer une recette depuis un texte ou une photo, comprendre un ajout dicté à voix haute. La génération des menus et le calcul des courses, eux, reposent sur des règles, sans IA, nourries par les vraies habitudes de la famille.",
+      "story": "Gérer les repas en famille, c'est une suite de petites frictions : qui est là ce soir, ce qu'il reste au frigo, ce qu'on rachète, combien on a dépensé, si le yaourt passe encore. Les apps de recettes sont trop généralistes, les tableurs trop rigides.\n\nTablée fait tourner toute la boucle dans une PWA pensée pour le téléphone. Chacun dit quand il mange à la maison. Le menu se construit, la liste de courses suit, rangée par magasin et par rayon. Au retour, une photo du ticket suffit : les produits entrent en stock, les prix se mettent à jour et le bilan compare le prévu au réel. S'il manque un ingrédient, le repas concerné est signalé.\n\nLe stock nourrit ensuite le menu suivant. Ce qui va périmer passe devant, ce qui est déjà au placard n'est pas racheté, et un plat aimé revient sans tourner en boucle.\n\nClaude intervient là où il fait gagner de la saisie : lire un ticket, mettre en forme une recette, comprendre un ajout dicté à voix haute. Les menus et les courses, eux, reposent sur des règles, sans IA.",
       "service": {
-        "audience": "Une famille qui prépare ses menus et ses courses ensemble.",
+        "audience": "Une famille qui veut partager la charge des repas.",
         "problem": "Savoir qui est là, ce qu'il reste au frigo, quoi racheter et combien on dépense demandait de tout suivre à la main.",
-        "change": "Chacun dit quand il mange à la maison, puis le menu et la liste de courses tiennent compte du stock et des prix relevés."
+        "change": "Chacun répond pour soi, le menu et la liste se préparent, et ce qui va périmer passe en premier."
       },
       "underTheHood": [
         {
           "title": "IA",
-          "text": "Claude Haiku lit les tickets, structure les recettes et comprend les ajouts vocaux. Pour les tickets et recettes, la réponse passe par un schéma imposé, pas par du texte libre."
+          "text": "Claude Haiku lit les tickets, structure les recettes et comprend les ajouts vocaux. La lecture d'un ticket passe par un schéma imposé, pas par du texte libre."
         },
         {
           "title": "Choix technique",
-          "text": "Le menu et les prix ne dépendent pas de l'IA. Un prix est la médiane des trois derniers relevés, pour qu'une promotion isolée ne fausse pas le budget."
+          "text": "Le menu est un moteur de règles, sans IA. Un plat attend trois semaines avant de revenir, sauf si rien d'autre ne convient, et une nouveauté est visée chaque semaine."
+        },
+        {
+          "title": "Données",
+          "text": "Un prix est la médiane des trois derniers relevés : une promotion isolée ne fausse pas le budget. Les durées de conservation s'affinent avec les dates corrigées."
+        },
+        {
+          "title": "Accès",
+          "text": "Chaque membre a un lien personnel, limité à son espace. L'application elle-même demande une connexion, avec double authentification possible."
         },
         {
           "title": "Fiabilité et tests",
-          "text": "La logique métier est écrite en fonctions pures, séparées des accès à la base. Plus de 650 tests et le contrôle des types passent sur chaque pull request."
+          "text": "La logique métier est écrite en fonctions pures, séparées des accès à la base. Plus de 750 tests et le contrôle des types passent sur chaque pull request."
         },
         {
           "title": "Exploitation",
