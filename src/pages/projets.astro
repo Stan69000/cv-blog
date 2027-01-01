@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import TeaserToggle from '../components/TeaserToggle.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { featuredProjects, otherProjects, projectTypes, projectsPage } from '../data/projects';
 
@@ -56,10 +57,7 @@ const others = [
     )}
     <div class="filter-status">
       <p class="filter-count" aria-live="polite" aria-atomic="true"></p>
-      <button class="teaser-toggle" type="button" aria-pressed="false" hidden>
-        <span class="teaser-toggle__switch" aria-hidden="true"></span>
-        Teasers animés
-      </button>
+      <TeaserToggle />
     </div>
 
     {featuredProjects.length > 0 && (
@@ -116,6 +114,9 @@ const others = [
 </BaseLayout>
 
 <script>
+  import { demarrerTeasers } from '../scripts/teasers';
+
+  const schedulePick = demarrerTeasers(document.querySelectorAll<HTMLElement>('.project-card'));
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const cards = document.querySelectorAll<HTMLElement>('.project-card');
   const sections = document.querySelectorAll<HTMLElement>('[data-project-section]');
@@ -147,112 +148,6 @@ const others = [
       schedulePick();
     });
   });
-
-  // Un seul teaser joue à la fois : celui de la carte survolée, sinon celui de
-  // la carte la plus proche du centre de l'écran.
-  const STORAGE_KEY = 'projets-teasers';
-  const toggle = document.querySelector<HTMLButtonElement>('.teaser-toggle');
-  const canHover = window.matchMedia('(hover: hover)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const teaserOf = (card: HTMLElement | null) => card?.querySelector<HTMLVideoElement>('.project-teaser') ?? null;
-
-  const readChoice = () => {
-    try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch {
-      return null;
-    }
-  };
-
-  let enabled = (readChoice() ?? (reducedMotion ? 'off' : 'on')) === 'on';
-  let hovered: HTMLElement | null = null;
-  let current: HTMLVideoElement | null = null;
-  let timer: number | undefined;
-
-  function play(video: HTMLVideoElement | null) {
-    if (video === current) return;
-    if (current) {
-      current.pause();
-      delete current.dataset.playing;
-    }
-    current = video;
-    if (!video) return;
-    video.currentTime = 0;
-    video
-      .play()
-      .then(() => {
-        if (current === video) video.dataset.playing = '';
-      })
-      .catch(() => {
-        if (current === video) current = null;
-      });
-  }
-
-  function mostCentered() {
-    const middle = window.innerHeight / 2;
-    let best: HTMLElement | null = null;
-    let bestDistance = Infinity;
-    cards.forEach((card) => {
-      const rect = card.querySelector('.project-thumb')?.getBoundingClientRect();
-      if (!rect?.height) return;
-      const seen = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
-      if (seen < Math.min(rect.height, window.innerHeight) * 0.6) return;
-      const distance = Math.abs((rect.top + rect.bottom) / 2 - middle);
-      if (distance < bestDistance - 1) {
-        best = card;
-        bestDistance = distance;
-      }
-    });
-    return best;
-  }
-
-  function pick() {
-    play(enabled && !document.hidden ? teaserOf(hovered ?? mostCentered()) : null);
-  }
-
-  function schedulePick() {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(pick, 180);
-  }
-
-  cards.forEach((card) => {
-    if (canHover) {
-      card.addEventListener('mouseenter', () => {
-        hovered = card;
-        schedulePick();
-      });
-      card.addEventListener('mouseleave', () => {
-        hovered = null;
-        schedulePick();
-      });
-    }
-    card.addEventListener('focusin', () => {
-      hovered = card;
-      schedulePick();
-    });
-    card.addEventListener('focusout', () => {
-      hovered = null;
-      schedulePick();
-    });
-  });
-
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.addEventListener('click', () => {
-      enabled = !enabled;
-      toggle.setAttribute('aria-pressed', String(enabled));
-      try {
-        localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
-      } catch {}
-      pick();
-    });
-  }
-
-  window.addEventListener('scroll', schedulePick, { passive: true });
-  window.addEventListener('resize', schedulePick);
-  document.addEventListener('visibilitychange', pick);
-  schedulePick();
 </script>
 
 <style>
@@ -336,59 +231,6 @@ const others = [
     justify-content: space-between;
     gap: 0.5rem 1rem;
     margin-top: 0.6rem;
-  }
-
-  .teaser-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 2rem;
-    margin-left: auto;
-    padding: 0.2rem 0;
-    border: 0;
-    background: none;
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .teaser-toggle[hidden] {
-    display: none;
-  }
-
-  .teaser-toggle__switch {
-    position: relative;
-    width: 2.2rem;
-    height: 1.25rem;
-    border: 1px solid var(--muted);
-    border-radius: 999px;
-    background: var(--surface);
-    transition: background var(--transition), border-color var(--transition);
-  }
-
-  .teaser-toggle__switch::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0.2rem;
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 50%;
-    background: var(--muted);
-    transform: translateY(-50%);
-    transition: left var(--transition), background var(--transition);
-  }
-
-  .teaser-toggle[aria-pressed='true'] .teaser-toggle__switch {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  .teaser-toggle[aria-pressed='true'] .teaser-toggle__switch::after {
-    left: 1.1rem;
-    background: var(--accent-contrast);
   }
 
   .filter-count {

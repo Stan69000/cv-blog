@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import TeaserToggle from '../components/TeaserToggle.astro';
 import CompassRose from '../components/CompassRose.astro';
 import siteConfig from '../data/site.json';
 import rawHomeConfig from '../data/home.json';
@@ -10,6 +11,7 @@ import seoConfig from '../data/seo.json';
 import socialConfig from '../data/social.json';
 import cvConfig from '../data/cv.json';
 import { hasDetailPage, projectsOrdered } from '../data/projects';
+import { getTeaser } from '../data/teasers';
 
 const homeConfig = fillDurations(rawHomeConfig);
 
@@ -73,7 +75,8 @@ const bio = homeConfig.bio || 'Ce site rassemble plusieurs facettes de mon parco
 const directions = (homeConfig.directions ?? []).filter((d) => d.key !== 'o' || siteConfig.blogPublished);
 const showcase = (homeConfig.showcase ?? [])
   .map((slug) => projectsOrdered.find((p) => p.slug === slug))
-  .filter((p) => p !== undefined);
+  .filter((p) => p !== undefined)
+  .map((p) => ({ ...p, teaser: getTeaser(p.slug) }));
 ---
 
 <BaseLayout
@@ -135,13 +138,33 @@ const showcase = (homeConfig.showcase ?? [])
       <section class="home-section" aria-labelledby="showcase-title">
         <div class="home-section__head">
           <h2 id="showcase-title">{homeConfig.showcaseTitle}</h2>
-          <a href="/projets/">Tous les projets →</a>
+          <div class="home-section__tools">
+            {showcase.some((p) => p.teaser) && <TeaserToggle />}
+            <a href="/projets/">Tous les projets →</a>
+          </div>
         </div>
         <ul class="showcase">
           {showcase.map((p) => (
             <li>
               <a href={hasDetailPage(p) ? `/projets/${p.slug}/` : '/projets/'}>
-                {p.images[0] && <img src={p.images[0]} alt="" width="1280" height="800" loading="lazy" decoding="async" />}
+                <span class="showcase__thumb">
+                  {p.images[0] && <img src={p.images[0]} alt="" width="1280" height="800" loading="lazy" decoding="async" />}
+                  {p.teaser && (
+                    <video
+                      data-teaser
+                      src={p.teaser.src}
+                      style={`background:${p.teaser.background}`}
+                      width="1280"
+                      height="800"
+                      preload="none"
+                      muted
+                      playsinline
+                      disablepictureinpicture
+                      tabindex="-1"
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
                 <h3>{p.name}</h3>
                 <p>{p.pitch}</p>
               </a>
@@ -159,6 +182,10 @@ const showcase = (homeConfig.showcase ?? [])
   </main>
 
 <script>
+  import { demarrerTeasers } from '../scripts/teasers';
+
+  demarrerTeasers(document.querySelectorAll<HTMLElement>('.showcase > li'));
+
   // Oriente l'aiguille vers le label survolé
   (() => {
     const needle = document.querySelector<SVGGElement>('.compass-nav .rose__needle');
@@ -305,6 +332,13 @@ const showcase = (homeConfig.showcase ?? [])
     gap: 0.5rem 1.5rem;
   }
 
+  .home-section__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+
   .home-section__head a,
   .direction__link {
     font-size: var(--text-sm);
@@ -386,15 +420,33 @@ const showcase = (homeConfig.showcase ?? [])
     text-decoration: none;
   }
 
-  .showcase img {
+  .showcase__thumb {
+    position: relative;
     display: block;
-    width: 100%;
-    height: auto;
+    overflow: hidden;
     aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top left;
     border: 1px solid var(--line);
     border-radius: 0.75rem;
+  }
+
+  .showcase__thumb img,
+  .showcase__thumb video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .showcase__thumb video {
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 350ms ease;
+  }
+
+  .showcase__thumb video[data-playing] {
+    opacity: 1;
   }
 
   .showcase h3 {
