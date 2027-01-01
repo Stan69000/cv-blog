@@ -120,17 +120,18 @@
       "screenshot": "/images/projects/signal-clair-accueil.jpg",
       "images": [
         "/images/projects/signal-clair-accueil.jpg",
+        "/images/projects/signal-clair-jeu.jpg",
+        "/images/projects/signal-clair-mon-signal.jpg",
         "/images/projects/signal-clair-failles.jpg",
-        "/images/projects/signal-clair-arnaques.jpg",
         "/images/projects/signal-clair-podcast.jpg"
       ],
-      "pitch": "La partie publique de Cortex : chaque jour, l'essentiel de l'actu tech et cyber en français, trié parmi plus de 350 sources.",
+      "pitch": "L'actu du numérique enfin claire, et de quoi déjouer les arnaques. Gratuit, sans publicité, et nourri chaque jour par Cortex.",
       "role": "Conception et design du site public, pilotage du développement et mise en ligne, sur le moteur de Cortex.",
       "results": [
-        "L'essentiel du jour à lire, ou à écouter en podcast",
-        "25 guides pour reconnaître une arnaque et savoir quoi faire, relus par l'association",
-        "Les failles exploitées en ce moment, avec ce qu'il faut corriger",
-        "Gratuit et sans publicité, porté par l'association Le Singe du Numérique"
+        "Les grands sujets du jour expliqués en trois temps : ce qui s'est passé, pourquoi ça vous concerne, ce que vous pouvez faire",
+        "Un podcast du lundi au samedi, sur Apple Podcasts et Spotify",
+        "25 guides contre les arnaques, de vrais messages frauduleux décryptés et un jeu pour s'entraîner",
+        "Mon Signal : une notification quand une faille exploitée touche vos appareils, sans e-mail ni mot de passe"
       ],
       "tags": [
         "Next.js",
@@ -142,11 +143,11 @@
         "Mistral",
         "Docker"
       ],
-      "story": "L'actu tech et cyber arrive de partout, et la plupart des gens n'ont ni le temps ni l'envie de tout lire. Le Signal Clair fait ce tri à leur place : les articles qui racontent la même histoire sont regroupés, résumés, et seuls les sujets qui comptent remontent.\n\nLe site est sorti en octobre 2026. Il s'appuie sur Cortex, la plateforme de veille que je construis depuis avril 2026 : ingestion, regroupement par IA, détection des arnaques et suivi des failles viennent de là.\n\nLe projet est bénévole et porté par l'association Le Singe du Numérique. Les résumés de l'actualité sont générés automatiquement, sans relecture humaine, et le site le dit clairement. Les guides et les arnaques signalées, eux, sont relus avant d'être publiés.",
+      "story": "L'actu du numérique arrive de partout, et la plupart des gens n'ont ni le temps ni l'envie de tout lire. Le Signal Clair fait ce tri à leur place : les articles qui racontent la même histoire sont regroupés, résumés, et les sujets les plus repris remontent, rangés dans 20 thèmes.\n\nMais informer ne suffit pas. Le site aide aussi à agir : des guides pas à pas, un jeu pour repérer les pièges, une adresse où transférer un e-mail suspect, les failles à corriger, les infox vérifiées par des rédactions et un calendrier des cyberattaques. Avec Mon Signal, chacun suit ses thèmes et ses appareils.\n\nLe site est sorti en octobre 2026. Il s'appuie sur Cortex, la plateforme de veille que je construis depuis avril 2026 : collecte, regroupement par IA, analyse des arnaques et suivi des failles viennent de là.\n\nLe projet est bénévole et porté par l'association Le Singe du Numérique. Les résumés de l'actualité et le podcast sont générés par IA, sans relecture humaine, et le site le dit clairement. Les guides et les arnaques signalées, eux, sont relus avant d'être publiés.",
       "service": {
-        "audience": "Toute personne qui veut suivre le numérique sans tout lire, du particulier au pro de l'IT.",
-        "problem": "L'actu arrive de partout, et la plupart des gens n'ont ni le temps ni l'envie de tout trier.",
-        "change": "Lire ou écouter l'essentiel du jour, vérifier une arnaque dans un guide pas à pas et transférer un e-mail suspect."
+        "audience": "Tout le monde : celui qui veut comprendre sans jargon, celui qui vient de recevoir un SMS louche, et le pro de l'IT.",
+        "problem": "L'actu du numérique arrive de partout, dans un langage de spécialiste. Et quand un message paraît suspect, on ne sait pas à qui demander.",
+        "change": "Comprendre l'essentiel en quelques minutes, vérifier un message douteux avant de cliquer et savoir quel appareil mettre à jour."
       },
       "underTheHood": [
         {
@@ -163,7 +164,15 @@
         },
         {
           "title": "Fiabilité",
-          "text": "Une sonde teste quatre points du site toutes les 10 minutes et alerte au deuxième échec de suite. Le podcast ne sort que si sa retranscription correspond au script."
+          "text": "Une sonde teste quatre points du site toutes les 10 minutes et alerte au deuxième échec de suite."
+        },
+        {
+          "title": "Podcast",
+          "text": "Une IA écrit l'épisode à partir des sujets publiés et deux voix de synthèse le lisent. Il ne sort que si sa retranscription correspond au script."
+        },
+        {
+          "title": "Vie privée",
+          "text": "Un compte, c'est un pseudo et une clé d'accès : aucun e-mail demandé. Il s'efface seul après un an sans connexion, et un SMS vérifié n'est jamais enregistré."
         }
       ]
     },
