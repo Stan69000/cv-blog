@@ -58,7 +58,7 @@ const FAMILLES: { titre: string; regles: Regle[] }[] = [
       { nom: 'Application Mac', mots: 'macOS Apple Swift', projets: /swiftui/ },
       { nom: 'Données et bases de données', mots: 'SQL open data', projets: /postgresql|sqlite|redis|donnees publiques/ },
       { nom: 'Temps réel', mots: 'direct synchronisation', projets: /websocket|temps reel/ },
-      { nom: 'Accessibilité', mots: 'a11y RGAA WCAG handicap', projets: /accessibilite|rgaa/ },
+      { nom: 'Accessibilité et handicap', mots: 'a11y RGAA WCAG référent inclusion', projets: /accessibilite|rgaa/, textes: /\bhandicap/ },
       { nom: 'Ergonomie et refonte', mots: 'UX UI design interface', projets: /^ux$|refonte/, textes: /refonte/ },
       { nom: 'Référencement', mots: 'SEO Google', projets: /\bseo\b|referencement/ },
       { nom: 'Tests et fiabilité', mots: 'qualité tests automatiques', projets: /fiabilite|playwright|vitest/ },
@@ -71,7 +71,7 @@ const FAMILLES: { titre: string; regles: Regle[] }[] = [
       { nom: 'Formation et pédagogie', mots: 'former expliquer sensibilisation mentorat', projets: /pedagogie/, textes: /\bformations? (?!suivies|permis)|pedagogique|mentorat|sensibilisation|initiation/ },
       { nom: 'Documentation', mots: 'procédures mémos', textes: /\bdocumentation\b/ },
       { nom: 'Gestion d’association', mots: 'bénévolat président trésorier conseil', textes: /^(president|tresorier|membre du conseil)/ },
-      { nom: 'Secourisme', mots: 'SST premiers secours pompier urgence', textes: /secouris|sapeur pompier/ },
+      { nom: 'Secourisme', mots: 'SST sauveteur secouriste du travail premiers secours pompier urgence', textes: /secouris|\bsst\b|sapeur pompier/ },
     ],
   },
   {
