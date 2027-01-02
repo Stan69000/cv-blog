@@ -1,0 +1,164 @@
+<dialog class="viewer" aria-label="Captures agrandies">
+  <div class="viewer__bar">
+    <p class="viewer__count" role="status"></p>
+    <button type="button" data-viewer="size"></button>
+    <button type="button" data-viewer="close">Fermer</button>
+  </div>
+  <div class="viewer__stage" tabindex="-1"><img alt="" /></div>
+  <div class="viewer__nav">
+    <button type="button" data-viewer="previous">← Précédente</button>
+    <button type="button" data-viewer="next">Suivante →</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const stage = dialog.querySelector<HTMLElement>('.viewer__stage')!;
+  const image = stage.querySelector('img')!;
+  const count = dialog.querySelector<HTMLElement>('.viewer__count')!;
+  const button = (name: string) => dialog.querySelector<HTMLButtonElement>(`[data-viewer="${name}"]`)!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-capture]')];
+  // Sur un téléphone tenu droit, ajuster à la largeur n'agrandirait rien.
+  const portrait = matchMedia('(orientation: portrait)');
+  let current = 0;
+
+  const resize = (large: boolean) => {
+    dialog.toggleAttribute('data-large', large);
+    button('size').textContent = large ? 'Voir en entier' : 'Zoomer';
+    stage.tabIndex = large ? 0 : -1;
+    stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, (stage.scrollHeight - stage.clientHeight) / 2);
+  };
+
+  const show = (index: number) => {
+    current = (index + links.length) % links.length;
+    image.src = links[current].href;
+    image.alt = links[current].dataset.alt ?? '';
+    count.textContent = `Capture ${current + 1} sur ${links.length}`;
+    resize(portrait.matches);
+  };
+
+  links.forEach((link, index) =>
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      show(index);
+    })
+  );
+
+  image.addEventListener('load', () => resize(dialog.hasAttribute('data-large')));
+  image.addEventListener('click', () => resize(!dialog.hasAttribute('data-large')));
+  button('size').addEventListener('click', () => resize(!dialog.hasAttribute('data-large')));
+  button('close').addEventListener('click', () => dialog.close());
+  button('previous').addEventListener('click', () => show(current - 1));
+  button('next').addEventListener('click', () => show(current + 1));
+  dialog.querySelector<HTMLElement>('.viewer__nav')!.hidden = links.length < 2;
+
+  stage.addEventListener('click', (event) => {
+    if (event.target === stage) dialog.close();
+  });
+  dialog.addEventListener('keydown', (event) => {
+    if (links.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    // Image zoomée et cadre actif : les flèches servent à la parcourir.
+    if (document.activeElement === stage && dialog.hasAttribute('data-large')) return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+</script>
+
+<style>
+  .viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+    border: 0;
+    background: #0c0a09;
+    color: #fafaf9;
+  }
+
+  .viewer[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .viewer__bar,
+  .viewer__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .viewer__nav {
+    justify-content: center;
+  }
+
+  .viewer__nav[hidden] {
+    display: none;
+  }
+
+  .viewer__count {
+    margin: 0 auto 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .viewer button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid rgba(250, 250, 249, 0.5);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .viewer button:hover {
+    background: rgba(250, 250, 249, 0.14);
+  }
+
+  .viewer :focus-visible {
+    outline: 3px solid #67e8f9;
+    outline-offset: 2px;
+  }
+
+  .viewer__stage {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .viewer__stage img {
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+    border-radius: 0.5rem;
+    cursor: zoom-in;
+  }
+
+  .viewer[data-large] .viewer__stage img {
+    flex: none;
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+  }
+
+  @media (orientation: portrait) {
+    .viewer[data-large] .viewer__stage img {
+      width: auto;
+      height: 100%;
+    }
+  }
+
+  :global(html:has(.viewer[open])) {
+    overflow: hidden;
+  }
+</style>

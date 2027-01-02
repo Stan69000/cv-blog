@@ -2,8 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import CaptureViewer from '../../components/CaptureViewer.astro';
+import TeaserPlayer from '../../components/TeaserPlayer.astro';
 import { lienEtiquette } from '../../data/competences';
 import { formatProjectDate, hasDetailPage, projectsOrdered, type Project } from '../../data/projects';
+import { getTeaser } from '../../data/teasers';
 
 export const prerender = true;
 
@@ -17,6 +20,7 @@ export function getStaticPaths() {
 
 const { project, next } = Astro.props as { project: Project; next: Project };
 const [cover, ...gallery] = project.images;
+const teaser = getTeaser(project.slug);
 ---
 
 <BaseLayout
@@ -83,7 +87,12 @@ const [cover, ...gallery] = project.images;
       </section>
     )}
 
-    {cover && <img class="project-cover" src={cover} alt={`Capture d’écran de ${project.name}`} loading="eager" />}
+    {cover && teaser && <TeaserPlayer name={project.name} cover={cover} teaser={teaser} />}
+    {cover && !teaser && (
+      <a class="project-capture" href={cover} data-capture data-alt={`Capture 1 de ${project.name}`}>
+        <img class="project-cover" src={cover} alt={`Agrandir la capture d’écran de ${project.name}`} loading="eager" />
+      </a>
+    )}
     {cover && project.demoData && (
       <p class="project-demo-note">Application privée : les captures montrent des données inventées.</p>
     )}
@@ -142,7 +151,9 @@ const [cover, ...gallery] = project.images;
     {gallery.length > 0 && (
       <section class="project-gallery" aria-label="Autres captures">
         {gallery.map((image, index) => (
-          <img src={image} alt={`Capture ${index + 2} de ${project.name}`} loading="lazy" decoding="async" />
+          <a class="project-capture" href={image} data-capture data-alt={`Capture ${index + 2} de ${project.name}`}>
+            <img src={image} alt={`Agrandir la capture ${index + 2} de ${project.name}`} loading="lazy" decoding="async" />
+          </a>
         ))}
       </section>
     )}
@@ -156,6 +167,7 @@ const [cover, ...gallery] = project.images;
   </main>
 
   <SiteFooter />
+  {cover && <CaptureViewer />}
 </BaseLayout>
 
 <style>
@@ -419,7 +431,18 @@ const [cover, ...gallery] = project.images;
     margin-top: 2.5rem;
   }
 
+  .project-capture {
+    display: block;
+    border-radius: var(--radius);
+    cursor: zoom-in;
+  }
+
+  .project-capture:hover img {
+    border-color: var(--accent);
+  }
+
   .project-gallery img {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: auto 16 / 10;
